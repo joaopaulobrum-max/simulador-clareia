@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tabela interativa dos lotes do Clareia Barrinha: disponibilidade, valores e condições de pagamento.">
+<meta property="og:title" content="Lotes do Clareia · disponibilidade e valores">
+<meta property="og:image" content="https://clareiabarrinhasc.com.br/lotes/15-aerea-noturna.jpg">
+<title>Lotes do Clareia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: capa do folder (abre o material completo) + mapa de implantação clicável + grade dos 72 lotes; cada lote abre uma ficha com valor e fluxo. Marca Clareia, cantos retos, tema único. */
+:root{
+  --verde:#334343; --petroleo:#2c4143; --laranja:#e08625; --azul:#5b8794; --creme:#ffefd7; --branco:#ffffff;
+  --sol:#faa61a; --dourado:#f0be5d; --bruma:#9dc1c9;
+  --fundo:#fff8ee; --papel:#ffffff; --linha:#e8d9c2; --divisoria:#f1e4cf;
+  --texto:#2c4143; --texto-2:#4c5e5f; --texto-3:#7b8584;
+  --vendido:#ece3d5; --vendido-borda:#ddd0bc; --vendido-texto:#8b8f88;
+  --livre-borda:#5b8794; --promo:#f0be5d; --promo-fundo:#fbe7bd; --promo-texto:#6b4a0c;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:Montserrat,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--fundo);color:var(--texto);font-family:var(--sans);font-size:15px;line-height:1.6;margin:0;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+body.travado{overflow:hidden}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.rotulo{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--azul);line-height:1.4}
+h1,h2,h3{margin:0;text-wrap:balance;color:var(--petroleo)}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(40px,7vw,68px);line-height:1;letter-spacing:-.01em}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(28px,4.2vw,40px);line-height:1.05}
+h3{font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:.02em}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+img{max-width:100%}
+button{font:inherit}
+
+/* Cabeçalho */
+header.topo{padding-block:22px 6px}
+header.topo .linha{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header.topo img{height:58px;width:auto;display:block}
+.carimbo{font-size:12px;font-weight:600;color:var(--petroleo);background:var(--papel);border:1px solid var(--linha);padding:7px 12px;white-space:nowrap}
+.hero{display:grid;gap:14px;padding-block:26px 22px}
+.hero p{margin:0;font-size:17px;color:var(--texto-2);max-width:58ch}
+
+/* Capa do folder */
+.capa{position:relative;display:grid;border:0;padding:0;width:100%;text-align:left;cursor:pointer;overflow:hidden;background:var(--verde);color:var(--branco);min-height:320px}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.capa:hover img{transform:scale(1.03)}
+.capa .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,67,67,0) 25%,rgba(44,65,67,.92) 100%)}
+.capa .txt{position:relative;align-self:end;padding:24px;display:grid;gap:10px;min-width:0}
+.capa .rotulo{color:var(--dourado)}
+.capa h2{color:var(--creme);font-size:clamp(30px,5vw,46px)}
+.capa p{margin:0;color:var(--creme);max-width:56ch;font-size:15px}
+.capa .abrir{justify-self:start;display:inline-flex;align-items:center;background:var(--creme);color:var(--petroleo);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;min-height:48px}
+.capa:hover .abrir{background:var(--branco)}
+.capa .selo{position:absolute;top:14px;right:14px;font-size:12px;font-weight:700;background:rgba(255,239,215,.94);color:var(--petroleo);padding:6px 12px}
+@media (min-width:760px){.capa{min-height:420px}}
+
+/* Resumo */
+.resumo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding-block:22px 6px}
+@media (max-width:760px){.resumo{grid-template-columns:minmax(0,1fr)}}
+.painel{background:var(--papel);border:1px solid var(--linha);padding:20px}
+.placar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.placar div{display:grid;gap:2px}
+.placar strong{font-family:var(--display);font-size:clamp(44px,6vw,58px);font-weight:600;line-height:.95;color:var(--petroleo);font-variant-numeric:tabular-nums}
+.placar .livres strong{color:var(--azul)}
+.placar span{font-size:12px;font-weight:500;color:var(--texto-2)}
+.barra{display:flex;height:8px;margin-top:16px;background:var(--divisoria);overflow:hidden}
+.barra i{display:block;height:100%}
+.barra .b-ven{background:var(--verde)}
+.barra .b-liv{background:var(--bruma)}
+.barra-leg{display:flex;justify-content:space-between;font-size:12px;color:var(--texto-2);margin-top:6px}
+.faixas{display:grid;margin-top:8px}
+.faixa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding-block:11px;border-top:1px solid var(--divisoria)}
+.faixa:first-child{border-top:0}
+.faixa b{font-weight:700;color:var(--petroleo);font-size:15px}
+.faixa .qtd{font-weight:800;font-size:14px;color:var(--azul);text-align:right;font-variant-numeric:tabular-nums}
+.faixa small{grid-column:1/-1;font-size:13px;color:var(--texto-2)}
+.faixa small b{font-weight:800;color:var(--petroleo)}
+
+/* Condição especial */
+.especial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);background:var(--verde);color:var(--creme);margin-top:16px}
+@media (max-width:820px){.especial{grid-template-columns:minmax(0,1fr)}}
+.especial .cab{padding:22px;display:grid;gap:10px;align-content:center}
+.especial .faixa-laranja{background:var(--laranja);color:var(--branco);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;justify-self:start}
+.especial h2{color:var(--creme)}
+.especial p{margin:0;font-size:14px;color:var(--bruma)}
+.quatro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,239,215,.18)}
+.quatro button{background:var(--verde);border:0;color:var(--creme);text-align:left;padding:16px 18px;cursor:pointer;display:grid;gap:2px;min-height:110px}
+.quatro button:hover{background:var(--petroleo)}
+.quatro .num{font-family:var(--display);font-weight:600;font-size:40px;line-height:1;color:var(--dourado)}
+.quatro s{font-size:12px;color:var(--bruma)}
+.quatro b{font-size:19px;font-weight:800;color:var(--creme);font-variant-numeric:tabular-nums}
+.quatro small{font-size:12px;color:var(--bruma)}
+
+/* Condição de pagamento */
+.condicao{background:var(--creme);border:1px solid var(--linha);padding:22px;margin-top:16px;display:grid;gap:14px}
+.passos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border:1px solid var(--linha);background:var(--papel)}
+@media (max-width:760px){.passos{grid-template-columns:repeat(2,minmax(0,1fr))}.passos li:last-child{grid-column:1/-1}}
+.passos li{padding:14px;display:grid;gap:2px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);margin:0 -1px -1px 0}
+.passos strong{font-family:var(--display);font-size:34px;font-weight:600;line-height:1;color:var(--petroleo)}
+.passos span{font-size:12px;font-weight:500;color:var(--texto-2)}
+.condicao p{margin:0;font-size:13px;color:var(--texto-2);max-width:78ch}
+
+/* Histórico */
+.historico{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--papel);border:1px solid var(--linha);padding:20px;margin-top:16px}
+@media (max-width:560px){.historico{grid-template-columns:minmax(0,1fr)}}
+.historico strong{font-family:var(--display);font-size:64px;font-weight:600;line-height:.9;color:var(--azul)}
+.historico p{margin:0;font-size:14px;color:var(--texto-2)}
+.historico p b{color:var(--petroleo)}
+
+/* Espelho */
+.espelho{padding-block:30px 10px;display:grid;gap:14px}
+.ferramentas{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{font-size:13px;font-weight:600;color:var(--petroleo);background:var(--papel);border:1px solid var(--linha);padding:9px 14px;cursor:pointer;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--creme)}
+.chip:hover{border-color:var(--azul)}
+.chip.ch-promo[aria-pressed="false"]{background:var(--promo-fundo);border-color:var(--promo);color:var(--promo-texto)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--petroleo);margin-left:auto;cursor:pointer;min-height:40px}
+.toggle input{width:18px;height:18px;accent-color:var(--verde)}
+@media (max-width:560px){.toggle{margin-left:0}}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--texto-2)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{width:14px;height:14px;display:inline-block}
+.legenda .l1{background:var(--papel);border:2px solid var(--livre-borda)}
+.legenda .l2{background:var(--vendido);border:1px solid var(--vendido-borda)}
+.legenda .l3{background:var(--promo-fundo);border:2px solid var(--promo)}
+
+.mapa-box{position:relative;background:var(--verde);border:1px solid var(--linha);overflow:hidden}
+.mapa{position:relative;width:100%;aspect-ratio:1882/1860;max-width:100%}
+.mapa img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pino{position:absolute;width:3.3%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:clamp(6px,1.35vw,13px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.pino.ven{background:#d32f2f}
+.pino.liv{background:#21a35a}
+.pino.promo{box-shadow:0 0 0 3px #ffd400,0 0 0 5px rgba(0,0,0,.25)}
+.pino:hover,.pino:focus-visible{transform:translate(-50%,-50%) scale(1.25);z-index:2}
+.pino.apagado{opacity:.35}
+.pino.sel{z-index:3;transform:translate(-50%,-50%) scale(1.5);box-shadow:0 0 0 3px #fff,0 0 0 7px var(--laranja)}
+.pino.sel.promo{box-shadow:0 0 0 3px #ffd400,0 0 0 7px var(--laranja)}
+@media (prefers-reduced-motion:no-preference){.pino.sel{animation:pulsa 1.6s ease-in-out infinite}@keyframes pulsa{50%{box-shadow:0 0 0 3px #fff,0 0 0 12px rgba(224,134,37,.35)}}}
+.mini{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--verde);border:1px solid var(--linha);max-width:100%}
+.mini .mapa{position:absolute;width:260%;aspect-ratio:1882/1860;max-width:none}
+.mini .pino{font-size:11px;width:3.3%}
+.mini-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--texto-2);margin-top:6px}
+.mini-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mapa-dica{font-size:12px;color:var(--texto-2);margin:0}
+
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.lote{display:grid;gap:1px;align-content:start;text-align:left;padding:9px 10px 10px;border:1px solid var(--vendido-borda);background:var(--vendido);color:var(--vendido-texto);min-height:70px;cursor:pointer}
+.lote b{font-family:var(--display);font-size:24px;font-weight:600;line-height:1;color:inherit;font-variant-numeric:tabular-nums}
+.lote small{font-size:11px;font-weight:500;line-height:1.3}
+.lote.liv{background:var(--papel);border:2px solid var(--livre-borda);color:var(--petroleo)}
+.lote.liv small{color:var(--texto-2)}
+.lote.liv:hover{background:#eef5f6}
+.lote.promo{background:var(--promo-fundo);border:2px solid var(--promo);color:var(--promo-texto)}
+.lote.promo small{color:var(--promo-texto)}
+.lote.promo:hover{background:#f8dca0}
+.lote.ven:hover{border-color:var(--texto-3)}
+.vazio{font-size:14px;color:var(--texto-2);background:var(--papel);border:1px dashed var(--linha);padding:18px;text-align:center}
+
+/* Ficha */
+.veu{position:fixed;inset:0;background:rgba(44,65,67,.5);z-index:20}
+.ficha{position:fixed;z-index:21;background:var(--fundo);display:grid;grid-template-rows:auto 1fr auto;width:min(470px,100%);right:0;top:0;bottom:0;border-left:1px solid var(--linha);padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (max-width:640px){.ficha{top:auto;left:0;right:0;width:100%;max-height:92vh;border-left:0;border-top:1px solid var(--linha);padding-left:env(safe-area-inset-left,0px)}}
+.ficha-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 14px;border-bottom:1px solid var(--divisoria)}
+.ficha-cab h2{font-size:46px;line-height:1}
+.estado{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;margin-top:8px;border:1.5px solid var(--livre-borda);color:var(--azul);background:var(--papel)}
+.estado.ven{border-color:var(--vendido-borda);color:var(--vendido-texto)}
+.estado.promo{border-color:var(--laranja);background:var(--laranja);color:var(--branco)}
+.fechar{font-size:13px;font-weight:600;background:var(--papel);border:1px solid var(--linha);color:var(--petroleo);padding:8px 14px;cursor:pointer;min-height:40px}
+.ficha-corpo{overflow-y:auto;padding:16px 20px;display:grid;gap:16px;align-content:start}
+.aviso{background:var(--papel);border:1px solid var(--linha);padding:14px 16px;display:grid;gap:4px}
+.aviso b{color:var(--petroleo);font-size:15px}
+.aviso p{margin:0;font-size:14px;color:var(--texto-2);line-height:1.5}
+.dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--divisoria);border:1px solid var(--divisoria)}
+.dados div{background:var(--papel);padding:10px 12px;display:grid;gap:2px}
+.dados span{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--texto-3)}
+.dados b{font-size:16px;font-weight:700;color:var(--petroleo)}
+.valor{display:grid;gap:2px}
+.valor s{font-size:14px;color:var(--texto-3)}
+.valor .preco{font-size:clamp(32px,8vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05;color:var(--petroleo);font-variant-numeric:tabular-nums}
+.valor .economia{font-size:13px;font-weight:700;color:var(--promo-texto);background:var(--promo-fundo);justify-self:start;padding:3px 8px}
+.fluxo{background:var(--creme);padding:4px 16px}
+.fluxo div{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-block:10px;border-top:1px solid var(--linha)}
+.fluxo div:first-child{border-top:0}
+.fluxo span{font-size:13px;font-weight:500;color:var(--texto-2)}
+.fluxo b{font-size:15px;font-weight:800;color:var(--petroleo);font-variant-numeric:tabular-nums;text-align:right}
+.nota{font-size:12px;color:var(--texto-2);margin:0;line-height:1.5}
+.ficha-pe{padding:14px 20px 18px;border-top:1px solid var(--divisoria);display:grid;gap:8px;background:var(--fundo)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:14px 22px;background:var(--verde);color:var(--creme);font-size:14px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:var(--petroleo)}
+.btn.claro{background:var(--papel);color:var(--petroleo);border:1px solid var(--linha)}
+.btn.claro:hover{background:var(--creme)}
+.pe-nota{font-size:12px;color:var(--texto-2);text-align:center}
+.pe-nota b{color:var(--petroleo);user-select:all}
+
+/* Barra fixa */
+.reserva-fixa{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(255,248,238,.97);border-top:1px solid var(--linha);box-shadow:0 -8px 24px rgba(44,65,67,.14)}
+.reserva-fixa .info{flex:1;min-width:0;font-size:12px;line-height:1.3;color:var(--texto-2)}
+.reserva-fixa .info b{display:block;font-size:15px;font-weight:800;color:var(--petroleo)}
+.reserva-fixa .btn{min-height:46px;padding:12px 18px;white-space:nowrap;flex:none}
+@media (max-width:560px){.reserva-fixa .claro{display:none}}
+@media (min-width:761px){.reserva-fixa{left:auto;right:24px;bottom:24px;max-width:580px;border:1px solid var(--linha);padding:8px 8px 8px 20px}}
+body.travado .reserva-fixa{display:none}
+
+/* Folder */
+.folder{position:fixed;inset:0;z-index:30;background:var(--fundo);overflow-y:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.folder-barra{position:sticky;top:0;z-index:2;background:var(--fundo);border-bottom:1px solid var(--linha)}
+.folder-barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+.folder-barra img{height:44px;width:auto}
+.folder-capa{position:relative;min-height:380px;display:grid;background:var(--verde);overflow:hidden}
+.folder-capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.folder-capa .sombra{position:absolute;inset:0;background:linear-gradient(180deg,rgba(51,67,67,.05) 30%,rgba(44,65,67,.92) 100%)}
+.folder-capa .wrap{position:relative;align-self:end;width:100%;padding-block:28px;display:grid;gap:10px}
+.folder-capa .rotulo{color:var(--dourado)}
+.folder-capa h2{color:var(--creme);font-size:clamp(34px,6vw,58px);max-width:16ch}
+.folder-capa p{margin:0;color:var(--creme);max-width:56ch;font-size:16px}
+@media (min-width:760px){.folder-capa{min-height:500px}}
+.bloco{padding-block:32px;display:grid;gap:16px}
+.bloco + .bloco{border-top:1px solid var(--linha)}
+.bloco p.txt{margin:0;max-width:64ch;color:var(--texto-2);font-size:16px}
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha)}
+@media (max-width:760px){.numeros{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.numeros div{background:var(--papel);padding:16px;display:grid;gap:4px}
+.numeros strong{font-family:var(--display);font-size:clamp(34px,5vw,46px);font-weight:600;line-height:1;color:var(--petroleo)}
+.numeros span{font-size:12px;font-weight:500;color:var(--texto-2)}
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (max-width:760px){.galeria{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.g-item{position:relative;display:block;border:0;padding:0;margin:0;cursor:zoom-in;background:var(--divisoria);overflow:hidden;aspect-ratio:4/3;max-width:100%}
+.g-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.g-item:hover img{transform:scale(1.04)}
+.g-item span{position:absolute;left:0;bottom:0;font-size:12px;font-weight:600;color:var(--creme);background:rgba(51,67,67,.88);padding:6px 10px}
+.g-largo{grid-column:span 2}
+@media (max-width:760px){.g-largo{grid-column:1/-1}}
+.g-panorama{aspect-ratio:16/9;width:100%}
+.lazer{display:grid;gap:16px}
+.nivel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--papel);border:1px solid var(--linha);overflow:hidden}
+.nivel:nth-child(even) .nivel-fotos{order:2}
+@media (max-width:760px){.nivel{grid-template-columns:minmax(0,1fr)}.nivel:nth-child(even) .nivel-fotos{order:0}}
+.nivel-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--linha)}
+.nivel-fotos .g-item{aspect-ratio:auto;min-height:150px}
+.nivel-fotos .g-item:first-child{grid-column:1/-1;min-height:240px}
+.nivel-fotos.um .g-item{min-height:260px}
+.nivel-txt{padding:22px;display:grid;gap:10px;align-content:center}
+.nivel-txt h3{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:0}
+.nivel-txt p{margin:0;font-size:14px;color:var(--texto-2)}
+.nivel-txt ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.nivel-txt li{font-size:12px;font-weight:600;color:var(--petroleo);background:var(--creme);padding:6px 10px}
+.legenda-mapa{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px;margin:0;padding:0;list-style:none;font-size:14px;color:var(--texto-2)}
+.legenda-mapa b{display:inline-block;width:22px;color:var(--laranja);font-weight:800}
+.tamanhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tamanho{background:var(--papel);border:1px solid var(--linha);padding:18px;display:grid;gap:6px;align-content:start}
+.tamanho strong{font-family:var(--display);font-size:34px;font-weight:600;line-height:1;color:var(--petroleo)}
+.tamanho p{margin:0;font-size:14px;color:var(--texto-2)}
+.tamanho p b{color:var(--petroleo)}
+.folder-cta{background:var(--verde);padding:26px;display:grid;gap:12px;justify-items:start}
+.folder-cta .rotulo{color:var(--dourado)}
+.folder-cta h2{color:var(--creme)}
+.folder-cta p{margin:0;color:var(--bruma);max-width:56ch}
+.folder-cta .btn{background:var(--creme);color:var(--petroleo)}
+.folder-cta .btn:hover{background:var(--branco)}
+
+.zoom{position:fixed;inset:0;z-index:40;background:rgba(28,40,41,.95);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;object-fit:contain}
+.zoom span{position:absolute;bottom:max(14px,env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:14px;color:var(--creme)}
+
+footer.rodape{background:var(--verde);color:var(--bruma);margin-top:36px}
+footer.rodape .wrap{padding-block:28px;display:grid;gap:10px;font-size:13px}
+footer.rodape img{height:52px;width:auto}
+footer.rodape p{margin:0;max-width:80ch}
+footer.rodape b{color:var(--creme);user-select:all}
+@media (prefers-reduced-motion:no-preference){.ficha{animation:entra .22s ease-out}.folder{animation:sobe .25s ease-out}@keyframes entra{from{transform:translateY(12px);opacity:.6}to{transform:none;opacity:1}}@keyframes sobe{from{opacity:.4}to{opacity:1}}}
+@media (prefers-reduced-motion:reduce){.capa img,.g-item img{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="topo">
+    <div class="linha">
+      <img src="logo-clareia.png" alt="Clareia · Água. Areia. Ar. Estar.">
+      <span class="carimbo" id="carimbo">Tabela de nov/2026 · conferida em 20/11/2026 às 17h52</span>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="titulo">
+    <div class="rotulo">Barrinha · Garopaba/SC</div>
+    <h1 id="titulo">Escolha o seu lote no Clareia</h1>
+    <p>Restam 18 lotes num condomínio a 300 m da praia. Conheça o lugar no folder, depois toque em qualquer lote para ver o valor, a área e o fluxo de pagamento e pedir a sua reserva pelo WhatsApp.</p>
+  </section>
+
+  <button class="capa" type="button" id="abrir-folder" aria-label="Abrir o folder do Clareia com fotos, lazer e implantação">
+    <img src="02-aerea-obra-praia-lagoa.jpg" alt="">
+    <span class="sombra"></span>
+    <span class="selo">20 fotos e o mapa</span>
+    <span class="txt">
+      <span class="rotulo">Folder do condomínio</span>
+      <h2>Conheça o Clareia antes de escolher</h2>
+      <p>72 lotes de 450 a 643 m² entre a lagoa e o mar, com Casa Clareia, ilha esportiva, passarela, ponte e trilha no bosque.</p>
+      <span class="abrir">Ver o folder completo</span>
+    </span>
+  </button>
+
+  <section class="resumo" aria-label="Resumo da disponibilidade">
+    <div class="painel">
+      <div class="rotulo">O condomínio hoje</div>
+      <div class="placar">
+        <div><strong id="n-total">72</strong><span>lotes no total</span></div>
+        <div><strong id="n-ven">54</strong><span>já vendidos</span></div>
+        <div class="livres"><strong id="n-liv">18</strong><span>disponíveis</span></div>
+      </div>
+      <div class="barra" aria-hidden="true"><i class="b-ven" id="b-ven"></i><i class="b-liv" id="b-liv"></i></div>
+      <div class="barra-leg"><span id="pct-ven">75% vendido</span><span id="pct-liv">25% disponível</span></div>
+    </div>
+    <div class="painel">
+      <div class="rotulo">Disponíveis por tamanho</div>
+      <div class="faixas" id="faixas"></div>
+    </div>
+  </section>
+
+  <section class="especial" aria-labelledby="t-esp">
+    <div class="cab">
+      <span class="faixa-laranja">Condição especial até 30/11</span>
+      <h2 id="t-esp">Quatro lotes perto da Casa Clareia e da ilha esportiva</h2>
+      <p>Valor promocional com a mesma forma de pagamento da tabela. Toque num lote para ver o fluxo completo.</p>
+    </div>
+    <div class="quatro" id="quatro"></div>
+  </section>
+
+  <section class="condicao" aria-labelledby="t-cond">
+    <div class="rotulo">Condição de pagamento</div>
+    <h2 id="t-cond">Você paga direto, até depois da entrega</h2>
+    <ul class="passos">
+      <li><strong>25%</strong><span>de entrada, em 3 vezes</span></li>
+      <li><strong>22%</strong><span>em 11 mensais até a entrega</span></li>
+      <li><strong>18%</strong><span>numa parcela anual</span></li>
+      <li><strong>7%</strong><span>na entrega, prevista para nov/2027</span></li>
+      <li><strong>28%</strong><span>em 36 mensais, com juros de 1% a.m.</span></li>
+    </ul>
+    <p>Valores da tabela de novembro de 2026. A tabela é reajustada todo mês pelo INCC, o índice do custo da construção. As 36 parcelas finais já incluem os juros (Tabela Price).</p>
+  </section>
+
+  <section class="historico" aria-label="Histórico do condomínio">
+    <strong>+21,5%</strong>
+    <p><b>Foi quanto subiu o valor médio dos lotes vendidos no Clareia em menos de 12 meses</b> (R$ 314 mil a mais por lote, segundo o material comercial de meados de 2026). É um dado do que já aconteceu, não uma promessa para o futuro.</p>
+  </section>
+
+  <section class="espelho" aria-labelledby="t-lotes" id="espelho">
+    <div class="rotulo">Mapa de vendas</div>
+    <h2 id="t-lotes">Os 72 lotes, no mapa e na lista</h2>
+    <div class="ferramentas" role="group" aria-label="Filtrar lotes">
+      <button class="chip" type="button" data-f="todos" aria-pressed="true" id="f-todos">Todos</button>
+      <button class="chip ch-promo" type="button" data-f="promo" aria-pressed="false" id="f-promo">Condição especial</button>
+      <button class="chip" type="button" data-f="p" aria-pressed="false" id="f-p">450 a 470 m²</button>
+      <button class="chip" type="button" data-f="m" aria-pressed="false" id="f-m">480 a 530 m²</button>
+      <button class="chip" type="button" data-f="g" aria-pressed="false" id="f-g">Acima de 530 m²</button>
+      <label class="toggle" for="so-livres"><input type="checkbox" id="so-livres"> Só disponíveis</label>
+    </div>
+    <div class="legenda">
+      <span><i class="l3"></i>Condição especial até 30/11</span>
+      <span><i class="l1"></i>Disponível: toque para ver e reservar</span>
+      <span><i class="l2"></i>Vendido</span>
+    </div>
+    <div class="mapa-box">
+      <div class="mapa" id="mapa"><img src="mapa-lotes.jpg" alt="Mapa de implantação do Clareia com os 72 lotes: verdes disponíveis, vermelhos vendidos"></div>
+    </div>
+    <p class="mapa-dica">No mapa, verde está à venda e vermelho já foi vendido. O anel amarelo marca os lotes da condição especial. Toque num círculo para abrir o lote.</p>
+    <div class="grade" id="grade"></div>
+  </section>
+</div>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img src="logo-clareia-creme.png" alt="Clareia">
+    <p>Condomínio Clareia Barrinha, Garopaba/SC. Disponibilidade e valores da tabela de novembro de 2026, sujeitos a alteração sem aviso prévio. A reserva é uma solicitação de prioridade e só vale depois da análise e confirmação da loteadora. Projeto de arquitetura: Arte Arquitetura (CAU A11835-4). Paisagismo: Krebs+ Arquitetura Paisagística (CAU A7292-3). Imagens meramente ilustrativas.</p>
+    <p>Atendimento: João Brum, gerente de vendas · WhatsApp <b>(51) 99816-6452</b></p>
+  </div>
+</footer>
+
+<div class="reserva-fixa" role="region" aria-label="Fazer reserva">
+  <div class="info"><b id="rf-livres">18 lotes disponíveis</b>Peça a reserva do seu pelo WhatsApp</div>
+  <button class="btn claro" type="button" id="rf-ver">Ver lotes</button>
+  <a class="btn" id="rf-reservar" href="#" target="_blank" rel="noopener">Quero reservar</a>
+</div>
+
+<div class="veu" id="veu" hidden></div>
+<aside class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-titulo" hidden>
+  <div class="ficha-cab">
+    <div>
+      <div class="rotulo" id="f-sub">Quadra A</div>
+      <h2 id="f-titulo">Lote A2</h2>
+      <span class="estado" id="f-estado">Disponível</span>
+    </div>
+    <button class="fechar" type="button" id="fechar">Fechar</button>
+  </div>
+  <div class="ficha-corpo" id="f-corpo"></div>
+  <div class="ficha-pe" id="f-pe"></div>
+</aside>
+
+<div class="folder" id="folder" role="dialog" aria-modal="true" aria-labelledby="fo-titulo" hidden>
+  <div class="folder-barra">
+    <div class="wrap">
+      <img src="logo-clareia.png" alt="Clareia">
+      <button class="fechar" type="button" id="fechar-folder">Voltar aos lotes</button>
+    </div>
+  </div>
+  <div class="folder-capa">
+    <img src="01-vista-aerea-praia.jpg" alt="Vista aérea da Barrinha, em Garopaba, com a praia e a lagoa">
+    <div class="sombra"></div>
+    <div class="wrap">
+      <div class="rotulo">Água. Areia. Ar. Estar.</div>
+      <h2 id="fo-titulo">O espírito da Barrinha a um passo de casa</h2>
+      <p>Um condomínio de lotes em Garopaba/SC, a 300 m da praia, desenhado em volta de dois grandes bosques, com passarela, ponte e trilha.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="bloco" aria-label="O condomínio em números">
+      <div class="rotulo">O condomínio em números</div>
+      <div class="numeros">
+        <div><strong>72</strong><span>lotes, de 450 a 643 m²</span></div>
+        <div><strong>300 m</strong><span>da praia</span></div>
+        <div><strong>75%</strong><span>já vendido: 54 de 72</span></div>
+        <div><strong>nov/2027</strong><span>entrega prevista</span></div>
+      </div>
+      <p class="txt">O paisagismo natural dá o tom: áreas verdes no centro, cortadas por passarela e ponte, e a Casa Clareia como ponto de encontro dos moradores.</p>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-gal">
+      <div class="rotulo">Galeria</div>
+      <h2 id="t-gal">O lugar, de cima e de perto</h2>
+      <p class="txt">Toque numa foto para ampliar.</p>
+      <div class="galeria">
+        <button class="g-item g-largo" type="button" data-zoom="03-portico.jpg" data-leg="Pórtico de entrada"><img src="03-portico.jpg" alt="Pórtico de entrada do condomínio" loading="lazy"><span>Pórtico</span></button>
+        <button class="g-item" type="button" data-zoom="15-aerea-noturna.jpg" data-leg="O condomínio à noite"><img src="15-aerea-noturna.jpg" alt="Vista aérea noturna do condomínio" loading="lazy"><span>À noite</span></button>
+        <button class="g-item" type="button" data-zoom="19-caminho-da-praia.jpg" data-leg="Caminho da praia"><img src="19-caminho-da-praia.jpg" alt="Caminho de areia até a praia" loading="lazy"><span>Caminho da praia</span></button>
+        <button class="g-item" type="button" data-zoom="06-passarela.jpg" data-leg="Passarela sobre o campo"><img src="06-passarela.jpg" alt="Passarela de madeira sobre o campo" loading="lazy"><span>Passarela</span></button>
+        <button class="g-item" type="button" data-zoom="07-trilha.jpg" data-leg="Trilha no bosque, vista de cima"><img src="07-trilha.jpg" alt="Trilha no meio do bosque, vista aérea" loading="lazy"><span>Trilha</span></button>
+        <button class="g-item" type="button" data-zoom="25-bosque.jpg" data-leg="Pedalando no bosque"><img src="25-bosque.jpg" alt="Moradora pedalando na trilha do bosque" loading="lazy"><span>Bosque</span></button>
+        <button class="g-item g-largo" type="button" data-zoom="18-passarela-bicicleta.jpg" data-leg="Passarela e estar"><img src="18-passarela-bicicleta.jpg" alt="Criança de bicicleta na passarela" loading="lazy"><span>Estar passarela</span></button>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-local">
+      <div class="rotulo">Localização</div>
+      <h2 id="t-local">Na Barrinha, entre a lagoa e o mar</h2>
+      <p class="txt">Garopaba, no litoral sul de Santa Catarina. Os lotes ficam a 300 m da praia. A obra está em andamento, com a infraestrutura e o urbanismo na reta final.</p>
+      <div class="galeria">
+        <button class="g-item g-largo" type="button" data-zoom="01-vista-aerea-praia.jpg" data-leg="A Barrinha e a praia, vistas de cima"><img src="01-vista-aerea-praia.jpg" alt="Vista aérea da Barrinha com a praia" loading="lazy"><span>A Barrinha</span></button>
+        <button class="g-item" type="button" data-zoom="12-aerea-obra-3.jpg" data-leg="A obra, com o mar ao fundo"><img src="12-aerea-obra-3.jpg" alt="Vista aérea da obra com o mar ao fundo" loading="lazy"><span>A obra hoje</span></button>
+        <button class="g-item" type="button" data-zoom="13-aerea-obra-4.jpg" data-leg="Ruas do condomínio em obra"><img src="13-aerea-obra-4.jpg" alt="Ruas do condomínio em obra" loading="lazy"><span>Ruas em obra</span></button>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-lazer">
+      <div class="rotulo">Áreas comuns</div>
+      <h2 id="t-lazer">Lugares para estar</h2>
+      <div class="lazer">
+        <article class="nivel">
+          <div class="nivel-fotos">
+            <button class="g-item" type="button" data-zoom="04-casa-clareia-fachada.jpg" data-leg="Casa Clareia"><img src="04-casa-clareia-fachada.jpg" alt="Fachada da Casa Clareia" loading="lazy"></button>
+            <button class="g-item" type="button" data-zoom="20-estar-lareira.jpg" data-leg="Casa Clareia · estar lareira"><img src="20-estar-lareira.jpg" alt="Estar com lareira" loading="lazy"></button>
+            <button class="g-item" type="button" data-zoom="09-academia.jpg" data-leg="Casa Clareia · academia by Studio Pretto"><img src="09-academia.jpg" alt="Academia" loading="lazy"></button>
+            <button class="g-item" type="button" data-zoom="21-sala-de-leitura.jpg" data-leg="Casa Clareia · sala de leitura"><img src="21-sala-de-leitura.jpg" alt="Sala de leitura" loading="lazy"></button>
+            <button class="g-item" type="button" data-zoom="23-sala-de-jogos.jpg" data-leg="Casa Clareia · sala de jogos"><img src="23-sala-de-jogos.jpg" alt="Sala de jogos" loading="lazy"></button>
+          </div>
+          <div class="nivel-txt">
+            <div class="rotulo">Casa Clareia</div>
+            <h3>O clube dos moradores</h3>
+            <p>Junto ao pórtico, com varanda e vista para o bosque.</p>
+            <ul><li>Estar varanda</li><li>Estar lareira</li><li>Estar superior</li><li>Academia by Studio Pretto</li><li>Sala de leitura</li><li>Sala de meditação</li><li>Sala de jogos</li></ul>
+          </div>
+        </article>
+        <article class="nivel">
+          <div class="nivel-fotos um">
+            <button class="g-item" type="button" data-zoom="16-ilha-esportiva-beach-tennis.jpg" data-leg="Ilha esportiva · quadras de areia"><img src="16-ilha-esportiva-beach-tennis.jpg" alt="Quadra de areia da ilha esportiva" loading="lazy"></button>
+          </div>
+          <div class="nivel-txt">
+            <div class="rotulo">Ilha esportiva</div>
+            <h3>Esporte na areia</h3>
+            <ul><li>Quadras de areia</li><li>Ping pong</li><li>Estar das redes</li></ul>
+          </div>
+        </article>
+        <article class="nivel">
+          <div class="nivel-fotos">
+            <button class="g-item" type="button" data-zoom="08-recanto-fogo-de-chao.jpg" data-leg="Recanto fogo de chão"><img src="08-recanto-fogo-de-chao.jpg" alt="Recanto com fogo de chão ao pôr do sol" loading="lazy"></button>
+            <button class="g-item" type="button" data-zoom="17-playground-bosque.jpg" data-leg="Playground bosque"><img src="17-playground-bosque.jpg" alt="Playground no bosque" loading="lazy"></button>
+            <button class="g-item" type="button" data-zoom="22-sala-de-meditacao.jpg" data-leg="Casa Clareia · sala de meditação"><img src="22-sala-de-meditacao.jpg" alt="Sala de meditação" loading="lazy"></button>
+          </div>
+          <div class="nivel-txt">
+            <div class="rotulo">Bosque e trilha</div>
+            <h3>Natureza dentro do condomínio</h3>
+            <ul><li>Passarela e estar passarela</li><li>Ponte</li><li>Estar sunset</li><li>Trilha</li><li>Playground bosque</li><li>Recanto da trilha</li><li>Recanto fogo de chão</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-impl">
+      <div class="rotulo">Implantação</div>
+      <h2 id="t-impl">Onde fica cada lote</h2>
+      <p class="txt">Toque no mapa para ampliar. As letras marcam as áreas comuns.</p>
+      <button class="g-item g-panorama" type="button" data-zoom="mapa-lotes.jpg" data-leg="Mapa de implantação, tabela de novembro de 2026" style="aspect-ratio:1882/1860"><img src="mapa-lotes.jpg" alt="Mapa de implantação com os lotes e as áreas comuns" loading="lazy" style="object-fit:contain"></button>
+      <ul class="legenda-mapa">
+        <li><b>A</b>Pórtico</li><li><b>B</b>Estar pórtico</li><li><b>C</b>Casa Clareia</li><li><b>D</b>Acesso secundário</li>
+        <li><b>E</b>Ilha esportiva</li><li><b>F</b>Passarela</li><li><b>G</b>Ponte</li><li><b>H</b>Estar sunset</li>
+        <li><b>I</b>Trilha</li><li><b>J</b>Playground bosque</li><li><b>K</b>Recanto da trilha</li><li><b>L</b>Recanto fogo de chão</li>
+      </ul>
+      <div class="rotulo" style="margin-top:8px">Lotes disponíveis por tamanho</div>
+      <div class="tamanhos" id="tamanhos"></div>
+    </section>
+
+    <section class="bloco">
+      <div class="folder-cta">
+        <div class="rotulo">Próximo passo</div>
+        <h2>Gostou do lugar? Escolha o seu lote</h2>
+        <p>Restam <span id="cta-livres">18</span> lotes. Veja o valor e a condição de cada um e peça a sua reserva pelo WhatsApp.</p>
+        <button class="btn" type="button" id="ir-lotes">Ver os lotes disponíveis</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="zoom" id="zoom" hidden><img id="zoom-img" alt=""><span id="zoom-leg"></span></div>
+
+<script>
+const WHATS="5551998166452";
+/* Disponíveis da tabela nov/2026: lote,quadra,área,valor,entrada3x,mensal11x,anual,entrega,parcela36x */
+const DISP=[
+[2,"A",450.77,1804000,150333.33,36080,324720,126280,16777.21],
+[4,"A",454.96,1815000,151250,36300,326700,127050,16879.51],
+[10,"A",469.30,1868000,155666.67,37360,336240,130760,17372.41],
+[12,"A",456.66,1930000,160833.33,38600,347400,135100,17949.01],
+[16,"A",528.28,2232000,186000,44640,401760,156240,20757.62],
+[24,"C",450.38,1910000,159166.67,38200,343800,133700,17763.01],
+[25,"C",455.34,1920000,160000,38400,345600,134400,17856.01],
+[26,"C",540.00,2593000,216083.33,51860,466740,181510,24114.92],
+[27,"C",526.45,2521000,210083.33,50420,453780,176470,23445.32],
+[35,"D",566.49,2842000,236833.33,56840,511560,198940,26430.62],
+[48,"E",642.54,2198000,183166.67,43960,395640,153860,20441.41],
+[49,"E",508.37,2438000,203166.67,48760,438840,170660,22673.42],
+[51,"F",454.55,1920000,160000,38400,345600,134400,17856.01],
+[60,"F",482.40,2033000,169416.67,40660,365940,142310,18906.91],
+[61,"F",538.50,2273000,189416.67,45460,409140,159110,21138.92],
+[63,"F",501.06,2116000,176333.33,42320,380880,148120,19678.81],
+[69,"G",578.92,2438000,203166.67,48760,438840,170660,22673.42],
+[70,"G",548.88,2313000,192750,46260,416340,161910,21510.92]];
+/* Condição especial até 30/11/2026: lote -> valor promocional (mesma estrutura de pagamento) */
+const PROMO={2:1430000,4:1500000,24:1490000,25:1530000};
+/* Posição de cada lote no mapa (% da largura, % da altura) */
+const POS="1:92.84,8.30;2:92.39,12.44;3:91.72,16.79;4:91.05,20.79;5:90.26,24.65;6:90.13,28.16;7:89.66,31.89;8:89.34,35.86;9:88.86,39.65;10:88.65,43.21;11:88.06,46.93;12:88.44,51.12;13:87.91,55.18;14:87.42,59.69;15:87.32,64.27;16:86.89,68.81;17:84.93,73.35;18:81.99,77.09;19:78.27,51.01;20:76.47,46.61;21:73.90,43.04;22:70.20,40.51;23:65.57,38.43;24:82.82,11.50;25:82.19,15.23;26:80.36,19.26;27:76.92,22.33;28:73.18,23.89;29:69.53,25.09;30:65.93,26.24;31:62.45,27.11;32:58.74,28.90;33:54.95,30.78;34:43.79,54.28;35:45.71,59.06;36:44.82,70.19;37:41.42,68.02;38:38.42,65.66;39:35.53,63.55;40:32.66,61.62;41:29.47,59.88;42:26.43,57.70;43:22.96,55.46;44:19.54,52.45;45:16.47,49.47;46:13.59,46.16;47:11.41,42.48;48:8.79,37.86;49:42.44,45.51;50:38.12,47.14;51:34.01,47.57;52:29.91,46.92;53:25.82,44.75;54:22.72,41.92;55:20.14,38.43;56:18.01,34.57;57:16.11,30.75;58:15.07,26.80;59:14.99,22.40;60:16.40,18.35;61:17.81,14.28;62:20.86,11.18;63:24.36,9.72;64:28.47,9.28;65:32.53,9.41;66:37.95,9.21;67:42.20,9.04;68:46.07,10.20;69:50.52,11.43;70:55.15,10.97;71:59.20,9.07;72:63.21,7.02";
+
+const $=id=>document.getElementById(id);
+const brl=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+const m2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" m²";
+const price36=pv=>pv*0.01/(1-Math.pow(1.01,-36));
+const faixaDe=a=>a<475?"p":a<=530?"m":"g";
+const NOME_FAIXA={p:"450 a 470 m²",m:"480 a 530 m²",g:"Acima de 530 m²"};
+
+const POSM={};POS.split(";").forEach(s=>{const [n,xy]=s.split(":");const [x,y]=xy.split(",");POSM[+n]={x:+x,y:+y}});
+const L=[];for(let n=1;n<=72;n++)L.push({n,livre:false});
+DISP.forEach(([n,q,a,v,e3,m11,an,en,p36])=>{Object.assign(L[n-1],{livre:true,q,a,v,e3,m11,an,en,p36,f:faixaDe(a),promo:PROMO[n]||0})});
+const nome=x=>x.livre?x.q+x.n:"Lote "+String(x.n).padStart(2,"0");
+const livres=()=>L.filter(x=>x.livre);
+
+function fluxo(x){
+  const v=x.promo||x.v;
+  if(!x.promo)return {v,e3:x.e3,m11:x.m11,an:x.an,en:x.en,p36:x.p36};
+  return {v,e3:v*.25/3,m11:v*.22/11,an:v*.18,en:v*.07,p36:price36(v*.28)};
+}
+function wa(msg){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg)}
+
+/* Resumo */
+(function(){
+  const t=L.length,lv=livres().length,ve=t-lv;
+  $("n-total").textContent=t;$("n-ven").textContent=ve;$("n-liv").textContent=lv;$("cta-livres").textContent=lv;
+  $("rf-livres").textContent=lv+" lotes disponíveis";
+  $("b-ven").style.width=(ve/t*100)+"%";$("b-liv").style.width=(lv/t*100)+"%";
+  $("pct-ven").textContent=Math.round(ve/t*100)+"% vendido";$("pct-liv").textContent=Math.round(lv/t*100)+"% disponível";
+  const html=["p","m","g"].map(f=>{
+    const l=livres().filter(x=>x.f===f);
+    const menor=Math.min(...l.map(x=>x.promo||x.v));
+    const temPromo=l.some(x=>x.promo);
+    return `<div class="faixa"><b>${NOME_FAIXA[f]}</b><span class="qtd">${l.length} disponíveis</span><small>a partir de <b>${brl0(menor)}</b>${temPromo?" na condição especial":""}</small></div>`;
+  }).join("");
+  $("faixas").innerHTML=html;
+  $("tamanhos").innerHTML=["p","m","g"].map(f=>{
+    const l=livres().filter(x=>x.f===f);
+    return `<div class="tamanho"><strong>${NOME_FAIXA[f]}</strong><p><b>${l.length} disponíveis:</b> ${l.map(nome).join(", ")}.</p><p>A partir de <b>${brl0(Math.min(...l.map(x=>x.promo||x.v)))}</b>.</p></div>`;
+  }).join("");
+  $("quatro").innerHTML=Object.keys(PROMO).map(n=>{const x=L[n-1];return `<button type="button" data-lote="${x.n}" aria-label="Ver o lote ${nome(x)}"><span class="num">${nome(x)}</span><s>de ${brl0(x.v)}</s><b>${brl0(x.promo)}</b><small>${m2(x.a)}</small></button>`}).join("");
+  $("rf-reservar").href=wa("Olá, João! Vi a tabela de lotes do Clareia e quero reservar um lote. Pode me ajudar?");
+})();
+
+/* Filtros, mapa e grade */
+let filtro="todos";
+function passa(x){
+  if($("so-livres").checked&&!x.livre)return false;
+  if(filtro==="todos")return true;
+  if(!x.livre)return false;
+  if(filtro==="promo")return !!x.promo;
+  return x.f===filtro;
+}
+function pinos(mapa,sel,filtrar){
+  mapa.querySelectorAll(".pino").forEach(p=>p.remove());
+  L.forEach(x=>{
+    const p=POSM[x.n];const b=document.createElement("button");
+    b.type="button";b.className="pino "+(x.livre?"liv":"ven")+(x.promo?" promo":"")+(filtrar&&!passa(x)?" apagado":"")+(x.n===sel?" sel":"");
+    b.style.left=p.x+"%";b.style.top=p.y+"%";b.dataset.lote=x.n;b.textContent=String(x.n).padStart(2,"0");
+    b.setAttribute("aria-label",x.livre?`Lote ${nome(x)}, disponível, ${brl0(x.promo||x.v)}`:`${nome(x)}, vendido`);
+    mapa.appendChild(b);
+  });
+}
+function miniMapa(n){
+  const p=POSM[n],k=2.6;
+  const left=Math.min(0,Math.max(-(k-1)*100,50-p.x*k));
+  const topPct=Math.min(0,Math.max(-((k*1860/1882)*(4/3)-1)*100,50-p.y*k*(1860/1882)*(4/3)));
+  return `<div><div class="rotulo" style="margin-bottom:8px">Onde fica</div><div class="mini" id="mini"><div class="mapa" style="left:${left}%;top:${topPct}%"><img src="mapa-lotes.jpg" alt="Localização do lote no mapa do condomínio"></div></div><div class="mini-leg"><span><i style="background:#21a35a"></i>À venda</span><span><i style="background:#d32f2f"></i>Vendido</span><span><i style="background:#fff;box-shadow:0 0 0 3px #ffd400"></i>Condição especial</span><span><i style="background:var(--laranja)"></i>Este lote</span></div></div>`;
+}
+function render(){
+  pinos($("mapa"),0,true);
+  const vis=L.filter(passa);
+  $("grade").innerHTML=vis.length?vis.map(x=>{
+    if(!x.livre)return `<button type="button" class="lote ven" data-lote="${x.n}" aria-label="${nome(x)}, vendido"><b>${String(x.n).padStart(2,"0")}</b><small>Vendido</small></button>`;
+    return `<button type="button" class="lote liv${x.promo?" promo":""}" data-lote="${x.n}" aria-label="Lote ${nome(x)}, ${m2(x.a)}, ${brl0(x.promo||x.v)}"><b>${nome(x)}</b><small>${m2(x.a)}</small><small>${x.promo?"por ":""}${brl0(x.promo||x.v)}</small></button>`;
+  }).join(""):`<div class="vazio">Nenhum lote com esse filtro.</div>`;
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  filtro=c.dataset.f;document.querySelectorAll(".chip").forEach(k=>k.setAttribute("aria-pressed",String(k===c)));render();
+}));
+$("so-livres").addEventListener("change",render);
+render();
+
+/* Ficha */
+let ultimoFoco=null;
+function abrirFicha(n){
+  const x=L[n-1];ultimoFoco=document.activeElement;
+  $("f-titulo").textContent=x.livre?"Lote "+nome(x):nome(x);
+  const est=$("f-estado");
+  if(!x.livre){
+    $("f-sub").textContent="Clareia · Barrinha";
+    est.textContent="Vendido";est.className="estado ven";
+    $("f-corpo").innerHTML=`<div class="aviso"><b>Este lote já foi vendido</b><p>Ainda restam ${livres().length} lotes disponíveis. Os verdes no mapa estão à venda: toque num deles.</p></div>`+miniMapa(x.n);
+    $("f-pe").innerHTML=`<button class="btn" type="button" id="f-ver-livres">Ver os lotes disponíveis</button>`;
+    $("f-ver-livres").onclick=()=>{fecharFicha();$("so-livres").checked=true;render();$("espelho").scrollIntoView({behavior:"smooth"})};
+  }else{
+    const fl=fluxo(x);
+    $("f-sub").textContent="Quadra "+x.q+" · lote "+x.n;
+    est.textContent=x.promo?"Condição especial até 30/11":"Disponível";est.className="estado"+(x.promo?" promo":"");
+    $("f-corpo").innerHTML=miniMapa(x.n)+`
+      <div class="dados">
+        <div><span>Quadra</span><b>${x.q}</b></div>
+        <div><span>Lote</span><b>${x.n}</b></div>
+        <div><span>Área privativa</span><b>${m2(x.a)}</b></div>
+        <div><span>Valor por m²</span><b>${brl0(fl.v/x.a)}</b></div>
+      </div>
+      <div class="valor">
+        <div class="rotulo">${x.promo?"Valor na condição especial":"Valor total"}</div>
+        ${x.promo?`<s>de ${brl0(x.v)} (tabela de novembro)</s>`:""}
+        <div class="preco">${brl0(fl.v)}</div>
+        ${x.promo?`<span class="economia">${brl0(x.v-x.promo)} abaixo da tabela</span>`:""}
+      </div>
+      <div>
+        <div class="rotulo" style="margin-bottom:8px">Como você paga</div>
+        <div class="fluxo">
+          <div><span>Entrada 25%, em 3x</span><b>3x ${brl(fl.e3)}</b></div>
+          <div><span>Mensais pré-chaves 22%</span><b>11x ${brl(fl.m11)}</b></div>
+          <div><span>Parcela anual 18%</span><b>1x ${brl(fl.an)}</b></div>
+          <div><span>Na entrega 7%</span><b>1x ${brl(fl.en)}</b></div>
+          <div><span>Financiamento direto 28%, com juros</span><b>36x ${brl(fl.p36)}</b></div>
+        </div>
+      </div>
+      <p class="nota">Tabela de novembro de 2026, reajustada todo mês pelo INCC. As 36 parcelas incluem juros de 1% ao mês (Tabela Price).${x.promo?" Condição especial válida até 30/11/2026.":""} A reserva é uma solicitação de prioridade, confirmada depois da análise da loteadora.</p>`;
+    const msg=`Olá, João! Vi a tabela do Clareia e quero reservar o lote ${nome(x)} (quadra ${x.q}, ${m2(x.a)}, ${brl0(fl.v)}${x.promo?" na condição especial":""}). Pode me ajudar?`;
+    $("f-pe").innerHTML=`<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">Quero reservar o lote ${nome(x)}</a><div class="pe-nota">Abre o WhatsApp do João Brum, gerente de vendas: <b>(51) 99816-6452</b></div>`;
+  }
+  const mm=document.querySelector("#mini .mapa");if(mm)pinos(mm,x.n,false);
+  $("f-corpo").scrollTop=0;
+  $("veu").hidden=false;$("ficha").hidden=false;document.body.classList.add("travado");$("fechar").focus();
+}
+function fecharFicha(){$("veu").hidden=true;$("ficha").hidden=true;if($("folder").hidden)document.body.classList.remove("travado");if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lote]");if(b)abrirFicha(+b.dataset.lote)});
+$("fechar").onclick=fecharFicha;$("veu").onclick=fecharFicha;
+
+/* Folder */
+function abrirFolder(){$("folder").hidden=false;$("folder").scrollTop=0;document.body.classList.add("travado");$("fechar-folder").focus()}
+function fecharFolder(){$("folder").hidden=true;document.body.classList.remove("travado")}
+$("abrir-folder").onclick=abrirFolder;$("fechar-folder").onclick=fecharFolder;
+$("ir-lotes").onclick=()=>{fecharFolder();$("so-livres").checked=true;render();$("espelho").scrollIntoView({behavior:"smooth"})};
+$("rf-ver").onclick=()=>$("espelho").scrollIntoView({behavior:"smooth"});
+
+/* Zoom */
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zoom]");if(!z)return;$("zoom-img").src=z.dataset.zoom;$("zoom-img").alt=z.dataset.leg||"";$("zoom-leg").textContent=z.dataset.leg||"";$("zoom").hidden=false});
+$("zoom").onclick=()=>{$("zoom").hidden=true};
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("zoom").hidden){$("zoom").hidden=true;return}if(!$("ficha").hidden){fecharFicha();return}if(!$("folder").hidden)fecharFolder()});
+</script>
