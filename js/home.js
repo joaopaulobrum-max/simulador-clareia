@@ -1,0 +1,121 @@
+/* Clareia Barrinha · página inicial (rolagem única) */
+
+/* ====== CONFIGURAÇÃO (muda só aqui) ====== */
+const CONFIG = {
+  zap: "5551998166452",                          // WhatsApp do João (clientes)
+  promoAte: "2026-11-30T23:59:59-03:00",         // fim da condição especial do mês (a faixa some sozinha)
+  ping: { url:"https://docs.google.com/forms/d/e/1FAIpQLSf-tgRUET4vwoaaylmyX6LCZ3ajyTHoOhdr4oprSdi-77aDwg/formResponse",
+          evento:"entry.1173936412", lote:"entry.1007517406" }
+};
+
+/* Páginas de imobiliárias parceiras: clareiabarrinhasc.com.br/<chave>/ troca o logo e o WhatsApp.
+   Exemplo: auxiliadora: { nome:"Auxiliadora Predial", logo:"img/parceiros/auxiliadora.png", zap:"55489..." } */
+const PARCEIROS = {};
+
+const parceiro = (() => {
+  const chave = (location.pathname.split("/").filter(Boolean)[0] || new URLSearchParams(location.search).get("imob") || "").toLowerCase();
+  return PARCEIROS[chave] ? { chave, ...PARCEIROS[chave] } : null;
+})();
+const ZAP = parceiro?.zap || CONFIG.zap;
+const waLink = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
+
+/* de onde veio (anúncio, corretor): ?ref= / ?utm_source= ficam guardados nesta visita */
+(function(){
+  try{
+    const q = new URLSearchParams(location.search);
+    const r = q.get("ref") || q.get("utm_source") || (parceiro ? parceiro.chave : "");
+    if(r) sessionStorage.setItem("clareia-ref", r.slice(0,60));
+  }catch(e){}
+})();
+const refAtual = () => { try{ return sessionStorage.getItem("clareia-ref")||""; }catch(e){ return ""; } };
+
+function ping(evento, extra){
+  if(!CONFIG.ping.url) return;
+  const b = new URLSearchParams();
+  b.append(CONFIG.ping.evento, evento);
+  b.append(CONFIG.ping.lote, extra||"");
+  try{ fetch(CONFIG.ping.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b}); }catch(e){}
+}
+ping("site:home", refAtual());
+
+/* logo do parceiro */
+if(parceiro){
+  document.querySelectorAll(".topo .logo, .rodape .logo").forEach(img => {
+    const box = document.createElement("span");
+    box.style.cssText = "display:inline-flex;align-items:center;gap:14px";
+    img.replaceWith(box); box.appendChild(img);
+    const p = document.createElement("img");
+    p.src = parceiro.logo; p.alt = parceiro.nome; p.className = "logo";
+    p.style.cssText = "border-left:1px solid rgba(255,255,255,.35);padding-left:14px";
+    box.appendChild(p);
+  });
+}
+
+/* menu */
+(function(){
+  const topo = document.querySelector(".topo"); if(!topo) return;
+  const burger = document.querySelector(".burger");
+  const marca = () => topo.classList.toggle("solido", scrollY > 40);
+  marca(); addEventListener("scroll", marca, {passive:true});
+  burger.addEventListener("click", ()=>{
+    const ab = topo.classList.toggle("aberto");
+    burger.setAttribute("aria-expanded", ab);
+  });
+  document.querySelectorAll(".gaveta a").forEach(a=>a.addEventListener("click",()=>{ topo.classList.remove("aberto"); burger.setAttribute("aria-expanded", false); }));
+})();
+
+/* revelar ao rolar */
+(function(){
+  const els = document.querySelectorAll(".rev");
+  if(!("IntersectionObserver" in window)){ els.forEach(e=>e.classList.add("vis")); return; }
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target);} }),{threshold:.12});
+  els.forEach(e=>io.observe(e));
+})();
+
+/* faixa da condição do mês */
+(function(){
+  const f = document.getElementById("faixa-promo"); if(!f) return;
+  const fim = new Date(CONFIG.promoAte);
+  f.hidden = !(Date.now() <= fim.getTime());
+  const d = document.getElementById("promo-data");
+  if(d) d.textContent = fim.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"});
+})();
+
+/* formulário de visita → WhatsApp */
+(function(){
+  const form = document.getElementById("form-visita"); if(!form) return;
+  const campoCor = document.getElementById("campo-corretor");
+  form.querySelectorAll("[name=atendido]").forEach(r=>r.addEventListener("change",()=>{
+    campoCor.hidden = form.atendido.value !== "sim";
+    if(!campoCor.hidden) form.corretor.focus();
+  }));
+  const erro = document.getElementById("erro");
+  form.addEventListener("submit", e=>{
+    e.preventDefault(); erro.textContent = "";
+    const f = new FormData(form);
+    if(f.get("site")) return;
+    const nome = (f.get("nome")||"").trim();
+    const zap = (f.get("zap")||"").replace(/\D/g,"");
+    const atendido = f.get("atendido");
+    const corretor = (f.get("corretor")||"").trim();
+    if(nome.length < 3){ erro.textContent = "Conta pra gente o seu nome."; form.nome.focus(); return; }
+    if(zap.length < 10 || zap.length > 13){ erro.textContent = "Confere o WhatsApp com DDD, por favor."; form.zap.focus(); return; }
+    if(!atendido){ erro.textContent = "Marque se você já está sendo atendido por um corretor."; return; }
+    if(atendido === "sim" && corretor.length < 2){ erro.textContent = "Qual o nome do seu corretor?"; form.corretor.focus(); return; }
+    const quando = f.get("quando");
+    const ref = refAtual();
+    let msg = `Olá! Sou ${nome} e vi o site do Clareia. Quero agendar uma visita`;
+    msg += quando ? ` (${quando.toLowerCase()}).` : ".";
+    if(atendido === "sim") msg += ` Já estou sendo atendido pelo corretor ${corretor}.`;
+    msg += ` Meu WhatsApp: ${f.get("zap").trim()}.`;
+    if(ref) msg += ` [origem: ${ref}]`;
+    ping("site:pedido-visita", (atendido==="sim"?"corretor:"+corretor:"sem corretor") + (ref?" | "+ref:""));
+    location.href = waLink(msg);
+  });
+})();
+
+/* botões de WhatsApp */
+document.querySelectorAll("[data-zap]").forEach(a=>{
+  const ref = refAtual();
+  a.href = waLink((a.dataset.zap || "Olá! Vi o site do Clareia e quero saber mais.") + (ref ? ` [origem: ${ref}]` : ""));
+});
