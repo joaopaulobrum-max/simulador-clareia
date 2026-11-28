@@ -10,7 +10,9 @@ const CONFIG = {
 
 /* Páginas de imobiliárias parceiras: clareiabarrinhasc.com.br/<chave>/ troca o logo e o WhatsApp.
    Exemplo: auxiliadora: { nome:"Auxiliadora Predial", logo:"img/parceiros/auxiliadora.png", zap:"55489..." } */
-const PARCEIROS = {};
+const PARCEIROS = {
+  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora.svg", zap:"" }   // zap vazio = WhatsApp do João
+};
 
 const parceiro = (() => {
   const chave = (location.pathname.split("/").filter(Boolean)[0] || new URLSearchParams(location.search).get("imob") || "").toLowerCase();
@@ -46,7 +48,7 @@ if(parceiro){
     img.replaceWith(box); box.appendChild(img);
     const p = document.createElement("img");
     p.src = parceiro.logo; p.alt = parceiro.nome; p.className = "logo";
-    p.style.cssText = "border-left:1px solid rgba(255,255,255,.35);padding-left:14px";
+    p.style.cssText = "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:" + (img.closest(".rodape") ? "52px" : "40px") + ";width:auto;max-width:44vw;object-fit:contain";
     box.appendChild(p);
   });
 }
@@ -104,7 +106,7 @@ if(parceiro){
     if(atendido === "sim" && corretor.length < 2){ erro.textContent = "Qual o nome do seu corretor?"; form.corretor.focus(); return; }
     const quando = f.get("quando");
     const ref = refAtual();
-    let msg = `Olá! Sou ${nome} e vi o site do Clareia. Quero agendar uma visita`;
+    let msg = `Olá! Sou ${nome} e vi o site do Clareia${parceiro ? ` (página da ${parceiro.nome})` : ""}. Quero agendar uma visita`;
     msg += quando ? ` (${quando.toLowerCase()}).` : ".";
     if(atendido === "sim") msg += ` Já estou sendo atendido pelo corretor ${corretor}.`;
     msg += ` Meu WhatsApp: ${f.get("zap").trim()}.`;
