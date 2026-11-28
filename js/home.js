@@ -11,9 +11,9 @@ const CONFIG = {
 /* Páginas de imobiliárias parceiras: clareiabarrinhasc.com.br/<chave>/ troca o logo e o WhatsApp.
    Exemplo: auxiliadora: { nome:"Auxiliadora Predial", logo:"img/parceiros/auxiliadora.png", zap:"55489..." } */
 const PARCEIROS = {
-  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"", semCaixa:true },   // zap vazio = WhatsApp do João
-  villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"", semCaixa:true },   // logo do site da Villaz (426 px) em branco, sem quadrado
-  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"", semCaixa:true }   // logo claro (branco + verde), sem quadrado
+  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true },   // Cássio Bivanco · zap vazio = WhatsApp do João
+  villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
+  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true }   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
 };
 
 const parceiro = (() => {
