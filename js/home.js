@@ -11,7 +11,9 @@ const CONFIG = {
 /* Páginas de imobiliárias parceiras: clareiabarrinhasc.com.br/<chave>/ troca o logo e o WhatsApp.
    Exemplo: auxiliadora: { nome:"Auxiliadora Predial", logo:"img/parceiros/auxiliadora.png", zap:"55489..." } */
 const PARCEIROS = {
-  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora.svg", zap:"" }   // zap vazio = WhatsApp do João
+  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora.svg", zap:"" },   // zap vazio = WhatsApp do João
+  villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz.webp",      zap:"" },
+  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.webp",    zap:"" }
 };
 
 const parceiro = (() => {
@@ -40,9 +42,18 @@ function ping(evento, extra){
 }
 ping("site:home", refAtual());
 
-/* logo do parceiro */
+/* topo: sem logo do Clareia (ele já está grande no centro); na página do parceiro, o logo do parceiro no canto */
+(function(){
+  const topoLogo = document.querySelector(".topo .logo"); if(!topoLogo) return;
+  if(!parceiro){ topoLogo.hidden = true; return; }
+  topoLogo.src = parceiro.logo; topoLogo.alt = parceiro.nome;
+  topoLogo.removeAttribute("width"); topoLogo.removeAttribute("height");
+  topoLogo.style.cssText = "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:46px;width:auto;max-width:60vw;object-fit:contain";
+})();
+
+/* rodapé: Clareia + parceiro lado a lado */
 if(parceiro){
-  document.querySelectorAll(".topo .logo, .rodape .logo").forEach(img => {
+  document.querySelectorAll(".rodape .logo").forEach(img => {
     const box = document.createElement("span");
     box.style.cssText = "display:inline-flex;align-items:center;gap:14px";
     img.replaceWith(box); box.appendChild(img);
