@@ -13,7 +13,7 @@ const CONFIG = {
 const PARCEIROS = {
   auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora.svg", zap:"" },   // zap vazio = WhatsApp do João
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz.webp",      zap:"" },
-  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.webp",    zap:"" }
+  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"", semCaixa:true }   // logo claro (branco + verde), sem quadrado
 };
 
 const parceiro = (() => {
@@ -48,7 +48,9 @@ ping("site:home", refAtual());
   if(!parceiro){ topoLogo.hidden = true; return; }
   topoLogo.src = parceiro.logo; topoLogo.alt = parceiro.nome;
   topoLogo.removeAttribute("width"); topoLogo.removeAttribute("height");
-  topoLogo.style.cssText = "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:46px;width:auto;max-width:60vw;object-fit:contain";
+  topoLogo.style.cssText = parceiro.semCaixa
+    ? "height:56px;width:auto;max-width:60vw;object-fit:contain"
+    : "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:46px;width:auto;max-width:60vw;object-fit:contain";
 })();
 
 /* rodapé: Clareia + parceiro lado a lado */
@@ -59,7 +61,10 @@ if(parceiro){
     img.replaceWith(box); box.appendChild(img);
     const p = document.createElement("img");
     p.src = parceiro.logo; p.alt = parceiro.nome; p.className = "logo";
-    p.style.cssText = "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:" + (img.closest(".rodape") ? "52px" : "40px") + ";width:auto;max-width:44vw;object-fit:contain";
+    const alt = img.closest(".rodape") ? 52 : 40;
+    p.style.cssText = parceiro.semCaixa
+      ? "height:" + (alt + 12) + "px;width:auto;max-width:44vw;object-fit:contain"
+      : "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:" + alt + "px;width:auto;max-width:44vw;object-fit:contain";
     box.appendChild(p);
   });
 }
