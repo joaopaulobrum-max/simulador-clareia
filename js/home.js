@@ -69,6 +69,16 @@ if(parceiro){
   });
 }
 
+/* página da imobiliária: "Área do corretor" (com senha) no menu, na gaveta e no rodapé */
+if(parceiro){
+  const url = "/" + parceiro.chave + "/corretor/";
+  document.querySelectorAll("a.corretor").forEach(a => { a.href = url; a.textContent = "Área do corretor"; });
+  document.querySelectorAll(".topo .menu, .gaveta, .rodape nav").forEach(nav => {
+    const a = document.createElement("a"); a.href = url; a.textContent = "Área do corretor";
+    nav.appendChild(a);
+  });
+}
+
 /* menu */
 (function(){
   const topo = document.querySelector(".topo"); if(!topo) return;
