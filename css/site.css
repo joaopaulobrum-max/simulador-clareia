@@ -252,3 +252,12 @@ section[id]{scroll-margin-top:var(--h-header)}
 .faq summary::after{content:"+";position:absolute;right:6px;top:12px;font:500 30px/1 var(--f-num);color:var(--laranja)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{color:var(--suave);font-weight:300;margin:0 0 18px;max-width:70ch}
+
+/* ajustes 28/11: logo grande no céu do hero, faixa mais discreta, logo do topo maior */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .logo-hero{position:absolute;z-index:1;left:50%;top:calc(var(--h-header) + 6svh);transform:translateX(-50%);width:clamp(240px,50vw,640px);height:auto;filter:drop-shadow(0 4px 24px rgba(0,0,0,.35))}
+.topo .logo{height:58px}
+:root{--h-header:84px}
+.faixa{padding-block:14px}
+.faixa .trilha{gap:40px;padding-right:40px}
+.faixa span{font-size:clamp(14px,1.8vw,18px);letter-spacing:.3em;font-weight:400}
