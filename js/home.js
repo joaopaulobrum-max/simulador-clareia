@@ -3,7 +3,7 @@
 /* ====== CONFIGURAÇÃO (muda só aqui) ====== */
 const CONFIG = {
   zap: "5551998166452",                          // WhatsApp do João (clientes)
-  promoAte: "2026-11-30T23:59:59-03:00",         // fim da condição especial do mês (a faixa some sozinha)
+  promoAte: "2026-12-31T23:59:59-03:00",         // fim da condição especial do mês (a faixa some sozinha)
   ping: { url:"https://docs.google.com/forms/d/e/1FAIpQLSf-tgRUET4vwoaaylmyX6LCZ3ajyTHoOhdr4oprSdi-77aDwg/formResponse",
           evento:"entry.1173936412", lote:"entry.1007517406" }
 };
