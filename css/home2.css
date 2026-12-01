@@ -1,0 +1,92 @@
+/* Clareia Barrinha · home v2 (dez/2026): complementa o site.css.
+   Blocos novos: mapa de lotes com ficha (lt-), carrosséis, quem faz, onde fica. */
+
+.hero .fatos{margin:14px 0 0;font-size:clamp(15px,1.9vw,18px);letter-spacing:.06em;font-weight:400;color:#E8EEEE;max-width:46ch}
+.sec h2+.lead{margin-top:0}
+
+/* ---------- carrossel (passa para o lado dentro do bloco) ---------- */
+.carro{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:34px;padding-bottom:12px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.carro figure{flex:0 0 min(82%,520px);margin:0;scroll-snap-align:start}
+.carro img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:2px}
+.carro figcaption{font-size:14px;letter-spacing:.06em;margin-top:8px;color:var(--suave)}
+.sec--pet .carro figcaption,.sec--pet2 .carro figcaption{color:var(--azul-claro)}
+.carro:focus-visible{outline:3px solid var(--laranja);outline-offset:4px}
+.carro-dica{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin:10px 0 0}
+.sec--pet .carro-dica,.sec--pet2 .carro-dica{color:var(--azul-claro)}
+
+/* ---------- depoimentos ---------- */
+.depo{flex:0 0 min(82%,380px);margin:0;scroll-snap-align:start;background:#fff;border-top:3px solid var(--laranja);padding:24px 22px;border-radius:2px;display:flex;flex-direction:column;gap:14px}
+.depo .tela{aspect-ratio:16/10;background:var(--pet) center/cover no-repeat;display:grid;place-items:center;color:var(--azul-claro);font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:12px}
+.depo video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--pet)}
+.depo strong{display:block;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--pet)}
+.depo span{display:block;color:var(--suave);font-weight:300}
+
+/* ---------- quem faz ---------- */
+.quem{display:grid;gap:40px;align-items:start}
+@media(min-width:900px){.quem{grid-template-columns:1.1fr 1fr;gap:64px}}
+.quem .cita q{font-size:clamp(22px,3vw,34px)}
+.quem .autor{margin:18px 0 0;font-style:italic;color:var(--azul-claro)}
+.creditos{margin:0;display:grid;gap:0}
+.creditos div{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.creditos dt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-claro)}
+.creditos dd{margin:0;font-weight:400}
+.creditos dd small{display:block;font-size:15px;font-weight:300;color:#DCE6E7}
+
+/* ---------- onde fica ---------- */
+.dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(min-width:760px){.dist{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dist div{background:#fff;border-top:3px solid var(--laranja);padding:16px 16px 14px;border-radius:2px}
+.dist b{display:block;font:600 38px/1 var(--f-num);color:var(--pet)}
+.dist span{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:6px}
+
+/* ---------- mapa de lotes + ficha ---------- */
+.lt-rolo{overflow-x:auto;background:var(--pet-2);margin-top:30px}
+.lt-mapa{position:relative;min-width:900px}
+.lt-mapa img{display:block;width:100%;height:auto}
+.lt-vend{position:absolute;width:2.7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(39,59,61,.6)}
+.lt-pino{position:absolute;width:3%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:var(--creme);box-shadow:0 0 0 3px rgba(244,238,227,.35);color:var(--pet-2);font:600 clamp(10px,1.1vw,14px)/1 var(--f-corpo);cursor:pointer;padding:0;display:grid;place-items:center;transition:background .15s,transform .15s,box-shadow .15s}
+.lt-pino:hover{box-shadow:0 0 0 5px rgba(244,238,227,.5)}
+.lt-pino.promo{box-shadow:0 0 0 3px var(--laranja),0 0 0 7px rgba(250,166,26,.3)}
+.lt-pino.sel{background:var(--laranja);box-shadow:0 0 0 4px rgba(250,166,26,.4);transform:translate(-50%,-50%) scale(1.2);z-index:2}
+.lt-pino:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.lt-leg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--suave);margin-top:14px}
+.lt-leg span{display:inline-flex;align-items:center;gap:8px}
+.lt-leg i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lt-chave{margin:10px 0 0;font-size:14px;color:var(--suave)}
+.lt-dica{font-size:14px;color:var(--suave);margin:18px 0 -18px}
+@media(min-width:940px){.lt-dica{display:none}}
+
+.lt-ficha{background:var(--pet);color:#fff;display:grid;margin-top:26px;scroll-margin-top:calc(var(--h-header) + 10px)}
+@media(min-width:900px){.lt-ficha{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.lt-planta{margin:0;background:var(--pet-2);display:flex;flex-direction:column;min-width:0}
+.lt-quadro{position:relative;aspect-ratio:230/192;max-width:100%;overflow:hidden}
+.lt-quadro img{display:block;width:100%;height:100%;object-fit:cover}
+.lt-alvo{position:absolute;left:50%;top:50%;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid var(--laranja);box-shadow:0 0 0 2px rgba(39,59,61,.45)}
+.lt-planta figcaption{padding:10px 16px 14px;font-size:14px;color:var(--azul-claro)}
+.lt-info{padding:clamp(20px,3.4vw,34px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.lt-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.lt-cab h3{margin:0;font:600 clamp(40px,6vw,58px)/1 var(--f-num);letter-spacing:.02em;text-transform:none}
+.lt-estado{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--pet);background:var(--azul-claro);padding:5px 10px}
+.lt-estado.esp{background:var(--laranja)}
+.lt-sub{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-claro)}
+.lt-dados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);margin:0}
+.lt-dados div{background:var(--pet);padding:10px 12px;min-width:0}
+.lt-dados dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--azul-claro)}
+.lt-dados dd{margin:2px 0 0;font-size:16px;font-weight:500}
+.lt-dados dd small{display:block;font-size:14px;font-weight:300;color:#DCE6E7}
+.lt-valor span{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-claro)}
+.lt-valor s{display:block;font:600 clamp(26px,3.6vw,34px)/1.15 var(--f-num);color:#fff;text-decoration:line-through;text-decoration-color:var(--laranja);text-decoration-thickness:2px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.lt-valor b{display:block;font:600 clamp(34px,5vw,46px)/1.1 var(--f-num);font-variant-numeric:tabular-nums}
+.lt-valor em{display:inline-block;font-style:normal;font-size:15px;font-weight:600;color:var(--pet);background:var(--laranja);padding:4px 10px;margin-top:8px}
+.lt-rot{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--azul-claro);margin:0 0 4px}
+.lt-fluxo{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.lt-fluxo li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px}
+.lt-fluxo li span{color:#DCE6E7;font-weight:300}
+.lt-fluxo li b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lt-nota{margin:0;font-size:13px;line-height:1.5;color:var(--azul-claro)}
+@media(prefers-reduced-motion:reduce){.lt-pino{transition:none}.carro{scroll-behavior:auto}}
+
+/* faixa da condição especial dentro do bloco de lotes */
+.sec .faixa-promo{margin-top:34px;padding:22px 0}
+.sec .faixa-promo .wrap{padding-inline:24px;max-width:none}
+.lt-rolo{scroll-margin-top:calc(var(--h-header) + 10px)}
