@@ -90,3 +90,7 @@
 .sec .faixa-promo{margin-top:34px;padding:22px 0}
 .sec .faixa-promo .wrap{padding-inline:24px;max-width:none}
 .lt-rolo{scroll-margin-top:calc(var(--h-header) + 10px)}
+
+/* depoimentos em vídeo (YouTube) */
+.carro .depo{flex:0 0 min(78%,300px)}
+.depo iframe{display:block;width:100%;aspect-ratio:9/16;border:0;background:#273B3D}
