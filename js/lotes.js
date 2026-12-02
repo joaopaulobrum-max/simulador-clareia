@@ -1,9 +1,11 @@
 /* Clareia Barrinha · mapa de lotes da home (clique no mapa → ficha logo abaixo)
    A cada tabela nova: trocar DISP (valores), MENSAIS (quantidade de mensais), MES e, se houver, PROMO e PROMO_ATE. */
 (function(){
-const MES = "dezembro de 2026";
+const EN = document.documentElement.lang==="en";
+const LOC = EN?"en-US":"pt-BR";
+const MES = EN?"December 2026":"dezembro de 2026";
 const MENSAIS = 10;
-const PROMO_ATE = "31/12";
+const PROMO_ATE = EN?"December 31":"31/12";
 /* tabela dez/2026: lote,quadra,área,valor,entrada3x,mensal,anual,entrega,parcela36x */
 const DISP=[[2,"A",450.77,1809000,150750,39798,325620,126630,16823.71],[4,"A",454.96,1820000,151666.67,40040,327600,127400,16926.01],[10,"A",469.30,1874000,156166.67,41228,337320,131180,17428.21],[12,"A",456.66,1936000,161333.33,42592,348480,135520,18004.81],[16,"A",528.28,2239000,186583.33,49258,403020,156730,20822.72],[24,"C",450.38,1916000,159666.67,42152,344880,134120,17818.81],[25,"C",455.34,1926000,160500,42372,346680,134820,17911.81],[26,"C",540.00,2601000,216750,57222,468180,182070,24189.32],[27,"C",526.45,2529000,210750,55638,455220,177030,23519.72],[35,"D",566.49,2851000,237583.33,62722,513180,199570,26514.32],[48,"E",642.54,2205000,183750,48510,396900,154350,20506.51],[49,"E",508.37,2445000,203750,53790,440100,171150,22738.52],[51,"F",454.55,1926000,160500,42372,346680,134820,17911.81],[60,"F",482.40,2039000,169916.67,44858,367020,142730,18962.71],[61,"F",538.50,2280000,190000,50160,410400,159600,21204.02],[63,"F",501.06,2122000,176833.33,46684,381960,148540,19734.61],[69,"G",578.92,2445000,203750,53790,440100,171150,22738.52],[70,"G",548.88,2320000,193333.33,51040,417600,162400,21576.02]];
 /* condição especial: lote -> valor (mesma estrutura de pagamento da tabela) */
@@ -15,14 +17,16 @@ const POS="1:93.92,10.86;2:93.25,15.62;3:92.75,20.44;4:92.15,24.72;5:91.50,29.10
 
 const mapa=document.getElementById("lt-mapa"), ficha=document.getElementById("lt-ficha");
 if(!mapa||!ficha) return;
-const brl=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-const brl0=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
-const m2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" m²";
+const brl=v=>"R$ "+v.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2});
+const brl0=v=>"R$ "+Math.round(v).toLocaleString(LOC);
+const m2=v=>v.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+" m²";
 const price36=pv=>pv*0.01/(1-Math.pow(1.01,-36));
 const LOTE={};
 DISP.forEach(([n,q,a,v,e3,men,an,en,p36])=>{const pr=PROMO[n]||0;
   LOTE[n]=pr?{n,q,a,de:v,v:pr,promo:true,e3:pr*.25/3,men:pr*.22/MENSAIS,an:pr*.18,en:pr*.07,p36:price36(pr*.28)}:{n,q,a,v,e3,men,an,en,p36}});
-const med=s=>{const [a,b]=s.split("|");return a+(b?`<small>${b}</small>`:"")};
+const TR=[["26,13 m de vegetação preservada","26.13 m of preserved vegetation"],["mais 13,54 m de área verde","plus 13.54 m of green area"],["esquina com área verde","corner with green area"],["divisa do condomínio","condominium boundary"],["vegetação preservada","preserved vegetation"],["formato irregular","irregular shape"],["fim de rua","end of street"],["formato em cunha","wedge shape"],["sem segundo vizinho","no second neighbor"],["área verde","green area"],["lote ","lot "]];
+const tr=t=>{if(!EN)return t;TR.forEach(([a,b])=>{t=t.split(a).join(b)});return t.replace(/(\d+),(\d\d) m/g,"$1.$2 m")};
+const med=s=>{const [a,b]=s.split("|");return tr(a)+(b?`<small>${tr(b)}</small>`:"")};
 const zapLink=txt=>(typeof waLink==="function")?waLink(txt):"https://wa.me/5551998166452?text="+encodeURIComponent(txt);
 
 POS.split(";").forEach(s=>{
@@ -30,46 +34,61 @@ POS.split(";").forEach(s=>{
   const el=document.createElement(l?"button":"span");
   el.style.left=x+"%";el.style.top=y+"%";
   if(l){el.type="button";el.className="lt-pino"+(l.promo?" promo":"");el.dataset.lote=n;el.textContent=String(n).padStart(2,"0");
-    el.setAttribute("aria-label",`Lote ${l.q}${n}, ${l.promo?"condição especial":"disponível"}, ${m2(l.a)}, ${brl0(l.v)}`)}
+    el.setAttribute("aria-label",(EN?`Lot ${l.q}${n}, ${l.promo?"special offer":"available"}, ${m2(l.a)}, ${brl0(l.v)}`:`Lote ${l.q}${n}, ${l.promo?"condição especial":"disponível"}, ${m2(l.a)}, ${brl0(l.v)}`))}
   else{el.className="lt-vend";el.setAttribute("aria-hidden","true")}
   mapa.appendChild(el);
 });
 
+let RATE=null;
+function fx(){
+  if(!EN) return;
+  document.querySelectorAll(".lt-fx").forEach(e=>{
+    if(!RATE){e.hidden=true;return;}
+    const v=+e.dataset.brl, f=n=>Math.round(n/1000)*1000;
+    e.hidden=false;
+    e.textContent="≈ US$ "+f(v*RATE.USD).toLocaleString("en-US")+"  ·  ≈ € "+f(v*RATE.EUR).toLocaleString("en-US")+" at today's exchange rate (indicative only)";
+  });
+}
+if(EN){
+  try{ fetch("https://open.er-api.com/v6/latest/BRL").then(r=>r.json()).then(d=>{ if(d&&d.rates&&d.rates.USD&&d.rates.EUR){ RATE={USD:d.rates.USD,EUR:d.rates.EUR}; fx(); } }).catch(()=>{}); }catch(e){}
+}
 function abrir(n,rolar){
   const x=LOTE[n];if(!x)return;
   mapa.querySelectorAll(".lt-pino").forEach(p=>p.classList.toggle("sel",+p.dataset.lote===n));
   const [fr,fu,l1,l2]=MED[n];
-  const msg=`Olá! Vi o site do Clareia e quero conhecer o lote ${x.q}${x.n} (${m2(x.a)}, ${brl0(x.v)}${x.promo?" na condição especial":""}).`;
+  const msg=EN?`Hello! I saw the Clareia website and would like to know lot ${x.q}${x.n} (${m2(x.a)}, ${brl0(x.v)}${x.promo?", special offer":""}).`:`Olá! Vi o site do Clareia e quero conhecer o lote ${x.q}${x.n} (${m2(x.a)}, ${brl0(x.v)}${x.promo?" na condição especial":""}).`;
+  const L=EN?{pl:"Floor plan of lot",pl2:"with the measurements of each boundary.",circ:"The circle marks the lot ID.",lot:"Lot",esp:"Special offer until ",disp:"Available",blk:"Block",fr:"Street frontage",fu:"Rear",la:"Side",area:"Private area",m2:"Price per m²",tab:"List price",esp2:"Special offer",val:"Lot price",below:"below list price",cond:"Direct payment plan with the developer",ent:"Down payment 25%",men:"Monthly until delivery 22%",anu:"Annual installment 18%",entr:"On delivery 7%",fin:"Direct financing 28%, with interest",cta:"I want to see this lot",nota:`Price list of ${MES}, adjusted monthly by the INCC (Brazilian construction cost index). The 36 installments include 1% monthly interest.${x.promo?" Special offer valid until "+PROMO_ATE+", 2026.":""} All prices in Brazilian reais (BRL). Measurements per the preliminary site plan, subject to registration. A reservation is a priority request, confirmed after the developer's review.`}:{pl:"Planta do lote",pl2:"com as medidas de cada divisa.",circ:"O círculo marca a identificação do lote.",lot:"Lote",esp:"Condição especial até ",disp:"Disponível",blk:"Quadra",fr:"Frente para a rua",fu:"Fundos",la:"Lateral",area:"Área privativa",m2:"Valor por m²",tab:"Valor de tabela",esp2:"Na condição especial",val:"Valor do lote",below:"abaixo da tabela",cond:"Condição direta com a loteadora",ent:"Entrada 25%",men:"Mensais até a entrega 22%",anu:"Parcela anual 18%",entr:"Na entrega 7%",fin:"Financiamento direto 28%, com juros",cta:"Quero conhecer este lote",nota:`Tabela de ${MES}, reajustada todo mês pelo INCC. As 36 parcelas incluem juros de 1% ao mês.${x.promo?" Condição especial válida até "+PROMO_ATE+"/2026.":""} Medidas conforme a planta de implantação (material preliminar), sujeitas ao registro. A reserva é uma solicitação de prioridade, confirmada depois da análise da loteadora.`};
   ficha.innerHTML=`
     <figure class="lt-planta">
-      <div class="lt-quadro"><img src="/img/lotes/lote-${n}.jpg" alt="Planta do lote ${x.q}${n} com as medidas de cada divisa" width="920" height="768"><span class="lt-alvo" aria-hidden="true"></span></div>
-      <figcaption>Planta do lote ${x.q}${n}, com as medidas de cada divisa. O círculo marca a identificação do lote.</figcaption>
+      <div class="lt-quadro"><img src="/img/lotes/lote-${n}.jpg" alt="${L.pl} ${x.q}${n}" width="920" height="768"><span class="lt-alvo" aria-hidden="true"></span></div>
+      <figcaption>${L.pl} ${x.q}${n}, ${L.pl2} ${L.circ}</figcaption>
     </figure>
     <div class="lt-info">
-      <div class="lt-cab"><h3>Lote ${x.q}${n}</h3><span class="lt-estado${x.promo?" esp":""}">${x.promo?"Condição especial até "+PROMO_ATE:"Disponível"}</span></div>
-      <p class="lt-sub">Quadra ${x.q} · ${m2(x.a)}</p>
+      <div class="lt-cab"><h3>${L.lot} ${x.q}${n}</h3><span class="lt-estado${x.promo?" esp":""}">${x.promo?L.esp+PROMO_ATE:L.disp}</span></div>
+      <p class="lt-sub">${L.blk} ${x.q} · ${m2(x.a)}</p>
       <dl class="lt-dados">
-        <div><dt>Frente para a rua</dt><dd>${med(fr)}</dd></div>
-        <div><dt>Fundos</dt><dd>${med(fu)}</dd></div>
-        <div><dt>Lateral</dt><dd>${med(l1)}</dd></div>
-        <div><dt>Lateral</dt><dd>${med(l2)}</dd></div>
-        <div><dt>Área privativa</dt><dd>${m2(x.a)}</dd></div>
-        <div><dt>Valor por m²</dt><dd>${brl0(x.v/x.a)}</dd></div>
+        <div><dt>${L.fr}</dt><dd>${med(fr)}</dd></div>
+        <div><dt>${L.fu}</dt><dd>${med(fu)}</dd></div>
+        <div><dt>${L.la}</dt><dd>${med(l1)}</dd></div>
+        <div><dt>${L.la}</dt><dd>${med(l2)}</dd></div>
+        <div><dt>${L.area}</dt><dd>${m2(x.a)}</dd></div>
+        <div><dt>${L.m2}</dt><dd>${brl0(x.v/x.a)}</dd></div>
       </dl>
-      <div class="lt-valor">${x.promo?`<span>Valor de tabela</span><s>${brl0(x.de)}</s><span>Na condição especial</span>`:`<span>Valor do lote</span>`}<b>${brl0(x.v)}</b>${x.promo?`<em>${brl0(x.de-x.v)} abaixo da tabela</em>`:""}</div>
+      <div class="lt-valor">${x.promo?`<span>${L.tab}</span><s>${brl0(x.de)}</s><span>${L.esp2}</span>`:`<span>${L.val}</span>`}<b>${brl0(x.v)}</b>${EN?`<small class="lt-fx" data-brl="${x.v}"></small>`:""}${x.promo?`<em>${brl0(x.de-x.v)} ${L.below}</em>`:""}</div>
       <div>
-        <p class="lt-rot">Condição direta com a loteadora</p>
+        <p class="lt-rot">${L.cond}</p>
         <ul class="lt-fluxo">
-          <li><span>Entrada 25%</span><b>3x ${brl(x.e3)}</b></li>
-          <li><span>Mensais até a entrega 22%</span><b>${MENSAIS}x ${brl(x.men)}</b></li>
-          <li><span>Parcela anual 18%</span><b>1x ${brl(x.an)}</b></li>
-          <li><span>Na entrega 7%</span><b>1x ${brl(x.en)}</b></li>
-          <li><span>Financiamento direto 28%, com juros</span><b>36x ${brl(x.p36)}</b></li>
+          <li><span>${L.ent}</span><b>3x ${brl(x.e3)}</b></li>
+          <li><span>${L.men}</span><b>${MENSAIS}x ${brl(x.men)}</b></li>
+          <li><span>${L.anu}</span><b>1x ${brl(x.an)}</b></li>
+          <li><span>${L.entr}</span><b>1x ${brl(x.en)}</b></li>
+          <li><span>${L.fin}</span><b>36x ${brl(x.p36)}</b></li>
         </ul>
       </div>
-      <div class="acoes" style="margin-top:0"><a class="btn" href="${zapLink(msg)}" target="_blank" rel="noopener">Quero conhecer este lote</a></div>
-      <p class="lt-nota">Tabela de ${MES}, reajustada todo mês pelo INCC. As 36 parcelas incluem juros de 1% ao mês.${x.promo?" Condição especial válida até "+PROMO_ATE+"/2026.":""} Medidas conforme a planta de implantação (material preliminar), sujeitas ao registro. A reserva é uma solicitação de prioridade, confirmada depois da análise da loteadora.</p>
+      <div class="acoes" style="margin-top:0"><a class="btn" href="${zapLink(msg)}" target="_blank" rel="noopener">${L.cta}</a></div>
+      <p class="lt-nota">${L.nota}</p>
     </div>`;
+  fx();
   if(typeof ping==="function"&&rolar) ping("site:lote", x.q+x.n);
   if(rolar) ficha.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 }

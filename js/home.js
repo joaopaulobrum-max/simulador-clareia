@@ -1,6 +1,7 @@
 /* Clareia Barrinha · página inicial (rolagem única) */
 
 /* ====== CONFIGURAÇÃO (muda só aqui) ====== */
+const EN = document.documentElement.lang === "en";
 const CONFIG = {
   zap: "5551998166452",                          // WhatsApp do João (clientes)
   promoAte: "2026-12-31T23:59:59-03:00",         // fim da condição especial do mês (a faixa some sozinha)
@@ -40,7 +41,7 @@ function ping(evento, extra){
   b.append(CONFIG.ping.lote, extra||"");
   try{ fetch(CONFIG.ping.url,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:b}); }catch(e){}
 }
-ping("site:home", refAtual());
+ping(EN?"site:home-en":"site:home", refAtual());
 
 /* topo: sem logo do Clareia (ele já está grande no centro); na página do parceiro, o logo do parceiro no canto */
 (function(){
@@ -106,7 +107,7 @@ if(parceiro){
   const fim = new Date(CONFIG.promoAte);
   f.hidden = !(Date.now() <= fim.getTime());
   const d = document.getElementById("promo-data");
-  if(d) d.textContent = fim.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"});
+  if(d) d.textContent = fim.toLocaleDateString(EN?"en-US":"pt-BR",EN?{day:"numeric",month:"long",timeZone:"America/Sao_Paulo"}:{day:"2-digit",month:"2-digit",timeZone:"America/Sao_Paulo"});
 })();
 
 /* formulário de visita → WhatsApp */
@@ -126,16 +127,24 @@ if(parceiro){
     const zap = (f.get("zap")||"").replace(/\D/g,"");
     const atendido = f.get("atendido");
     const corretor = (f.get("corretor")||"").trim();
-    if(nome.length < 3){ erro.textContent = "Conta pra gente o seu nome."; form.nome.focus(); return; }
-    if(zap.length < 10 || zap.length > 13){ erro.textContent = "Confere o WhatsApp com DDD, por favor."; form.zap.focus(); return; }
-    if(!atendido){ erro.textContent = "Marque se você já está sendo atendido por um corretor."; return; }
-    if(atendido === "sim" && corretor.length < 2){ erro.textContent = "Qual o nome do seu corretor?"; form.corretor.focus(); return; }
+    if(nome.length < 3){ erro.textContent = EN?"Please tell us your name.":"Conta pra gente o seu nome."; form.nome.focus(); return; }
+    if(zap.length < 10 || zap.length > 15){ erro.textContent = EN?"Please check your WhatsApp number, with country code.":"Confere o WhatsApp com DDD, por favor."; form.zap.focus(); return; }
+    if(!atendido){ erro.textContent = EN?"Please tell us if you are already working with a broker.":"Marque se você já está sendo atendido por um corretor."; return; }
+    if(atendido === "sim" && corretor.length < 2){ erro.textContent = EN?"What is your broker's name?":"Qual o nome do seu corretor?"; form.corretor.focus(); return; }
     const quando = f.get("quando");
     const ref = refAtual();
-    let msg = `Olá! Sou ${nome} e vi o site do Clareia${parceiro ? ` (página da ${parceiro.nome})` : ""}. Quero agendar uma visita`;
+    let msg;
+    if(EN){
+      msg = `Hello! I'm ${nome} and I saw the Clareia website. I'd like to schedule a visit`;
+      msg += quando ? ` (${quando.toLowerCase()}).` : ".";
+      if(atendido === "sim") msg += ` I'm already working with broker ${corretor}.`;
+      msg += ` My WhatsApp: ${f.get("zap").trim()}.`;
+    } else {
+    msg = `Olá! Sou ${nome} e vi o site do Clareia${parceiro ? ` (página da ${parceiro.nome})` : ""}. Quero agendar uma visita`;
     msg += quando ? ` (${quando.toLowerCase()}).` : ".";
     if(atendido === "sim") msg += ` Já estou sendo atendido pelo corretor ${corretor}.`;
     msg += ` Meu WhatsApp: ${f.get("zap").trim()}.`;
+    }
     if(ref) msg += ` [origem: ${ref}]`;
     ping("site:pedido-visita", (atendido==="sim"?"corretor:"+corretor:"sem corretor") + (ref?" | "+ref:""));
     try{ window.fbq && fbq("track","Lead"); }catch(_){}
@@ -146,7 +155,7 @@ if(parceiro){
 /* botões de WhatsApp */
 document.querySelectorAll("[data-zap]").forEach(a=>{
   const ref = refAtual();
-  a.href = waLink((a.dataset.zap || "Olá! Vi o site do Clareia e quero saber mais.") + (ref ? ` [origem: ${ref}]` : ""));
+  a.href = waLink((a.dataset.zap || (EN?"Hello! I saw the Clareia website and would like to know more.":"Olá! Vi o site do Clareia e quero saber mais.")) + (ref ? ` [origem: ${ref}]` : ""));
 
   a.addEventListener("click", ()=>{ try{ window.fbq && fbq("track","Contact"); }catch(_){} });
 });
