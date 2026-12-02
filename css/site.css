@@ -39,10 +39,11 @@ p{margin:0 0 1em}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
 .logo{height:46px;width:auto}
 .menu{display:none}
-.menu a{font-size:13px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:#fff;padding:8px 2px;border-bottom:2px solid transparent;font-weight:500}
+.menu a{font-size:12.5px;letter-spacing:.10em;white-space:nowrap;text-transform:uppercase;text-decoration:none;color:#fff;padding:8px 2px;border-bottom:2px solid transparent;font-weight:500}
 .menu a:hover{border-bottom-color:var(--laranja)}
 .menu a[aria-current=page]{color:var(--azul-claro);border-bottom-color:var(--azul)}
-.topo .btn{min-height:42px;padding:10px 18px;font-size:13px}
+.topo .btn{min-height:42px;padding:10px 16px;font-size:12px;letter-spacing:.08em;white-space:nowrap}
+.topo .wrap{max-width:none;padding-inline:clamp(20px,3.4vw,44px)}
 .burger{background:none;border:0;color:#fff;width:46px;height:46px;display:grid;place-items:center;cursor:pointer}
 .burger span,.burger span::before,.burger span::after{display:block;width:24px;height:2px;background:#fff;content:"";position:relative;transition:transform .2s,top .2s,background .2s}
 .burger span::before{position:absolute;top:-7px}.burger span::after{position:absolute;top:7px}
@@ -53,7 +54,7 @@ p{margin:0 0 1em}
 .gaveta a[aria-current=page]{color:var(--azul-claro)}
 .cta-topo{display:none}
 @media(min-width:980px){
-  .menu{display:flex;gap:26px;align-items:center}
+  .menu{display:flex;gap:clamp(18px,2.3vw,30px);align-items:center}
   .burger,.gaveta{display:none !important}
   .cta-topo{display:inline-flex}
   body{padding-bottom:0}
