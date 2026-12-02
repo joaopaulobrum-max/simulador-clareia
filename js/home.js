@@ -138,7 +138,8 @@ if(parceiro){
     msg += ` Meu WhatsApp: ${f.get("zap").trim()}.`;
     if(ref) msg += ` [origem: ${ref}]`;
     ping("site:pedido-visita", (atendido==="sim"?"corretor:"+corretor:"sem corretor") + (ref?" | "+ref:""));
-    location.href = waLink(msg);
+    try{ window.fbq && fbq("track","Lead"); }catch(_){}
+    setTimeout(()=>{ location.href = waLink(msg); }, 250);
   });
 })();
 
@@ -146,4 +147,6 @@ if(parceiro){
 document.querySelectorAll("[data-zap]").forEach(a=>{
   const ref = refAtual();
   a.href = waLink((a.dataset.zap || "Olá! Vi o site do Clareia e quero saber mais.") + (ref ? ` [origem: ${ref}]` : ""));
+
+  a.addEventListener("click", ()=>{ try{ window.fbq && fbq("track","Contact"); }catch(_){} });
 });
