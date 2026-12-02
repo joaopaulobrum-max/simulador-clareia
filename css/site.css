@@ -262,3 +262,4 @@ section[id]{scroll-margin-top:var(--h-header)}
 .faixa{padding-block:14px}
 .faixa .trilha{gap:40px;padding-right:40px}
 .faixa span{font-size:clamp(14px,1.8vw,18px);letter-spacing:.3em;font-weight:400}
+.topo .logo.so-rolando{transition:opacity .25s}.topo:not(.solido):not(.aberto) .logo.so-rolando{opacity:0;pointer-events:none}

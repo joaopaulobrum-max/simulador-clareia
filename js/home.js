@@ -46,7 +46,7 @@ ping(EN?"site:home-en":"site:home", refAtual());
 /* topo: sem logo do Clareia (ele já está grande no centro); na página do parceiro, o logo do parceiro no canto */
 (function(){
   const topoLogo = document.querySelector(".topo .logo"); if(!topoLogo) return;
-  if(!parceiro){ topoLogo.hidden = true; return; }
+  if(!parceiro){ topoLogo.classList.add("so-rolando"); return; }
   topoLogo.src = parceiro.logo; topoLogo.alt = parceiro.nome;
   topoLogo.removeAttribute("width"); topoLogo.removeAttribute("height");
   topoLogo.style.cssText = parceiro.semCaixa
