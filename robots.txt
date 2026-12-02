@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /plantao/
+
+Sitemap: https://clareiabarrinhasc.com.br/sitemap.xml
