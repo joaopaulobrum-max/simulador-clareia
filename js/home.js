@@ -17,9 +17,20 @@ const PARCEIROS = {
   costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true }   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
 };
 
+/* A imobiliária fica lembrada neste aparelho por 30 dias: se o cliente voltar depois pela home
+   (Google, endereço digitado), continua vendo o logo e o WhatsApp dela. O último link usado vale.
+   Para limpar: abrir clareiabarrinhasc.com.br/?imob=clareia */
+const PARC_KEY = "clareia-parceiro", PARC_DIAS = 30;
 const parceiro = (() => {
-  const chave = (location.pathname.split("/").filter(Boolean)[0] || new URLSearchParams(location.search).get("imob") || "").toLowerCase();
-  return PARCEIROS[chave] ? { chave, ...PARCEIROS[chave] } : null;
+  const q = new URLSearchParams(location.search);
+  const daUrl = (location.pathname.split("/").filter(Boolean)[0] || q.get("imob") || "").toLowerCase();
+  try{
+    if(PARCEIROS[daUrl]){ localStorage.setItem(PARC_KEY, JSON.stringify({ c:daUrl, t:Date.now() })); return { chave:daUrl, ...PARCEIROS[daUrl] }; }
+    if(daUrl === "clareia"){ localStorage.removeItem(PARC_KEY); sessionStorage.removeItem("clareia-ref"); return null; }
+    const s = JSON.parse(localStorage.getItem(PARC_KEY) || "null");
+    if(s && PARCEIROS[s.c] && Date.now() - s.t < PARC_DIAS*864e5) return { chave:s.c, ...PARCEIROS[s.c] };
+  }catch(e){}
+  return PARCEIROS[daUrl] ? { chave:daUrl, ...PARCEIROS[daUrl] } : null;
 })();
 const ZAP = parceiro?.zap || CONFIG.zap;
 const waLink = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
@@ -155,7 +166,11 @@ if(parceiro){
 /* botões de WhatsApp */
 document.querySelectorAll("[data-zap]").forEach(a=>{
   const ref = refAtual();
-  a.href = waLink((a.dataset.zap || (EN?"Hello! I saw the Clareia website and would like to know more.":"Olá! Vi o site do Clareia e quero saber mais.")) + (ref ? ` [origem: ${ref}]` : ""));
-
-  a.addEventListener("click", ()=>{ try{ window.fbq && fbq("track","Contact"); }catch(_){} });
+  let txt = a.dataset.zap || (EN?"Hello! I saw the Clareia website and would like to know more.":"Olá! Vi o site do Clareia e quero saber mais.");
+  if(parceiro && !EN) txt = txt.replace("Vi o site do Clareia", `Vim pela página do Clareia Barrinha (${parceiro.nome})`);
+  a.href = waLink(txt + (ref ? ` [origem: ${ref}]` : ""));
+  a.addEventListener("click", ()=>{
+    ping("site:whatsapp", ref || "direto");
+    try{ window.fbq && fbq("track","Contact"); }catch(_){}
+  });
 });

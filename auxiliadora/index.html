@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://clareiabarrinhasc.com.br/">
 <title>Clareia Barrinha</title>
 <style>html,body{margin:0;background:#2B4042;min-height:100vh}</style>
 </head>
@@ -13,6 +13,7 @@
   Não copia nada: lê a home na hora e só troca os caminhos para começarem com "/".
   Logo, WhatsApp e "Área do corretor" de cada imobiliária vêm do js/home.js (PARCEIROS).
   Mudou a home? As páginas das imobiliárias mudam juntas. O mesmo arquivo serve para todas.
+  Para o Google, esta página é uma versão da home (canonical = /): tudo o que ela ganha conta para a principal.
 -->
 <script>
 (async function () {
@@ -23,8 +24,8 @@
     if (!r.ok) throw new Error("home " + r.status);
     var h = await r.text();
     h = h.replace(/(\s(?:href|src)=")(?!https?:|#|\/|mailto:|tel:|data:|javascript:)/g, "$1/")
-         .replace(/url\((['"]?)(?!https?:|\/|data:)/g, "url($1/")
-         .replace('href="https://clareiabarrinhasc.com.br/"', 'href="https://clareiabarrinhasc.com.br/' + chave + '/"');
+         .replace(/url\((['"]?)(?!https?:|\/|data:)/g, "url($1/");
+    // o canonical continua apontando para a home: o Google soma esta página à principal
     if (NOMES[chave]) h = h.replace(/<title>Clareia Barrinha · /, "<title>Clareia Barrinha · " + NOMES[chave] + " · ");
     document.open(); document.write(h); document.close();
   } catch (e) {
