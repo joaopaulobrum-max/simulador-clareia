@@ -6,7 +6,9 @@ const CONFIG = {
   zap: "5551998166452",                          // WhatsApp do João (clientes)
   promoAte: "2026-12-31T23:59:59-03:00",         // fim da condição especial do mês (a faixa some sozinha)
   ping: { url:"https://docs.google.com/forms/d/e/1FAIpQLSf-tgRUET4vwoaaylmyX6LCZ3ajyTHoOhdr4oprSdi-77aDwg/formResponse",
-          evento:"entry.1173936412", lote:"entry.1007517406" }
+          evento:"entry.1173936412", lote:"entry.1007517406" },
+  // pedidos feitos nas páginas das imobiliárias: Forms do João + Imobtotal + cópia ao gestor (programa da Escala do Plantão)
+  cadastro: "https://script.google.com/macros/s/AKfycbxo5IecVyM33m4xi9BVN6GxUOz5k_HBLpnus2c18lLIu8V9q1Tg4h_FT5fj7wlwTJoV7g/exec"
 };
 
 /* Páginas de imobiliárias parceiras: clareiabarrinhasc.com.br/<chave>/ troca o logo e o WhatsApp.
@@ -130,6 +132,12 @@ if(parceiro){
     if(!campoCor.hidden) form.corretor.focus();
   }));
   const erro = document.getElementById("erro");
+  if(parceiro && !EN){
+    const av = document.createElement("p");
+    av.style.cssText = "font-size:.78rem;opacity:.75;margin:10px 0 0;line-height:1.4";
+    av.textContent = `Ao enviar, seu nome e WhatsApp vão para a ${parceiro.nome} e para o Clareia Barrinha, só para atender o seu pedido.`;
+    form.appendChild(av);
+  }
   form.addEventListener("submit", e=>{
     e.preventDefault(); erro.textContent = "";
     const f = new FormData(form);
@@ -158,6 +166,12 @@ if(parceiro){
     }
     if(ref) msg += ` [origem: ${ref}]`;
     ping("site:pedido-visita", (atendido==="sim"?"corretor:"+corretor:"sem corretor") + (ref?" | "+ref:""));
+    if(parceiro){
+      try{ fetch(CONFIG.cadastro, { method:"POST", mode:"no-cors", keepalive:true, body: JSON.stringify({
+        acao:"cliente", canal:"site", imo:parceiro.chave, nome, celular:f.get("zap").trim(),
+        corretor: atendido==="sim" ? corretor : "", origem:(ref||parceiro.chave).slice(0,20), quando: quando||"",
+        id:(Date.now().toString(36)+Math.random().toString(36).slice(2,10)) }) }); }catch(_){}
+    }
     try{ window.fbq && fbq("track","Lead"); }catch(_){}
     setTimeout(()=>{ location.href = waLink(msg); }, 250);
   });
