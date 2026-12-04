@@ -85,7 +85,7 @@
       { id: "escala", nome: "Escala de plantão", url: d.escala },
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
       { id: "simulador", nome: "Simulador", url: "/simulador/" }
-    ];
+    ].filter(function (a) { return a.url; });   // sem escala (corretor autônomo): só tabela e simulador
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
 
