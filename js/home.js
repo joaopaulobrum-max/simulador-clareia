@@ -16,7 +16,8 @@ const CONFIG = {
 const PARCEIROS = {
   auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true },   // Cássio Bivanco · zap vazio = WhatsApp do João
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
-  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true }   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
+  costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true },   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
+  litoral:     { nome:"Litoral Imóveis Class", logo:"/img/parceiros/litoral-claro.png", zap:"5551999945341", semCaixa:true, h:84 }   // Laisa Brum (Atlântida, Xangri-Lá) · logo empilhado (alto), por isso h = altura própria no topo
 };
 
 /* A imobiliária fica lembrada neste aparelho por 30 dias: se o cliente voltar depois pela home
@@ -63,7 +64,7 @@ ping(EN?"site:home-en":"site:home", refAtual());
   topoLogo.src = parceiro.logo; topoLogo.alt = parceiro.nome;
   topoLogo.removeAttribute("width"); topoLogo.removeAttribute("height");
   topoLogo.style.cssText = parceiro.semCaixa
-    ? "height:56px;width:auto;max-width:60vw;object-fit:contain"
+    ? "height:"+(parceiro.h||56)+"px;width:auto;max-width:60vw;object-fit:contain"
     : "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:46px;width:auto;max-width:60vw;object-fit:contain";
 })();
 
@@ -77,7 +78,7 @@ if(parceiro){
     p.src = parceiro.logo; p.alt = parceiro.nome; p.className = "logo";
     const alt = img.closest(".rodape") ? 52 : 40;
     p.style.cssText = parceiro.semCaixa
-      ? "height:" + (alt + 12) + "px;width:auto;max-width:44vw;object-fit:contain"
+      ? "height:" + (parceiro.h ? parceiro.h + 8 : alt + 12) + "px;width:auto;max-width:44vw;object-fit:contain"
       : "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:" + alt + "px;width:auto;max-width:44vw;object-fit:contain";
     box.appendChild(p);
   });
