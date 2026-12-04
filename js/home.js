@@ -18,7 +18,7 @@ const PARCEIROS = {
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
   costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true },   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
   litoral:     { nome:"Litoral Imóveis Class", logo:"/img/parceiros/litoral-claro.png", zap:"5551999945341", semCaixa:true, h:66 },   // Laisa Brum (Atlântida, Xangri-Lá) · logo empilhado (alto), por isso h = altura própria no topo
-  carol:       { nome:"Carol Scorsin · Corretora de Imóveis", logo:"/img/parceiros/carol.png?v=3", zap:"5548996295888", semCaixa:true, h:124 }   // Carol Scorsin (CRECI-SC 42318F) · logo roxo sobre fundo creme já embutido na imagem
+  carol:       { nome:"Carol Scorsin · Corretora de Imóveis", logo:"/img/parceiros/carol.png?v=4", zap:"5548996295888", semCaixa:true, h:60, creci:"Carol Scorsin · CRECI-SC 42318F" }   // Carol Scorsin (CRECI-SC 42318F) · logo roxo sobre fundo creme já embutido na imagem
 };
 
 /* A imobiliária fica lembrada neste aparelho por 30 dias: se o cliente voltar depois pela home
@@ -82,6 +82,16 @@ if(parceiro){
       ? "height:" + (parceiro.h ? parceiro.h + 8 : alt + 12) + "px;width:auto;max-width:44vw;object-fit:contain"
       : "background:#F4EEE3;padding:7px 10px;border-radius:2px;height:" + alt + "px;width:auto;max-width:44vw;object-fit:contain";
     box.appendChild(p);
+  });
+}
+
+/* rodapé: nome e CRECI do corretor autônomo */
+if(parceiro && parceiro.creci){
+  document.querySelectorAll(".rodape .wrap").forEach(w => {
+    const t = document.createElement("p");
+    t.textContent = parceiro.creci;
+    t.style.cssText = "margin:14px 0 0;font-size:13px;letter-spacing:.06em;opacity:.8";
+    const n = w.querySelector("nav"); n ? w.insertBefore(t, n) : w.appendChild(t);
   });
 }
 
