@@ -17,7 +17,8 @@ const PARCEIROS = {
   auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true },   // Cássio Bivanco · zap vazio = WhatsApp do João
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
   costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true },   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
-  litoral:     { nome:"Litoral Imóveis Class", logo:"/img/parceiros/litoral-claro.png", zap:"5551999945341", semCaixa:true, h:66 }   // Laisa Brum (Atlântida, Xangri-Lá) · logo empilhado (alto), por isso h = altura própria no topo
+  litoral:     { nome:"Litoral Imóveis Class", logo:"/img/parceiros/litoral-claro.png", zap:"5551999945341", semCaixa:true, h:66 },   // Laisa Brum (Atlântida, Xangri-Lá) · logo empilhado (alto), por isso h = altura própria no topo
+  carol:       { nome:"Carol Scorsin · Corretora de Imóveis", logo:"/img/parceiros/carol.png", zap:"5548996295888", semCaixa:true, h:84 }   // Carol Scorsin (CRECI-SC 42318F) · logo roxo sobre fundo creme já embutido na imagem
 };
 
 /* A imobiliária fica lembrada neste aparelho por 30 dias: se o cliente voltar depois pela home
