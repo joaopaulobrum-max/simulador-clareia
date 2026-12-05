@@ -31,8 +31,7 @@ const parceiro = (() => {
   try{
     if(PARCEIROS[daUrl]){ localStorage.setItem(PARC_KEY, JSON.stringify({ c:daUrl, t:Date.now() })); return { chave:daUrl, ...PARCEIROS[daUrl] }; }
     if(daUrl === "clareia"){ localStorage.removeItem(PARC_KEY); sessionStorage.removeItem("clareia-ref"); return null; }
-    const s = JSON.parse(localStorage.getItem(PARC_KEY) || "null");
-    if(s && PARCEIROS[s.c] && Date.now() - s.t < PARC_DIAS*864e5) return { chave:s.c, ...PARCEIROS[s.c] };
+    localStorage.removeItem(PARC_KEY);   // 05/12: o endereço limpo nunca mostra logo de imobiliária
   }catch(e){}
   return PARCEIROS[daUrl] ? { chave:daUrl, ...PARCEIROS[daUrl] } : null;
 })();
