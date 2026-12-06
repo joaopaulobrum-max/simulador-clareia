@@ -18,7 +18,8 @@ const PARCEIROS = {
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
   costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true },   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
   litoral:     { nome:"Litoral Imóveis Class", logo:"/img/parceiros/litoral-claro.png", zap:"5551999945341", semCaixa:true, h:66 },   // Laisa Brum (Atlântida, Xangri-Lá) · logo empilhado (alto), por isso h = altura própria no topo
-  carol:       { nome:"Carol Scorsin · Corretora de Imóveis", logo:"/img/parceiros/carol.png?v=6", zap:"5548996295888", semCaixa:true, h:68, topo:100, creci:"Carol Scorsin · CRECI-SC 42318F" }   // Carol Scorsin (CRECI-SC 42318F) · logo roxo sobre fundo creme já embutido na imagem
+  carol:       { nome:"Carol Scorsin · Corretora de Imóveis", logo:"/img/parceiros/carol.png?v=6", zap:"5548996295888", semCaixa:true, h:68, topo:100, creci:"Carol Scorsin · CRECI-SC 42318F" },   // Carol Scorsin (CRECI-SC 42318F) · logo roxo sobre fundo creme já embutido na imagem
+  mne:         { nome:"Meu Novo Endereço", logo:"/img/parceiros/mne-claro.svg", zap:"", semCaixa:true, h:34, semCorretor:true }   // site do João (Imobtotal) · zap vazio = WhatsApp do João
 };
 
 /* A imobiliária fica lembrada neste aparelho por 30 dias: se o cliente voltar depois pela home
@@ -96,7 +97,7 @@ if(parceiro && parceiro.creci){
 }
 
 /* página da imobiliária: "Área do corretor" (com senha) no menu, na gaveta e no rodapé */
-if(parceiro){
+if(parceiro && !parceiro.semCorretor){
   const url = "/" + parceiro.chave + "/corretor/";
   document.querySelectorAll("a.corretor").forEach(a => { a.href = url; a.textContent = "Área do corretor"; });
   document.querySelectorAll(".topo .menu, .gaveta, .rodape nav").forEach(nav => {
