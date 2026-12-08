@@ -1,11 +1,13 @@
 /* Clareia Barrinha · site de vendas
    Layout e design gráfico inspirados no site institucional (blocos verde-petróleo, menu centrado, faixa de frases,
    onda laranja decorativa, botões laranja, formulário sobre fundo escuro). A trilha de páginas é própria. */
+@font-face{font-family:"Lunema";src:url("/fonts/lunema-bold.otf") format("opentype");font-weight:100 900;font-display:swap}
 :root{
   --pet:#2B4042; --pet-2:#273B3D; --pet-3:#365052; --azul:#5C8791; --azul-claro:#A9C0C6;
   --laranja:#FAA61A; --laranja-2:#E18725; --creme:#F4EEE3; --papel:#FBF8F2; --tinta:#26383A; --suave:#62777A; --linha:#E2DACB; --branco:#fff;
   --f-corpo:"Jost","Segoe UI",system-ui,-apple-system,sans-serif;
-  --f-num:"Cormorant Garamond",Georgia,serif;
+  --f-num:"Lunema",Georgia,serif;
+  --f-tit:"Lunema","Jost","Segoe UI",sans-serif;
   --h-header:76px;
   color-scheme:light;
 }
@@ -14,7 +16,7 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-corpo);font-size:17px;line-height:1.6;font-weight:400;padding-bottom:64px}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3,h4{margin:0;text-wrap:balance;font-weight:500;text-transform:uppercase;letter-spacing:.05em;line-height:1.15}
+h1,h2,h3,h4{margin:0;text-wrap:balance;font-family:var(--f-tit);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
 p{margin:0 0 1em}
 .wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
 .wrap-s{max-width:760px;margin:0 auto;padding-inline:20px}
@@ -70,7 +72,7 @@ p{margin:0 0 1em}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;background:var(--pet) center/cover no-repeat;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(39,59,61,.55) 0%,rgba(39,59,61,.1) 35%,rgba(39,59,61,.82) 100%)}
 .hero .wrap{position:relative;padding-block:calc(var(--h-header) + 40px) 64px}
-.hero h1{font-size:clamp(38px,8vw,92px);letter-spacing:.08em;font-weight:500;line-height:1.05}
+.hero h1{font-size:clamp(34px,7.2vw,84px);letter-spacing:.03em;font-weight:700;line-height:1.05}
 .hero p.sub{font-size:clamp(18px,2.4vw,24px);max-width:34ch;margin:18px 0 0;font-weight:300}
 .hero--int{min-height:62svh}
 .hero--int h1{font-size:clamp(34px,6vw,70px)}

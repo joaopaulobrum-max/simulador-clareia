@@ -18,7 +18,7 @@
   .logos img{height:44px;width:auto;max-width:44vw;object-fit:contain}
   .logos .sep{width:1px;height:36px;background:rgba(244,238,227,.35)}
   h1{font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px;color:var(--laranja)}
-  h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;margin:0 0 22px;line-height:1.1}
+  h2{font-family:"Lunema",Georgia,serif;font-weight:600;font-size:34px;margin:0 0 22px;line-height:1.1}
   label{display:block;text-align:left;font-size:14px;margin:0 0 6px;opacity:.85}
   input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid rgba(244,238,227,.35);background:rgba(0,0,0,.15);color:var(--texto);border-radius:2px;outline:none}
   input:focus{border-color:var(--laranja)}
