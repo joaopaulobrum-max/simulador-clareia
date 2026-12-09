@@ -268,12 +268,12 @@ section[id]{scroll-margin-top:var(--h-header)}
 
 /* capa noturna com céu estendido (aprovada em 08/12) */
 .hero::before{background:radial-gradient(ellipse 55% 55% at 8% 100%,rgba(10,22,28,.9) 0%,rgba(10,22,28,.55) 55%,rgba(10,22,28,0) 100%),linear-gradient(180deg,rgba(10,22,40,.2) 0%,rgba(10,22,28,0) 25%,rgba(10,22,28,0) 70%,rgba(10,22,28,.55) 100%)}
-.hero{background-image:url('../img/capa-noite.jpg');background-position:center top;background-size:100% auto;min-height:max(100svh,55.7vw)}
+.hero{background-image:url('../img/capa-noite.webp');background-position:center top;background-size:100% auto;min-height:max(100svh,55.7vw)}
 .hero .wrap{max-width:none;width:min(500px,100%);margin:0 auto 0 0;padding-left:44px;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .hero .logo-hero{width:27vw;top:calc(5.4vw + 6px)}
 @media(max-width:700px){
 .hero{display:block;min-height:0;background:#2B4042;padding-top:160vw}
-.hero::before{inset:0 0 auto 0;height:160vw;background:linear-gradient(180deg,rgba(43,64,66,0) 90%,#2B4042 100%),url('../img/capa-noite-cel.jpg') center top/100% auto no-repeat}
+.hero::before{inset:0 0 auto 0;height:160vw;background:linear-gradient(180deg,rgba(43,64,66,0) 90%,#2B4042 100%),url('../img/capa-noite-cel.webp') center top/100% auto no-repeat}
 .hero .logo-hero{width:70vw;top:20vw}
 .hero .wrap{width:100%;padding:6px 20px 40px}
 }
