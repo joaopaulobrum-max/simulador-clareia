@@ -15,7 +15,6 @@
 ## Páginas
 - [Página inicial (português): lotes, medidas, valores e agendamento de visita](https://clareiabarrinhasc.com.br/)
 - [English version: lots in Garopaba, Brazil](https://clareiabarrinhasc.com.br/en/)
-- [Simulador de parcelas](https://clareiabarrinhasc.com.br/simulador/)
 
 ## Perfis oficiais
 - Instagram: https://www.instagram.com/clareiabarrinha/
