@@ -6,6 +6,8 @@
   "use strict";
   var A = window.AREA || {};
   var GUARDA = "clareia-corretor-" + A.chave;
+  // formulário da solicitação de prioridade (reserva), igual ao da tabela; efetivação sujeita à análise da Barraleve
+  var FORM_PRIORIDADE = "https://forms.gle/ReutmvcE3A3dWbh27";
 
   var css = `
   :root{--fundo:#2B4042;--barra:#273B3D;--laranja:#FAA61A;--creme:#F4EEE3;--texto:#F4EEE3}
@@ -37,6 +39,11 @@
   .barra2{display:flex;justify-content:flex-end;padding:6px 16px;font-size:13px;background:var(--fundo)}
   .barra2 a{opacity:.8}
   .quadro{flex:1;position:relative;background:#fff}
+  .rodape{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:9px 16px;background:var(--barra);border-top:1px solid rgba(244,238,227,.15);font-size:13px}
+  .rodape .txt{flex:1 1 220px;line-height:1.3}
+  .rodape .txt b{display:block;font-weight:500;color:var(--laranja);letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+  .rodape .bt{padding:8px 13px;border:1px solid var(--laranja);background:transparent;color:var(--laranja);border-radius:2px;font-size:13px;text-decoration:none;white-space:nowrap}
+  .rodape .bt.cheio{background:var(--laranja);color:#1E2B2C;font-weight:600}
   .quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   @media (max-width:520px){.topo .tit{display:none}.abas{padding:0 4px}.abas button{font-size:14px;padding:12px 8px}}
   `;
@@ -95,7 +102,10 @@
         return '<button role="tab" data-id="' + a.id + '">' + a.nome + '</button>';
       }).join("") + '<button class="sair" id="sair" title="Sair desta área neste aparelho">Sair</button></nav>' +
       '<div class="barra2"><a id="cheia" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>' +
-      '<div class="quadro"><iframe id="q" title="Conteúdo"></iframe></div></div>';
+      '<div class="quadro"><iframe id="q" title="Conteúdo"></iframe></div>' +
+      '<footer class="rodape"><div class="txt"><b>Solicitação de prioridade</b>Depois de definir o lote, mande este link para o cliente preencher. A reserva é analisada pela Barraleve.</div>' +
+      '<button class="bt" id="copia-prio">Copiar link</button>' +
+      '<a class="bt cheio" id="zap-prio" target="_blank" rel="noopener">Enviar por WhatsApp</a></footer></div>';
 
     var q = document.getElementById("q"), cheia = document.getElementById("cheia");
     function mostra(id) {
@@ -107,6 +117,14 @@
     }
     document.querySelectorAll(".abas [data-id]").forEach(function (b) {
       b.addEventListener("click", function () { mostra(b.dataset.id); });
+    });
+    var msg = "Olá! Para solicitar a prioridade do lote que escolhemos no Clareia Barrinha, é só preencher este formulário: " + FORM_PRIORIDADE + " (a solicitação é analisada pela Barraleve, loteadora).";
+    document.getElementById("zap-prio").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    var cp = document.getElementById("copia-prio");
+    cp.addEventListener("click", function () {
+      function ok() { cp.textContent = "Copiado"; setTimeout(function () { cp.textContent = "Copiar link"; }, 1500); }
+      function velho() { var t = document.createElement("textarea"); t.value = FORM_PRIORIDADE; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); ok(); }
+      if (navigator.clipboard) navigator.clipboard.writeText(FORM_PRIORIDADE).then(ok, velho); else velho();
     });
     document.getElementById("sair").addEventListener("click", function () { guarda(""); history.replaceState(null, "", location.pathname); porta(); });
     mostra(atual);
