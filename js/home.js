@@ -13,6 +13,7 @@ const CONFIG = {
 
 /* Páginas de imobiliárias parceiras: clareiabarrinhasc.com.br/<chave>/ troca o logo e o WhatsApp.
    Exemplo: auxiliadora: { nome:"Auxiliadora Predial", logo:"img/parceiros/auxiliadora.png", zap:"55489..." } */
+/* Para esconder os valores dos lotes numa imobiliária: acrescentar  valores:false  na linha dela (sem a chave, mostra). */
 const PARCEIROS = {
   auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true },   // Cássio Bivanco · zap vazio = WhatsApp do João
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
@@ -38,6 +39,27 @@ const parceiro = (() => {
   }catch(e){}
   return PARCEIROS[daUrl] ? { chave:daUrl, ...PARCEIROS[daUrl] } : null;
 })();
+/* VALORES DOS LOTES nesta página: cada imobiliária escolhe (PARCEIROS[chave].valores = false esconde).
+   Sem a chave, mostra. Também dá para forçar num link: ?valores=0 (esconde) ou ?valores=1 (mostra); vale na visita. */
+const VALORES = (()=>{
+  try{
+    const q = new URLSearchParams(location.search).get("valores");
+    if(q === "0" || q === "1") sessionStorage.setItem("clareia-valores", q);
+    const g = sessionStorage.getItem("clareia-valores");
+    if(g) return g === "1";
+  }catch(e){}
+  return !(parceiro && parceiro.valores === false);
+})();
+if(!VALORES){
+  document.addEventListener("DOMContentLoaded", () => {
+    const quem = parceiro ? parceiro.nome : "o Clareia";
+    const lead = document.querySelector("#lotes .lead");
+    if(lead) lead.textContent = "Restam 18. Toque em um dos lotes destacados no mapa: a planta e as medidas aparecem logo abaixo. Os valores e a condição de pagamento, você combina com " + quem + " pelo WhatsApp.";
+    const n = document.querySelector("#lotes .nota"); if(n) n.hidden = true;
+    const c = document.querySelector("#lotes .cond"); if(c) c.hidden = true;
+    const fp = document.getElementById("faixa-promo"); if(fp) fp.style.display = "none";
+  });
+}
 const ZAP = parceiro?.zap || CONFIG.zap;
 const waLink = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
 
