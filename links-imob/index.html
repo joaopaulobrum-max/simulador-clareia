@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Links e teste de valores · Clareia Barrinha</title>
+<style>
+:root{--fundo:#2B4042;--barra:#273B3D;--laranja:#FAA61A;--creme:#F4EEE3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--creme);font-family:Nexa,Jost,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+h1{font-family:Lunema,Georgia,serif;font-weight:600;font-size:30px;margin:0 0 6px;line-height:1.1}
+p{margin:0 0 12px;opacity:.9}
+.rot{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--laranja);margin:26px 0 10px}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.modos button{font:inherit;cursor:pointer;padding:12px 8px;border:1px solid rgba(244,238,227,.35);background:transparent;color:var(--creme);border-radius:2px;font-size:15px;line-height:1.25}
+.modos button small{display:block;opacity:.7;font-size:12px;margin-top:3px}
+.modos button[aria-pressed=true]{background:var(--laranja);border-color:var(--laranja);color:#1E2B2C;font-weight:600}
+.modos button[aria-pressed=true] small{opacity:.85}
+.dica{background:rgba(0,0,0,.18);padding:12px 14px;border-left:3px solid var(--laranja);margin:14px 0 0;font-size:14px}
+.grupo{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--laranja)}
+.lk{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(244,238,227,.15)}
+.lk b{font-weight:500;font-size:15px}
+.lk code{grid-column:1;font-size:12px;opacity:.7;word-break:break-all}
+.lk button{grid-row:1/3;grid-column:2;font:inherit;cursor:pointer;padding:8px 14px;border:1px solid var(--laranja);background:transparent;color:var(--laranja);border-radius:2px;font-size:14px}
+.lk button.ok{background:var(--laranja);color:#1E2B2C}
+.abre{margin-top:18px;font-size:14px}
+a{color:var(--laranja)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Links e teste de valores</h1>
+  <p id="intro"></p>
+
+  <div class="rot">Como a <span id="nome"></span> quer usar</div>
+  <div class="modos" id="modos">
+    <button data-m="com" aria-pressed="false">Com valor<small>mostra preço e condição</small></button>
+    <button data-m="sem" aria-pressed="false">Sem valor<small>o cliente chama no WhatsApp</small></button>
+    <button data-m="teste" aria-pressed="false">Testar os dois<small>com e sem, lado a lado</small></button>
+  </div>
+  <div class="dica" id="dica"></div>
+
+  <div id="listas"></div>
+
+  <div class="rot">Como o teste é medido</div>
+  <p>Cada versão tem o seu endereço. Visitas, cliques no WhatsApp e pedidos de visita são contados separados: o que vem da versão sem valor aparece com <b>-sv</b> no fim da origem (exemplo: <code>azenha-insta-sv</code>). Para o teste ser justo, use cada versão no mesmo tipo de canal (por exemplo, a mesma campanha com a versão A numa semana e a B na outra) e compare depois de alguns dias.</p>
+  <p>A versão que você escolher aqui vale para os links que você divulga. O endereço principal da sua página, aberto direto, segue o que estiver combinado com o Clareia.</p>
+</div>
+<script>
+(function(){
+  var NOMES={auxiliadora:"Auxiliadora Predial",villaz:"Villaz",costasul:"Costa Sul",soullar:"Soul Lar",azenha:"Azenha Imóveis"};
+  var q=new URLSearchParams(location.search), chave=(q.get("imob")||"").toLowerCase();
+  if(!NOMES[chave]){document.body.innerHTML="<p style='padding:24px'>Imobiliária não encontrada.</p>";return;}
+  var BASE="https://clareiabarrinhasc.com.br/"+chave+"/";
+  var ORIG=[["whats","Lista de transmissão e status do WhatsApp"],["crm","Campanha ativa na base do CRM"],["insta","Anúncio no Instagram / Facebook"],["google","Anúncio no Google"],["site","Banner no site da imobiliária"],["qr","QR code (cavalete, plaquinha, material impresso)"]];
+  var KEY="clareia-modo-valor-"+chave, modo="com";
+  try{modo=localStorage.getItem(KEY)||"com"}catch(e){}
+  document.getElementById("nome").textContent=NOMES[chave];
+  document.getElementById("intro").textContent="Escolha se a página da "+NOMES[chave]+" mostra ou não os valores dos lotes, ou teste as duas versões para ver qual traz mais contatos.";
+  var DICAS={com:"Mostra o valor, o valor por m² e a condição de pagamento de cada lote. Use os links abaixo.",
+             sem:"A página mostra mapa, planta e medidas, mas não os valores: quem se interessa chama a "+NOMES[chave]+" no WhatsApp. Use os links abaixo.",
+             teste:"Use a versão A (com valor) e a B (sem valor) nos mesmos tipos de canal e compare os resultados."};
+  function lista(titulo,pref,suf){
+    var h='<div class="rot">'+titulo+'</div>';
+    ORIG.forEach(function(o){var u=BASE+pref+"?ref="+chave+"-"+o[0];
+      h+='<div class="lk"><b>'+o[1]+'</b><code>'+u+'</code><button data-u="'+u+'">Copiar</button></div>';});
+    return h;
+  }
+  function pinta(){
+    document.querySelectorAll("#modos button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===modo)});
+    document.getElementById("dica").textContent=DICAS[modo];
+    var h="";
+    if(modo!=="sem")h+=lista(modo==="teste"?"Versão A · com valor":"Links com valor","","");
+    if(modo!=="com")h+=lista(modo==="teste"?"Versão B · sem valor":"Links sem valor","sem-valor/","-sv");
+    document.getElementById("listas").innerHTML=h;
+    document.querySelectorAll(".lk button").forEach(function(b){b.onclick=function(){
+      var u=b.dataset.u;
+      (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){var t=document.createElement("textarea");t.value=u;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove()}).then(function(){});
+      b.textContent="Copiado";b.classList.add("ok");setTimeout(function(){b.textContent="Copiar";b.classList.remove("ok")},1500);
+    }});
+  }
+  document.querySelectorAll("#modos button").forEach(function(b){b.onclick=function(){modo=b.dataset.m;try{localStorage.setItem(KEY,modo)}catch(e){}pinta()}});
+  pinta();
+})();
+</script>
+</body>
+</html>

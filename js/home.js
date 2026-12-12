@@ -42,6 +42,7 @@ const parceiro = (() => {
 /* VALORES DOS LOTES nesta página: cada imobiliária escolhe (PARCEIROS[chave].valores = false esconde).
    Sem a chave, mostra. Também dá para forçar num link: ?valores=0 (esconde) ou ?valores=1 (mostra); vale na visita. */
 const VALORES = (()=>{
+  if(location.pathname.split("/").filter(Boolean)[1] === "sem-valor") return false;   // /<imob>/sem-valor/ = versão sem valores (teste A/B)
   try{
     const q = new URLSearchParams(location.search).get("valores");
     if(q === "0" || q === "1") sessionStorage.setItem("clareia-valores", q);
@@ -68,7 +69,7 @@ const waLink = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
   try{
     const q = new URLSearchParams(location.search);
     const r = q.get("ref") || q.get("utm_source") || (parceiro ? parceiro.chave : "");
-    if(r) sessionStorage.setItem("clareia-ref", r.slice(0,60));
+    if(r) sessionStorage.setItem("clareia-ref", (r + (VALORES ? "" : "-sv")).slice(0,60));   // -sv = versão sem valor (separa os resultados do teste)
   }catch(e){}
 })();
 const refAtual = () => { try{ return sessionStorage.getItem("clareia-ref")||""; }catch(e){ return ""; } };

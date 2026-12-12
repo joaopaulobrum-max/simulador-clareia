@@ -84,7 +84,8 @@
     var abas = [
       { id: "escala", nome: "Escala de plantão", url: d.escala },
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
-      { id: "simulador", nome: "Simulador", url: "/simulador/" }
+      { id: "simulador", nome: "Simulador", url: "/simulador/" },
+      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave }   // corretor autônomo (Carol): sem esta aba
     ].filter(function (a) { return a.url; });   // sem escala (corretor autônomo): só tabela e simulador
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
