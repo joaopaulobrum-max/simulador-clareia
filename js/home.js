@@ -42,7 +42,7 @@ const parceiro = (() => {
 /* VALORES DOS LOTES nesta página: cada imobiliária escolhe (PARCEIROS[chave].valores = false esconde).
    Sem a chave, mostra. Também dá para forçar num link: ?valores=0 (esconde) ou ?valores=1 (mostra); vale na visita. */
 const VALORES = (()=>{
-  if(location.pathname.split("/").filter(Boolean)[1] === "sem-valor") return false;   // /<imob>/sem-valor/ = versão sem valores (teste A/B)
+  if(["sv","sem-valor"].includes(location.pathname.split("/").filter(Boolean)[1])) return false;   // /<imob>/sv/ (ou /sem-valor/, antigo) = versão sem valores (teste A/B)
   try{
     const q = new URLSearchParams(location.search).get("valores");
     if(q === "0" || q === "1") sessionStorage.setItem("clareia-valores", q);

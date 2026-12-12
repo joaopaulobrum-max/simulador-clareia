@@ -73,7 +73,7 @@ a{color:var(--laranja)}
     document.getElementById("dica").textContent=DICAS[modo];
     var h="";
     if(modo!=="sem")h+=lista(modo==="teste"?"Versão A · com valor":"Links com valor","","");
-    if(modo!=="com")h+=lista(modo==="teste"?"Versão B · sem valor":"Links sem valor","sem-valor/","-sv");
+    if(modo!=="com")h+=lista(modo==="teste"?"Versão B · sem valor":"Links sem valor","sv/","-sv");
     document.getElementById("listas").innerHTML=h;
     document.querySelectorAll(".lk button").forEach(function(b){b.onclick=function(){
       var u=b.dataset.u;
