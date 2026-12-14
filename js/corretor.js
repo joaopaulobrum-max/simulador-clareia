@@ -91,7 +91,8 @@
     var abas = [
       { id: "escala", nome: "Escala de plantão", url: d.escala },
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
-      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave }   // corretor autônomo (Carol): sem esta aba
+      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave },   // corretor autônomo (Carol): sem esta aba
+      { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave }   // idem: o playbook é das imobiliárias
     ].filter(function (a) { return a.url; });   // sem escala (corretor autônomo): só tabela de lotes
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
