@@ -26,8 +26,9 @@
   input:focus{border-color:var(--laranja)}
   button{font:inherit;cursor:pointer}
   .entrar{width:100%;margin-top:14px;padding:14px;border:0;border-radius:2px;background:var(--laranja);color:#1E2B2C;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
-  .dica-senha{margin-top:14px;padding:12px 14px;border-left:3px solid var(--laranja);background:rgba(0,0,0,.18);text-align:left;font-size:14px;line-height:1.4}
-  .dica-senha b{color:var(--laranja);font-size:16px;letter-spacing:.04em}
+  .links-senha{margin-top:16px;font-size:14px;display:flex;gap:10px;justify-content:center}
+  .links-senha a{color:var(--creme);opacity:.8}
+  .links-senha span{opacity:.4}
   .erro{min-height:22px;margin-top:10px;color:#FFB4A2;font-size:14px}
   .voltar{display:inline-block;margin-top:18px;font-size:14px;opacity:.75}
   .area{display:flex;flex-direction:column;height:100%}
@@ -79,7 +80,7 @@
       '<form id="f" autocomplete="off"><label for="s">Senha</label>' +
       '<input id="s" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Entrar</button><div class="erro" id="erro">' + (msg || "") + '</div></form>' +
-      '<div class="dica-senha">Primeiro acesso? A senha padrão é o <b>nome da sua imobiliária, tudo em minúsculas</b>.</div>' +
+      '<div class="links-senha"><a href="https://wa.me/5551998166452?text=' + encodeURIComponent('Olá! Esqueci a senha da área do corretor da ' + A.nome + '.') + '" target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="https://wa.me/5551998166452?text=' + encodeURIComponent('Olá! Quero alterar a senha da área do corretor da ' + A.nome + '.') + '" target="_blank" rel="noopener">Alterar senha</a></div>' +
       '<a class="voltar" href="/' + A.chave + '/">← Voltar ao site</a></div></main>';
     var f = document.getElementById("f"), s = document.getElementById("s"), erro = document.getElementById("erro");
     s.focus();

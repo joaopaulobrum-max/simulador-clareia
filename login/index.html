@@ -20,8 +20,9 @@ label{display:block;text-align:left;font-size:14px;margin:0 0 6px;opacity:.85}
 input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid rgba(244,238,227,.35);background:rgba(0,0,0,.15);color:var(--creme);border-radius:2px;outline:none}
 input:focus{border-color:var(--laranja)}
 button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:2px;background:var(--laranja);color:#1E2B2C;font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;cursor:pointer}
-.dica-senha{margin:0 0 18px;padding:12px 14px;border-left:3px solid var(--laranja);background:rgba(0,0,0,.18);text-align:left;font-size:14px;line-height:1.5}
-.dica-senha b{color:var(--laranja)}
+.links-senha{margin:0 0 18px;font-size:14px;display:flex;gap:10px;justify-content:center}
+.links-senha a{opacity:.85}
+.links-senha span{opacity:.4}
 .erro{min-height:22px;margin-top:10px;color:#FFB4A2;font-size:14px}
 a{color:inherit;opacity:.75;font-size:14px}
 </style>
@@ -38,7 +39,7 @@ a{color:inherit;opacity:.75;font-size:14px}
     <button type="submit">Entrar</button>
     <div class="erro" id="erro"></div>
   </form>
-  <div class="dica-senha">Primeiro acesso? A senha padrão é o <b>nome da sua imobiliária, tudo em minúsculas</b>.</div>
+  <div class="links-senha"><a href="https://wa.me/5551998166452?text=Ol%C3%A1!%20Esqueci%20a%20senha%20da%20%C3%A1rea%20do%20corretor." target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="https://wa.me/5551998166452?text=Ol%C3%A1!%20Quero%20alterar%20a%20senha%20da%20%C3%A1rea%20do%20corretor." target="_blank" rel="noopener">Alterar senha</a></div>
   <a href="/">← Voltar ao site</a>
 </div></main>
 <script>
