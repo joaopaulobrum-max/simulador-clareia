@@ -23,6 +23,10 @@ button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:2px;backgr
 .links-senha{margin:0 0 18px;font-size:14px;display:flex;gap:10px;justify-content:center}
 .links-senha a{opacity:.85}
 .links-senha span{opacity:.4}
+.alt{text-align:left;margin-top:-6px;margin-bottom:18px}
+.alt input,.alt select{margin-bottom:12px}
+select{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid rgba(244,238,227,.35);background:rgba(0,0,0,.15);color:var(--creme);border-radius:2px}
+select option{color:#222}
 .erro{min-height:22px;margin-top:10px;color:#FFB4A2;font-size:14px}
 a{color:inherit;opacity:.75;font-size:14px}
 </style>
@@ -39,37 +43,55 @@ a{color:inherit;opacity:.75;font-size:14px}
     <button type="submit">Entrar</button>
     <div class="erro" id="erro"></div>
   </form>
-  <div class="links-senha"><a href="https://wa.me/5551998166452?text=Ol%C3%A1!%20Esqueci%20a%20senha%20da%20%C3%A1rea%20do%20corretor." target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="https://wa.me/5551998166452?text=Ol%C3%A1!%20Quero%20alterar%20a%20senha%20da%20%C3%A1rea%20do%20corretor." target="_blank" rel="noopener">Alterar senha</a></div>
+  <div class="links-senha"><a href="https://wa.me/5551998166452?text=Ol%C3%A1!%20Esqueci%20a%20senha%20da%20%C3%A1rea%20do%20corretor." target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>
+  <form id="fa" class="alt" hidden autocomplete="off">
+    <label for="im">Imobiliária</label>
+    <select id="im"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option></select>
+    <label for="sa">Senha atual</label><input id="sa" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">
+    <label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <button type="submit">Salvar senha nova</button><div class="erro" id="erro2"></div>
+  </form>
   <a href="/">← Voltar ao site</a>
 </div></main>
+<script src="/js/senhas.js?v=1"></script>
 <script>
 (function(){
   var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha"];   // Carol entra pelo link próprio (/carol/corretor/)
-  function normaliza(s){return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
-  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
-  async function abre(c,senha){
-    var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(normaliza(senha)),"PBKDF2",false,["deriveKey"]);
-    var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(c.salt),iterations:c.iter||150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-    await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(c.iv)},k,b64(c.dados));
-  }
-  // lê o cofre de cada imobiliária (já público, criptografado) e vê com qual a senha abre
-  async function cofre(chave){
+  var EST=null;
+  async function vigente(chave){
+    if(EST===null) EST=(await SENHAS.estado())||{};
+    if(EST[chave]&&EST[chave].cofre) return {chave:chave,cofre:EST[chave].cofre};
     var t=await (await fetch("/"+chave+"/corretor/")).text();
     var m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
-    return m?JSON.parse(m[1]):null;
+    var A=m?JSON.parse(m[1]):null; return A?{chave:chave,cofre:A.cofre}:null;
   }
   var f=document.getElementById("f"),s=document.getElementById("s"),erro=document.getElementById("erro");
   f.addEventListener("submit",async function(ev){
     ev.preventDefault();erro.textContent="Conferindo…";
     for(var i=0;i<CHAVES.length;i++){
       try{
-        var A=await cofre(CHAVES[i]); if(!A) continue;
-        await abre(A.cofre,s.value);
-        try{localStorage.setItem("clareia-corretor-"+A.chave,normaliza(s.value));}catch(e){}
-        location.href="/"+A.chave+"/corretor/#links"; return;
+        var v=await vigente(CHAVES[i]); if(!v) continue;
+        await SENHAS.abre(v.cofre,s.value);
+        try{localStorage.setItem("clareia-corretor-"+v.chave,SENHAS.norm(s.value));}catch(e){}
+        location.href="/"+v.chave+"/corretor/#links"; return;
       }catch(e){}
     }
     erro.textContent="Senha não confere. Tenta de novo.";s.select();
+  });
+  var fa=document.getElementById("fa");
+  document.getElementById("alt-senha").addEventListener("click",function(ev){ev.preventDefault();fa.hidden=!fa.hidden;});
+  fa.addEventListener("submit",async function(ev){
+    ev.preventDefault();
+    var e2=document.getElementById("erro2"),ch=document.getElementById("im").value,at=document.getElementById("sa").value,nv=document.getElementById("sn").value,n2=document.getElementById("sn2").value;
+    if(nv.trim().length<6){e2.textContent="A senha nova precisa ter pelo menos 6 caracteres.";return;}
+    if(nv!==n2){e2.textContent="A senha nova e a repetição não são iguais.";return;}
+    e2.style.color="";e2.textContent="Salvando…";
+    try{
+      var v=await vigente(ch); await SENHAS.trocar(ch,v.cofre,at,nv);
+      EST=null; try{localStorage.removeItem("clareia-corretor-"+ch);}catch(e){}
+      e2.style.color="#BFE8C0";e2.textContent="Pronto! Senha alterada. Use a senha nova para entrar.";fa.reset();
+    }catch(e){e2.style.color="";e2.textContent=(e&&e.message==="indisponivel")?"A troca de senha ainda não está disponível. Fale com o João.":"Não consegui trocar. Confira a senha atual e tente de novo.";}
   });
 })();
 </script>

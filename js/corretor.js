@@ -29,6 +29,8 @@
   .links-senha{margin-top:16px;font-size:14px;display:flex;gap:10px;justify-content:center}
   .links-senha a{color:var(--creme);opacity:.8}
   .links-senha span{opacity:.4}
+  .alt{margin-top:16px;text-align:left}
+  .alt input{margin-bottom:12px}
   .erro{min-height:22px;margin-top:10px;color:#FFB4A2;font-size:14px}
   .voltar{display:inline-block;margin-top:18px;font-size:14px;opacity:.75}
   .area{display:flex;flex-direction:column;height:100%}
@@ -52,19 +54,9 @@
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  function normaliza(s) {
-    return (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  }
-  function b64(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
-
-  async function abre(senha) {
-    var c = A.cofre;
-    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(normaliza(senha)), "PBKDF2", false, ["deriveKey"]);
-    var chave = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(c.salt), iterations: c.iter || 150000, hash: "SHA-256" },
-      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-    var claro = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(c.iv) }, chave, b64(c.dados));
-    return JSON.parse(new TextDecoder().decode(claro));
-  }
+  var normaliza = window.SENHAS.norm;   // a senha distingue maiúscula de minúscula
+  var COFRE = A.cofre;                  // cofre vigente: o da página, ou o da senha trocada (vem do script do Google)
+  async function abre(senha) { return window.SENHAS.abre(COFRE, senha); }
 
   function guarda(v) { try { v ? localStorage.setItem(GUARDA, v) : localStorage.removeItem(GUARDA); } catch (e) {} }
   function lida() { try { return localStorage.getItem(GUARDA) || ""; } catch (e) { return ""; } }
@@ -80,7 +72,11 @@
       '<form id="f" autocomplete="off"><label for="s">Senha</label>' +
       '<input id="s" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Entrar</button><div class="erro" id="erro">' + (msg || "") + '</div></form>' +
-      '<div class="links-senha"><a href="https://wa.me/5551998166452?text=' + encodeURIComponent('Olá! Esqueci a senha da área do corretor da ' + A.nome + '.') + '" target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="https://wa.me/5551998166452?text=' + encodeURIComponent('Olá! Quero alterar a senha da área do corretor da ' + A.nome + '.') + '" target="_blank" rel="noopener">Alterar senha</a></div>' +
+      '<div class="links-senha"><a href="https://wa.me/5551998166452?text=' + encodeURIComponent('Olá! Esqueci a senha da área do corretor da ' + A.nome + '.') + '" target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>' +
+      '<form id="fa" class="alt" hidden autocomplete="off"><label for="sa">Senha atual</label><input id="sa" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
+      '<label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">' +
+      '<label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
+      '<button class="entrar" type="submit">Salvar senha nova</button><div class="erro" id="erro2"></div></form>' +
       '<a class="voltar" href="/' + A.chave + '/">← Voltar ao site</a></div></main>';
     var f = document.getElementById("f"), s = document.getElementById("s"), erro = document.getElementById("erro");
     s.focus();
@@ -135,7 +131,11 @@
     mostra(atual);
   }
 
-  var salva = lida();
-  if (salva) abre(salva).then(area, function () { guarda(""); porta(); });
-  else porta();
+  (async function () {
+    var est = await window.SENHAS.estado();                       // senha já trocada? usa o cofre novo
+    if (est && est[A.chave] && est[A.chave].cofre) COFRE = est[A.chave].cofre;
+    var salva = lida();
+    if (salva) abre(salva).then(area, function () { guarda(""); porta(); });
+    else porta();
+  })();
 })();
