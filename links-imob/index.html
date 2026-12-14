@@ -50,7 +50,7 @@ a{color:var(--laranja)}
 </div>
 <script>
 (function(){
-  var NOMES={auxiliadora:"Auxiliadora Predial",villaz:"Villaz",costasul:"Costa Sul",soullar:"Soul Lar",azenha:"Azenha Imóveis"};
+  var NOMES={auxiliadora:"Auxiliadora Predial",villaz:"Villaz",costasul:"Costa Sul",soullar:"Soul Lar",azenha:"Azenha Imóveis",ygara:"Ygara Imóveis"};
   var q=new URLSearchParams(location.search), chave=(q.get("imob")||"").toLowerCase();
   if(!NOMES[chave]){document.body.innerHTML="<p style='padding:24px'>Imobiliária não encontrada.</p>";return;}
   var BASE="https://clareiabarrinhasc.com.br/"+chave+"/";
