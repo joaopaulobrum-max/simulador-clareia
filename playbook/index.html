@@ -34,6 +34,13 @@ ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:4px}
 .legal{font-size:12px;opacity:.65;margin-top:30px}
 a{color:var(--laranja)}
 @media(max-width:560px){table{font-size:13.5px}td,th{padding:7px 6px}}
+ul.check{list-style:none;padding-left:0}
+ul.check li{margin:0 0 6px}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
+ul.check input{width:20px;height:20px;margin-top:1px;accent-color:#FAA61A;flex:0 0 auto}
+ul.check li.feito span{text-decoration:line-through;opacity:.55}
+.cont-check{margin:0 0 8px;font-size:14px}
+.cont-check a{color:#FAA61A}
 </style>
 </head>
 <body>
@@ -192,6 +199,27 @@ E você consegue dar um pulo em Garopaba nas próximas semanas? A visita é tran
   todos(".u",function(e){e.textContent=url});
   todos(".l",function(e){e.textContent=url+"?ref="+slug+"-"+e.dataset.r});
   todos(".r",function(e){e.textContent="?ref="+slug+"-"+e.dataset.r});
+  /* checklist da semana: marcar feito / não feito (fica salvo neste aparelho, por imobiliária) */
+  (function(){
+    var K="clareia-checklist-"+slug, marcado={};
+    try{marcado=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+    var itens=document.querySelectorAll("ul.check li");
+    var lista=document.querySelector("ul.check"); if(!lista) return;
+    var cont=document.createElement("p"); cont.className="cont-check";
+    lista.parentNode.insertBefore(cont,lista);
+    function salva(){try{localStorage.setItem(K,JSON.stringify(marcado))}catch(e){}}
+    function conta(){
+      var n=0; Array.prototype.forEach.call(itens,function(li,i){var on=!!marcado[i]; if(on)n++; li.classList.toggle("feito",on); li.querySelector("input").checked=on;});
+      cont.innerHTML="<b>"+n+" de "+itens.length+"</b> feitos"+(n?' · <a href="#" id="limpa-check">desmarcar tudo</a>':"");
+      var l=document.getElementById("limpa-check"); if(l) l.onclick=function(e){e.preventDefault();marcado={};salva();conta();};
+    }
+    Array.prototype.forEach.call(itens,function(li,i){
+      var txt=li.textContent.replace(/^\s*☐\s*/,"");
+      li.innerHTML='<label><input type="checkbox"> <span></span></label>'; li.querySelector("span").textContent=txt;
+      li.querySelector("input").addEventListener("change",function(){marcado[i]=this.checked;salva();conta();});
+    });
+    conta();
+  })();
   todos(".msg",function(m){
     var b=document.createElement("button"); b.textContent="Copiar mensagem";
     b.addEventListener("click",function(){
