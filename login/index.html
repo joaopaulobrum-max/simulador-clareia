@@ -43,7 +43,12 @@ a{color:inherit;opacity:.75;font-size:14px}
     <button type="submit">Entrar</button>
     <div class="erro" id="erro"></div>
   </form>
-  <div class="links-senha"><a href="https://wa.me/5551998166452?text=Ol%C3%A1!%20Esqueci%20a%20senha%20da%20%C3%A1rea%20do%20corretor." target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>
+  <div class="links-senha"><a href="#" id="esq-senha">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>
+  <form id="fe" class="alt" hidden autocomplete="off">
+    <label for="im2">Imobiliária</label>
+    <select id="im2"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option></select>
+    <button type="submit">Receber senha nova no WhatsApp</button><div class="erro" id="erro3"></div>
+  </form>
   <form id="fa" class="alt" hidden autocomplete="off">
     <label for="im">Imobiliária</label>
     <select id="im"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option></select>
@@ -54,7 +59,7 @@ a{color:inherit;opacity:.75;font-size:14px}
   </form>
   <a href="/">← Voltar ao site</a>
 </div></main>
-<script src="/js/senhas.js?v=1"></script>
+<script src="/js/senhas.js?v=2"></script>
 <script>
 (function(){
   var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha"];   // Carol entra pelo link próprio (/carol/corretor/)
@@ -78,6 +83,17 @@ a{color:inherit;opacity:.75;font-size:14px}
       }catch(e){}
     }
     erro.textContent="Senha não confere. Tenta de novo.";s.select();
+  });
+  var fe=document.getElementById("fe");
+  document.getElementById("esq-senha").addEventListener("click",function(ev){ev.preventDefault();fe.hidden=!fe.hidden;});
+  fe.addEventListener("submit",async function(ev){
+    ev.preventDefault(); var e3=document.getElementById("erro3"),ch=document.getElementById("im2").value;
+    e3.style.color="";e3.textContent="Gerando a senha nova…";
+    try{
+      var t=await (await fetch("/"+ch+"/corretor/")).text(), m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
+      var url=await SENHAS.redefinir(ch,JSON.parse(m[1]).cofre); EST=null; try{localStorage.removeItem("clareia-corretor-"+ch);}catch(x){}
+      e3.style.color="#BFE8C0";e3.innerHTML='Senha nova pronta. <a href="'+url+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Toque aqui para receber no WhatsApp</a>';
+    }catch(e){e3.style.color="";e3.textContent=(e&&e.message==="espere")?"Já foi pedida uma senha nova agora há pouco. Espere 2 minutos e tente de novo.":"Não consegui gerar a senha nova agora. Tente de novo em instantes.";}
   });
   var fa=document.getElementById("fa");
   document.getElementById("alt-senha").addEventListener("click",function(ev){ev.preventDefault();fa.hidden=!fa.hidden;});

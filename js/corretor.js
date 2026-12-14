@@ -72,14 +72,21 @@
       '<form id="f" autocomplete="off"><label for="s">Senha</label>' +
       '<input id="s" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Entrar</button><div class="erro" id="erro">' + (msg || "") + '</div></form>' +
-      '<div class="links-senha"><a href="https://wa.me/5551998166452?text=' + encodeURIComponent('Olá! Esqueci a senha da área do corretor da ' + A.nome + '.') + '" target="_blank" rel="noopener">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>' +
+      '<div class="links-senha"><a href="#" id="esq-senha">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>' +
       '<form id="fa" class="alt" hidden autocomplete="off"><label for="sa">Senha atual</label><input id="sa" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">' +
       '<label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Salvar senha nova</button><div class="erro" id="erro2"></div></form>' +
-      '<a class="voltar" href="/' + A.chave + '/">← Voltar ao site</a></div></main>';
+      '<div class="erro" id="erro3" style="margin-top:10px"></div><a class="voltar" href="/' + A.chave + '/">← Voltar ao site</a></div></main>';
     var f = document.getElementById("f"), s = document.getElementById("s"), erro = document.getElementById("erro");
     s.focus();
+    document.getElementById("esq-senha").addEventListener("click", async function (ev) {
+      ev.preventDefault(); var e3 = document.getElementById("erro3"); e3.style.color = ""; e3.textContent = "Gerando a senha nova…";
+      try {
+        var url = await window.SENHAS.redefinir(A.chave, A.cofre);
+        e3.style.color = "#BFE8C0"; e3.innerHTML = 'Senha nova pronta. <a href="' + url + '" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Toque aqui para receber no WhatsApp da ' + A.nome + '</a>';
+      } catch (e) { e3.style.color = ""; e3.textContent = (e && e.message === "espere") ? "Já foi pedida uma senha nova agora há pouco. Espere 2 minutos e tente de novo." : "Não consegui gerar a senha nova agora. Tente de novo em instantes."; }
+    });
     f.addEventListener("submit", async function (ev) {
       ev.preventDefault(); erro.textContent = "Conferindo…";
       try { var d = await abre(s.value); guarda(normaliza(s.value)); area(d); }
