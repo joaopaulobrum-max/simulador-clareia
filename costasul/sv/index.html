@@ -33,6 +33,7 @@
          .replace(/url\((['"]?)(?!https?:|\/|data:)/g, "url($1/");
     // o canonical continua apontando para a home: o Google soma esta página à principal
     if (NOMES[chave]) h = h.replace(/<title>Clareia Barrinha · /, "<title>Clareia Barrinha · " + NOMES[chave] + " · ");
+    h = h.replace(/<head[^>]*>/, function (m) { return m + "<style>html,body{background:#2B4042}</style>"; });
     document.open(); document.write(h); document.close();
   } catch (e) {
     location.replace("/?imob=" + encodeURIComponent(chave) + location.hash);
