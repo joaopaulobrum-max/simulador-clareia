@@ -125,11 +125,38 @@ if(parceiro && parceiro.creci){
 if(parceiro && !parceiro.semCorretor){
   const url = "/" + parceiro.chave + "/corretor/";
   document.querySelectorAll("a.corretor").forEach(a => { a.href = url; a.textContent = "Área do corretor"; });
-  document.querySelectorAll(".topo .menu, .gaveta, .rodape nav").forEach(nav => {
+  document.querySelectorAll(".rodape nav").forEach(nav => {
     const a = document.createElement("a"); a.href = url; a.textContent = "Área do corretor";
     nav.appendChild(a);
   });
 }
+
+/* "Login" no topo (todas as páginas): na página da imobiliária leva à área dela; na principal, à tela de senha */
+(function(){
+  const dest = (parceiro && !parceiro.semCorretor) ? "/" + parceiro.chave + "/corretor/" : "/login/";
+  const st = document.createElement("style");
+  st.textContent = ".topo .menu a.login{border:1px solid currentColor;padding:7px 14px;border-radius:2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}"
+    + ".gaveta a.login{color:var(--laranja)}"
+    + ".barra-corretor{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#273B3D;color:#F4EEE3;font:14px/1.3 Nexa,Jost,system-ui,sans-serif;padding:9px 14px;display:flex;gap:10px 14px;align-items:center;justify-content:center;flex-wrap:wrap}"
+    + ".barra-corretor a{color:#FAA61A}";
+  document.head.appendChild(st);
+  document.querySelectorAll(".topo .menu, .gaveta").forEach(nav => {
+    const a = document.createElement("a"); a.className = "login"; a.href = dest; a.textContent = "Login";
+    nav.appendChild(a);
+  });
+  /* corretor já logado nesta imobiliária: faixa mostrando a versão que está vendo e atalho para trocar */
+  if(parceiro && !parceiro.semCorretor){
+    let logado = false; try{ logado = !!localStorage.getItem("clareia-corretor-" + parceiro.chave); }catch(e){}
+    if(logado){
+      const sv = !VALORES;
+      const b = document.createElement("div"); b.className = "barra-corretor";
+      b.innerHTML = "<span>Você está logado como corretor. Esta é a versão <b>" + (sv ? "sem valor" : "com valor") + "</b>.</span>"
+        + '<a href="/' + parceiro.chave + (sv ? "/" : "/sv/") + '">Ver ' + (sv ? "com valor" : "sem valor") + '</a>'
+        + '<a href="/' + parceiro.chave + '/corretor/#links">Links e escolha de valores</a>';
+      document.body.appendChild(b);
+    }
+  }
+})();
 
 /* menu */
 (function(){

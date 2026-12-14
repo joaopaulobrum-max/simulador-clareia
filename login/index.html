@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Login do corretor · Clareia Barrinha</title>
+<link rel="icon" href="/img/onda-mini.svg" type="image/svg+xml">
+<style>
+:root{--fundo:#2B4042;--laranja:#FAA61A;--creme:#F4EEE3}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--fundo);color:var(--creme);font-family:Nexa,Jost,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.porta{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 16px}
+.cx{width:100%;max-width:380px;text-align:center}
+.cx img{height:48px;margin-bottom:26px}
+h1{font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 6px;color:var(--laranja)}
+h2{font-family:Lunema,Georgia,serif;font-weight:600;font-size:32px;margin:0 0 8px;line-height:1.1}
+p{margin:0 0 20px;opacity:.8;font-size:15px}
+label{display:block;text-align:left;font-size:14px;margin:0 0 6px;opacity:.85}
+input{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1px solid rgba(244,238,227,.35);background:rgba(0,0,0,.15);color:var(--creme);border-radius:2px;outline:none}
+input:focus{border-color:var(--laranja)}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:2px;background:var(--laranja);color:#1E2B2C;font:inherit;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;cursor:pointer}
+.dica-senha{margin:0 0 18px;padding:12px 14px;border-left:3px solid var(--laranja);background:rgba(0,0,0,.18);text-align:left;font-size:14px;line-height:1.5}
+.dica-senha b{color:var(--laranja)}
+.erro{min-height:22px;margin-top:10px;color:#FFB4A2;font-size:14px}
+a{color:inherit;opacity:.75;font-size:14px}
+</style>
+</head>
+<body>
+<main class="porta"><div class="cx">
+  <img src="/img/clareia-branco.png" alt="Clareia">
+  <h1>Login do corretor</h1>
+  <h2>Entrar</h2>
+  <p>Digite a senha da sua imobiliária. A área dela abre direto.</p>
+  <form id="f" autocomplete="off">
+    <label for="s">Senha</label>
+    <input id="s" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <button type="submit">Entrar</button>
+    <div class="erro" id="erro"></div>
+  </form>
+  <div class="dica-senha">Primeiro acesso? A senha padrão é o <b>nome da sua imobiliária, tudo em minúsculas</b>.</div>
+  <a href="/">← Voltar ao site</a>
+</div></main>
+<script>
+(function(){
+  var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha"];   // Carol entra pelo link próprio (/carol/corretor/)
+  function normaliza(s){return (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+  function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
+  async function abre(c,senha){
+    var base=await crypto.subtle.importKey("raw",new TextEncoder().encode(normaliza(senha)),"PBKDF2",false,["deriveKey"]);
+    var k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(c.salt),iterations:c.iter||150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+    await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(c.iv)},k,b64(c.dados));
+  }
+  // lê o cofre de cada imobiliária (já público, criptografado) e vê com qual a senha abre
+  async function cofre(chave){
+    var t=await (await fetch("/"+chave+"/corretor/")).text();
+    var m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
+    return m?JSON.parse(m[1]):null;
+  }
+  var f=document.getElementById("f"),s=document.getElementById("s"),erro=document.getElementById("erro");
+  f.addEventListener("submit",async function(ev){
+    ev.preventDefault();erro.textContent="Conferindo…";
+    for(var i=0;i<CHAVES.length;i++){
+      try{
+        var A=await cofre(CHAVES[i]); if(!A) continue;
+        await abre(A.cofre,s.value);
+        try{localStorage.setItem("clareia-corretor-"+A.chave,normaliza(s.value));}catch(e){}
+        location.href="/"+A.chave+"/corretor/#links"; return;
+      }catch(e){}
+    }
+    erro.textContent="Senha não confere. Tenta de novo.";s.select();
+  });
+})();
+</script>
+</body>
+</html>

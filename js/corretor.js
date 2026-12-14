@@ -26,6 +26,8 @@
   input:focus{border-color:var(--laranja)}
   button{font:inherit;cursor:pointer}
   .entrar{width:100%;margin-top:14px;padding:14px;border:0;border-radius:2px;background:var(--laranja);color:#1E2B2C;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+  .dica-senha{margin-top:14px;padding:12px 14px;border-left:3px solid var(--laranja);background:rgba(0,0,0,.18);text-align:left;font-size:14px;line-height:1.4}
+  .dica-senha b{color:var(--laranja);font-size:16px;letter-spacing:.04em}
   .erro{min-height:22px;margin-top:10px;color:#FFB4A2;font-size:14px}
   .voltar{display:inline-block;margin-top:18px;font-size:14px;opacity:.75}
   .area{display:flex;flex-direction:column;height:100%}
@@ -77,6 +79,7 @@
       '<form id="f" autocomplete="off"><label for="s">Senha</label>' +
       '<input id="s" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Entrar</button><div class="erro" id="erro">' + (msg || "") + '</div></form>' +
+      '<div class="dica-senha">Primeiro acesso? A senha padrão é o <b>nome da sua imobiliária, tudo em minúsculas</b>.</div>' +
       '<a class="voltar" href="/' + A.chave + '/">← Voltar ao site</a></div></main>';
     var f = document.getElementById("f"), s = document.getElementById("s"), erro = document.getElementById("erro");
     s.focus();
@@ -89,10 +92,10 @@
 
   function area(d) {
     var abas = [
-      { id: "escala", nome: "Escala de plantão", url: d.escala },
+      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave },   // 1ª aba: é a que abre depois do login (corretor autônomo, Carol: sem esta aba)
+      { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave },   // o playbook é das imobiliárias
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
-      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave },   // corretor autônomo (Carol): sem esta aba
-      { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave }   // idem: o playbook é das imobiliárias
+      { id: "escala", nome: "Escala de plantão", url: d.escala }
     ].filter(function (a) { return a.url; });   // sem escala (corretor autônomo): só tabela de lotes
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
