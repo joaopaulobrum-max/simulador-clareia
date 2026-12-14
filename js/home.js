@@ -16,7 +16,7 @@ const CONFIG = {
 /* Para esconder os valores dos lotes numa imobiliária: acrescentar  valores:false  na linha dela (sem a chave, mostra). */
 const PARCEIROS = {
   auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true },   // Cássio Bivanco · zap vazio = WhatsApp do João
-  villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5551999626234", semCaixa:true },   // Zé Roberto Muniz ·   // logo do site da Villaz (426 px) em branco, sem quadrado
+  villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5548992463532", semCaixa:true },   // WhatsApp (48) 99246-3532 desde 14/12 (antes: Zé Roberto Muniz, 51 99962-6234) ·   // logo do site da Villaz (426 px) em branco, sem quadrado
   costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true },   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
   soullar:     { nome:"Soul Lar Soluções Imobiliárias", logo:"/img/parceiros/soullar-claro.webp", zap:"5548991885758", semCaixa:true },   // WhatsApp do site deles (48) 99188-5758 · logo creme do site da Soul Lar, sem quadrado · confirmar o gerente
   azenha:      { nome:"Azenha Imóveis", logo:"/img/parceiros/azenha-claro.webp", zap:"5548991686805", semCaixa:true, creci:"Azenha Imóveis · CRECI-SC 2826-J" },   // Azenha Imóveis · Vendas Garopaba, (48) 99168-6805 · número e CRECI confirmados pelo João em 10/12 · logo branco + amarelo, sem quadrado
