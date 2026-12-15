@@ -80,7 +80,7 @@ a{color:inherit;opacity:.75;font-size:14px}
         var v=await vigente(CHAVES[i]); if(!v) continue;
         await SENHAS.abre(v.cofre,s.value);
         try{localStorage.setItem("clareia-corretor-"+v.chave,SENHAS.norm(s.value));}catch(e){}
-        location.href=cam(v.chave)+(v.chave==="corretores"?"#lotes":"#links"); return;
+        location.href=cam(v.chave)+"#materiais"; return;
       }catch(e){}
     }
     erro.textContent="Senha não confere. Tenta de novo.";s.select();
