@@ -68,7 +68,7 @@ a{color:inherit;opacity:.75;font-size:14px}
   async function vigente(chave){
     if(EST===null) EST=(await SENHAS.estado())||{};
     if(EST[chave]&&EST[chave].cofre) return {chave:chave,cofre:EST[chave].cofre};
-    var t=await (await fetch(cam(chave))).text();
+    var t=await (await fetch(cam(chave),{cache:"no-cache"})).text();
     var m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
     var A=m?JSON.parse(m[1]):null; return A?{chave:chave,cofre:A.cofre}:null;
   }
@@ -91,7 +91,7 @@ a{color:inherit;opacity:.75;font-size:14px}
     ev.preventDefault(); var e3=document.getElementById("erro3"),ch=document.getElementById("im2").value;
     e3.style.color="";e3.textContent="Gerando a senha nova…";
     try{
-      var t=await (await fetch(cam(ch))).text(), m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
+      var t=await (await fetch(cam(ch),{cache:"no-cache"})).text(), m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
       var url=await SENHAS.redefinir(ch,JSON.parse(m[1]).cofre); EST=null; try{localStorage.removeItem("clareia-corretor-"+ch);}catch(x){}
       e3.style.color="#BFE8C0";e3.innerHTML='Senha nova pronta. <a href="'+url+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Toque aqui para receber no WhatsApp</a>';
     }catch(e){e3.style.color="";e3.textContent=(e&&e.message==="espere")?"Já foi pedida uma senha nova agora há pouco. Espere 2 minutos e tente de novo.":"Não consegui gerar a senha nova agora. Tente de novo em instantes.";}
