@@ -5,6 +5,8 @@
 (function () {
   "use strict";
   var A = window.AREA || {};
+  var GERAL = A.chave === "corretores";                       // acesso geral: sem imobiliária (página /corretor/)
+  var HOME = GERAL ? "/" : "/" + A.chave + "/";
   var GUARDA = "clareia-corretor-" + A.chave;
   // formulário da solicitação de prioridade (reserva), igual ao da tabela; efetivação sujeita à análise da Barraleve
   var FORM_PRIORIDADE = "https://forms.gle/ReutmvcE3A3dWbh27";
@@ -67,7 +69,7 @@
   function porta(msg) {
     corpo.innerHTML =
       '<main class="porta"><div class="cx">' +
-      '<div class="logos"><img src="' + LOGO_CLAREIA + '" alt="Clareia"><span class="sep"></span><img src="' + A.logo + '" alt="' + A.nome + '"></div>' +
+      '<div class="logos"><img src="' + LOGO_CLAREIA + '" alt="Clareia">' + (A.logo ? '<span class="sep"></span><img src="' + A.logo + '" alt="' + A.nome + '">' : '') + '</div>' +
       '<h1>Área do corretor</h1><h2>' + A.nome + '</h2>' +
       '<form id="f" autocomplete="off"><label for="s">Senha</label>' +
       '<input id="s" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
@@ -77,7 +79,7 @@
       '<label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">' +
       '<label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Salvar senha nova</button><div class="erro" id="erro2"></div></form>' +
-      '<div class="erro" id="erro3" style="margin-top:10px"></div><a class="voltar" href="/' + A.chave + '/">← Voltar ao site</a></div></main>';
+      '<div class="erro" id="erro3" style="margin-top:10px"></div><a class="voltar" href="' + HOME + '">← Voltar ao site</a></div></main>';
     var f = document.getElementById("f"), s = document.getElementById("s"), erro = document.getElementById("erro");
     s.focus();
     document.getElementById("esq-senha").addEventListener("click", async function (ev) {
@@ -99,13 +101,14 @@
       { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave },   // 1ª aba: é a que abre depois do login (corretor autônomo, Carol: sem esta aba)
       { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave },   // o playbook é das imobiliárias
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
+      { id: "materiais", nome: "Materiais", url: "/materiais/" },
       { id: "escala", nome: "Escala de plantão", url: d.escala }
-    ].filter(function (a) { return a.url; });   // sem escala (corretor autônomo): só tabela de lotes
+    ].filter(function (a) { return a.url && !(GERAL && (a.id === "links" || a.id === "playbook")); });   // acesso geral: só tabela e materiais (links com teste de valor e playbook são das imobiliárias)   // sem escala (corretor autônomo): só tabela de lotes
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
 
     corpo.innerHTML =
-      '<div class="area"><header class="topo"><a href="/' + A.chave + '/"><img src="' + LOGO_CLAREIA + '" alt="Clareia"></a><img src="' + A.logo + '" alt="' + A.nome + '"><span class="tit">Área do corretor</span></header>' +
+      '<div class="area"><header class="topo"><a href="' + HOME + '"><img src="' + LOGO_CLAREIA + '" alt="Clareia"></a>' + (A.logo ? '<img src="' + A.logo + '" alt="' + A.nome + '">' : '') + '<span class="tit">' + (GERAL ? 'Acesso geral dos corretores' : 'Área do corretor') + '</span></header>' +
       '<nav class="abas" role="tablist">' + abas.map(function (a) {
         return '<button role="tab" data-id="' + a.id + '">' + a.nome + '</button>';
       }).join("") + '<button class="sair" id="sair" title="Sair desta área neste aparelho">Sair</button></nav>' +

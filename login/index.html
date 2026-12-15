@@ -46,12 +46,12 @@ a{color:inherit;opacity:.75;font-size:14px}
   <div class="links-senha"><a href="#" id="esq-senha">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>
   <form id="fe" class="alt" hidden autocomplete="off">
     <label for="im2">Imobiliária</label>
-    <select id="im2"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option><option value="one">ONE Imóveis de Luxo</option></select>
+    <select id="im2"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option><option value="one">ONE Imóveis de Luxo</option><option value="corretores">Acesso geral dos corretores</option></select>
     <button type="submit">Receber senha nova no WhatsApp</button><div class="erro" id="erro3"></div>
   </form>
   <form id="fa" class="alt" hidden autocomplete="off">
     <label for="im">Imobiliária</label>
-    <select id="im"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option><option value="one">ONE Imóveis de Luxo</option></select>
+    <select id="im"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option><option value="one">ONE Imóveis de Luxo</option><option value="corretores">Acesso geral dos corretores</option></select>
     <label for="sa">Senha atual</label><input id="sa" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
     <label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">
     <label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
@@ -59,15 +59,16 @@ a{color:inherit;opacity:.75;font-size:14px}
   </form>
   <a href="/">← Voltar ao site</a>
 </div></main>
-<script src="/js/senhas.js?v=2"></script>
+<script src="/js/senhas.js?v=3"></script>
 <script>
 (function(){
-  var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha","ygara","one"];   // Carol entra pelo link próprio (/carol/corretor/)
+  var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha","ygara","one","corretores"];   // Carol entra pelo link próprio (/carol/corretor/)
   var EST=null;
+  function cam(ch){return ch==="corretores"?"/corretor/":"/"+ch+"/corretor/";}
   async function vigente(chave){
     if(EST===null) EST=(await SENHAS.estado())||{};
     if(EST[chave]&&EST[chave].cofre) return {chave:chave,cofre:EST[chave].cofre};
-    var t=await (await fetch("/"+chave+"/corretor/")).text();
+    var t=await (await fetch(cam(chave))).text();
     var m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
     var A=m?JSON.parse(m[1]):null; return A?{chave:chave,cofre:A.cofre}:null;
   }
@@ -79,7 +80,7 @@ a{color:inherit;opacity:.75;font-size:14px}
         var v=await vigente(CHAVES[i]); if(!v) continue;
         await SENHAS.abre(v.cofre,s.value);
         try{localStorage.setItem("clareia-corretor-"+v.chave,SENHAS.norm(s.value));}catch(e){}
-        location.href="/"+v.chave+"/corretor/#links"; return;
+        location.href=cam(v.chave)+(v.chave==="corretores"?"#lotes":"#links"); return;
       }catch(e){}
     }
     erro.textContent="Senha não confere. Tenta de novo.";s.select();
@@ -90,7 +91,7 @@ a{color:inherit;opacity:.75;font-size:14px}
     ev.preventDefault(); var e3=document.getElementById("erro3"),ch=document.getElementById("im2").value;
     e3.style.color="";e3.textContent="Gerando a senha nova…";
     try{
-      var t=await (await fetch("/"+ch+"/corretor/")).text(), m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
+      var t=await (await fetch(cam(ch))).text(), m=t.match(/window\.AREA\s*=\s*(\{.*?\});\s*<\/script>/s);
       var url=await SENHAS.redefinir(ch,JSON.parse(m[1]).cofre); EST=null; try{localStorage.removeItem("clareia-corretor-"+ch);}catch(x){}
       e3.style.color="#BFE8C0";e3.innerHTML='Senha nova pronta. <a href="'+url+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Toque aqui para receber no WhatsApp</a>';
     }catch(e){e3.style.color="";e3.textContent=(e&&e.message==="espere")?"Já foi pedida uma senha nova agora há pouco. Espere 2 minutos e tente de novo.":"Não consegui gerar a senha nova agora. Tente de novo em instantes.";}
