@@ -48,12 +48,13 @@
     return true;
   }
   /* WhatsApp de cada imobiliária (o mesmo que aparece no site dela, em js/home.js) */
+  var SENHA_PADRAO = { corretores: "corretor" };   // a senha padrão é o nome da imobiliária; o acesso geral usa "corretor"
   var ZAPS = { auxiliadora: "5548991348765", villaz: "5548992463532", costasul: "5548991341213", soullar: "5548991885758", azenha: "5548991686805", ygara: "5548991946918", one: "5551926340720", corretores: "5551998166452" };
   var NOMES = { auxiliadora: "Auxiliadora Predial", villaz: "Villaz", costasul: "Costa Sul", soullar: "Soul Lar", azenha: "Azenha Imóveis", ygara: "Ygara Imóveis", one: "ONE Imóveis de Luxo", corretores: "Acesso geral dos corretores" };
   /* esqueci: gera uma senha nova, grava no script e devolve o link do WhatsApp da imobiliária com a senha */
   async function redefinir(chave, cofrePadrao) {
     if (!URL_SCRIPT || URL_SCRIPT.indexOf("__") === 0) throw new Error("indisponivel");
-    var conteudo = await abre(cofrePadrao, chave);           // o cofre que vem na página abre com a senha padrão (nome em minúsculo)
+    var conteudo = await abre(cofrePadrao, SENHA_PADRAO[chave] || chave);           // o cofre que vem na página abre com a senha padrão (nome em minúsculo)
     var alf = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(8)), nova = "";
     for (var i = 0; i < 8; i++) nova += alf[r[i] % alf.length];
     var novo = await cifra(nova, conteudo);
