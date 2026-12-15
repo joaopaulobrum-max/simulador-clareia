@@ -46,12 +46,12 @@ a{color:inherit;opacity:.75;font-size:14px}
   <div class="links-senha"><a href="#" id="esq-senha">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>
   <form id="fe" class="alt" hidden autocomplete="off">
     <label for="im2">Imobiliária</label>
-    <select id="im2"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option></select>
+    <select id="im2"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option><option value="one">ONE Imóveis de Luxo</option></select>
     <button type="submit">Receber senha nova no WhatsApp</button><div class="erro" id="erro3"></div>
   </form>
   <form id="fa" class="alt" hidden autocomplete="off">
     <label for="im">Imobiliária</label>
-    <select id="im"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option></select>
+    <select id="im"><option value="auxiliadora">Auxiliadora Predial</option><option value="villaz">Villaz</option><option value="costasul">Costa Sul</option><option value="soullar">Soul Lar</option><option value="azenha">Azenha Imóveis</option><option value="ygara">Ygara Imóveis</option><option value="one">ONE Imóveis de Luxo</option></select>
     <label for="sa">Senha atual</label><input id="sa" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
     <label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">
     <label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
@@ -62,7 +62,7 @@ a{color:inherit;opacity:.75;font-size:14px}
 <script src="/js/senhas.js?v=2"></script>
 <script>
 (function(){
-  var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha","ygara"];   // Carol entra pelo link próprio (/carol/corretor/)
+  var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha","ygara","one"];   // Carol entra pelo link próprio (/carol/corretor/)
   var EST=null;
   async function vigente(chave){
     if(EST===null) EST=(await SENHAS.estado())||{};

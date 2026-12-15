@@ -48,8 +48,8 @@
     return true;
   }
   /* WhatsApp de cada imobiliária (o mesmo que aparece no site dela, em js/home.js) */
-  var ZAPS = { auxiliadora: "5548991348765", villaz: "5548992463532", costasul: "5548991341213", soullar: "5548991885758", azenha: "5548991686805", ygara: "5548991946918" };
-  var NOMES = { auxiliadora: "Auxiliadora Predial", villaz: "Villaz", costasul: "Costa Sul", soullar: "Soul Lar", azenha: "Azenha Imóveis", ygara: "Ygara Imóveis" };
+  var ZAPS = { auxiliadora: "5548991348765", villaz: "5548992463532", costasul: "5548991341213", soullar: "5548991885758", azenha: "5548991686805", ygara: "5548991946918", one: "5551926340720" };
+  var NOMES = { auxiliadora: "Auxiliadora Predial", villaz: "Villaz", costasul: "Costa Sul", soullar: "Soul Lar", azenha: "Azenha Imóveis", ygara: "Ygara Imóveis", one: "ONE Imóveis de Luxo" };
   /* esqueci: gera uma senha nova, grava no script e devolve o link do WhatsApp da imobiliária com a senha */
   async function redefinir(chave, cofrePadrao) {
     if (!URL_SCRIPT || URL_SCRIPT.indexOf("__") === 0) throw new Error("indisponivel");
