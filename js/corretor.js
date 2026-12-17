@@ -102,6 +102,7 @@
       { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave },   // 1ª aba: é a que abre depois do login (corretor autônomo, Carol: sem esta aba)
       { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave },   // o playbook é das imobiliárias
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
+      { id: "simulador", nome: "Simulador", url: "/simulador/" },
       { id: "escala", nome: "Escala de plantão", url: d.escala }
     ].filter(function (a) { return a.url && !(GERAL && (a.id === "links" || a.id === "playbook")); });   // acesso geral: só tabela e materiais (links com teste de valor e playbook são das imobiliárias)   // sem escala (corretor autônomo): só tabela de lotes
     var atual = (location.hash || "").slice(1);
