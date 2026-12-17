@@ -20,3 +20,5 @@ baleia-franca-1.webp (2400x1798) | Baleias-francas com filhote branco, litoral d
 baleia-franca-2.webp (2400x1798) | Baleias-francas, litoral de SC (Pinheira) | Wolfgang Unger | https://images.unsplash.com/photo-1757962975986-06efb21d651c
 baleia-franca-3.webp (2400x1798) | Baleias-francas, litoral de SC | Wolfgang Unger | https://images.unsplash.com/photo-1757963108746-207f20775860
 baleia-franca-4.webp (2400x1798) | Baleias-francas, litoral de SC | Wolfgang Unger | https://images.unsplash.com/photo-1757963252462-aa2b22a4e95e
+surf-aereo-campeche.webp | Surfista em manobra aérea, Campeche, Florianópolis/SC | Ivan Cheremisin | https://images.unsplash.com/photo-1788543632028-5d66f2448589
+surf-tubo-rj.webp | Surfista no tubo, Rio de Janeiro (não é SC) | LARAM | https://images.unsplash.com/photo-1659662540909-58659bc15fb8
