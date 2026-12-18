@@ -277,3 +277,6 @@ section[id]{scroll-margin-top:var(--h-header)}
 .hero .logo-hero{width:70vw;top:20vw}
 .hero .wrap{width:100%;padding:6px 20px 40px}
 }
+
+/* 18/12: logo do topo e do rodape so com o nome Clareia */
+.topo .logo.nome{height:34px;width:auto}.rodape .logo.nome{height:40px;width:auto}@media(max-width:760px){.topo .logo.nome{height:28px}}
