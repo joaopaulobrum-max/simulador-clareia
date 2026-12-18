@@ -55,10 +55,12 @@ p{margin:0 0 1em}
 .gaveta a{display:block;color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.16em;font-size:15px;font-weight:500;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .gaveta a[aria-current=page]{color:var(--azul-claro)}
 .cta-topo{display:none}
-@media(min-width:980px){
-  .menu{display:flex;gap:clamp(18px,2.3vw,30px);align-items:center}
+@media(min-width:1360px){
+  .menu{display:flex;gap:clamp(14px,1.1vw,22px);align-items:center}
   .burger,.gaveta{display:none !important}
   .cta-topo{display:inline-flex}
+}
+@media(min-width:980px){
   body{padding-bottom:0}
   .barra{display:none !important}
 }
