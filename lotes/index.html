@@ -566,6 +566,7 @@ const POS="1:92.84,8.30;2:92.39,12.44;3:91.72,16.79;4:91.05,20.79;5:90.26,24.65;
 const $=id=>document.getElementById(id);
 const brl=v=>"R$ "+v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const brl0=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+const pct=(de,por)=>((de-por)/de*100).toFixed(1).replace(".",",")+"%";
 const m2=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})+" m²";
 const price36=pv=>pv*0.01/(1-Math.pow(1.01,-36));
 const faixaDe=a=>a<475?"p":a<=530?"m":"g";
@@ -602,7 +603,7 @@ function wa(msg){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg)}
     const l=livres().filter(x=>x.f===f);
     return `<div class="tamanho"><strong>${NOME_FAIXA[f]}</strong><p><b>${l.length} disponíveis:</b> ${l.map(nome).join(", ")}.</p><p>A partir de <b>${brl0(Math.min(...l.map(x=>x.promo||x.v)))}</b>.</p></div>`;
   }).join("");
-  $("quatro").innerHTML=Object.keys(PROMO).map(n=>{const x=L[n-1];return `<button type="button" data-lote="${x.n}" aria-label="Ver o lote ${nome(x)}"><span class="num">${nome(x)}</span><s>de ${brl0(x.v)}</s><b>${brl0(x.promo)}</b><small>${m2(x.a)}</small></button>`}).join("");
+  $("quatro").innerHTML=Object.keys(PROMO).map(n=>{const x=L[n-1];return `<button type="button" data-lote="${x.n}" aria-label="Ver o lote ${nome(x)}"><span class="num">${nome(x)}</span><s>de ${brl0(x.v)}</s><b>${brl0(x.promo)}</b><small>${pct(x.v,x.promo)} de desconto · ${m2(x.a)}</small></button>`}).join("");
   $("rf-reservar").href=wa("Olá, João! Vi a tabela de lotes do Clareia e quero reservar um lote. Pode me ajudar?");
 })();
 
@@ -672,7 +673,7 @@ function abrirFicha(n){
         <div class="rotulo">${x.promo?"Valor na condição especial":"Valor total"}</div>
         ${x.promo?`<s>de ${brl0(x.v)} (tabela de dezembro)</s>`:""}
         <div class="preco">${brl0(fl.v)}</div>
-        ${x.promo?`<span class="economia">${brl0(x.v-x.promo)} abaixo da tabela</span>`:""}
+        ${x.promo?`<span class="economia">${brl0(x.v-x.promo)} abaixo da tabela · ${pct(x.v,x.promo)} de desconto</span>`:""}
       </div>
       <div>
         <div class="rotulo" style="margin-bottom:8px">Como você paga</div>

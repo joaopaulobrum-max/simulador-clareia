@@ -21,6 +21,7 @@ const mapa=document.getElementById("lt-mapa"), ficha=document.getElementById("lt
 if(!mapa||!ficha) return;
 const brl=v=>"R$ "+v.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2});
 const brl0=v=>"R$ "+Math.round(v).toLocaleString(LOC);
+const pct=(de,por)=>((de-por)/de*100).toFixed(1).replace(".",EN?".":",")+"%";
 const m2=v=>v.toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+" m²";
 const price36=pv=>pv*0.01/(1-Math.pow(1.01,-36));
 const LOTE={};
@@ -77,7 +78,7 @@ function abrir(n,rolar){
         <div><dt>${L.area}</dt><dd>${m2(x.a)}</dd></div>
         ${VAL?`<div><dt>${L.m2}</dt><dd>${brl0(x.v/x.a)}</dd></div>`:""}
       </dl>
-      ${VAL?`<div class="lt-valor">${x.promo?`<span>${L.tab}</span><s>${brl0(x.de)}</s><span>${L.esp2}</span>`:`<span>${L.val}</span>`}<b>${brl0(x.v)}</b>${EN?`<small class="lt-fx" data-brl="${x.v}"></small>`:""}${x.promo?`<em>${brl0(x.de-x.v)} ${L.below}</em>`:""}</div>`:`<div class="lt-valor"><span>${EN?"Price and payment plan":"Valor e condição de pagamento"}</span><b style="font-size:20px;line-height:1.3">${EN?"Ask "+QUEM+" on WhatsApp":"Combine com "+QUEM+" pelo WhatsApp"}</b></div>`}
+      ${VAL?`<div class="lt-valor">${x.promo?`<span>${L.tab}</span><s>${brl0(x.de)}</s><span>${L.esp2}</span>`:`<span>${L.val}</span>`}<b>${brl0(x.v)}</b>${EN?`<small class="lt-fx" data-brl="${x.v}"></small>`:""}${x.promo?`<em>${brl0(x.de-x.v)} ${L.below} · ${pct(x.de,x.v)} ${EN?"off":"de desconto"}</em>`:""}</div>`:`<div class="lt-valor"><span>${EN?"Price and payment plan":"Valor e condição de pagamento"}</span><b style="font-size:20px;line-height:1.3">${EN?"Ask "+QUEM+" on WhatsApp":"Combine com "+QUEM+" pelo WhatsApp"}</b></div>`}
       ${VAL?`
       <div>
         <p class="lt-rot">${L.cond}</p>
