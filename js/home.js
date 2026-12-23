@@ -239,6 +239,7 @@ if(parceiro && !parceiro.semCorretor){
         id:(Date.now().toString(36)+Math.random().toString(36).slice(2,10)) }) }); }catch(_){}
     }
     try{ window.fbq && fbq("track","Lead"); }catch(_){}
+    try{ (window.dataLayer=window.dataLayer||[]).push({event:"generate_lead", origem:(ref||(parceiro?parceiro.chave:"direto")), imobiliaria:(parceiro?parceiro.chave:"")}); }catch(_){}
     setTimeout(()=>{ location.href = waLink(msg); }, 250);
   });
 })();
@@ -252,5 +253,6 @@ document.querySelectorAll("[data-zap]").forEach(a=>{
   a.addEventListener("click", ()=>{
     ping("site:whatsapp", ref || "direto");
     try{ window.fbq && fbq("track","Contact"); }catch(_){}
+    try{ (window.dataLayer=window.dataLayer||[]).push({event:"whatsapp_click", origem:(ref||"direto"), imobiliaria:(parceiro?parceiro.chave:"")}); }catch(_){}
   });
 });

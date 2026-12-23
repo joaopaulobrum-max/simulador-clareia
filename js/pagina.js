@@ -12,7 +12,7 @@
     document.querySelectorAll("[data-zap]").forEach(function(a){
       var t=a.getAttribute("data-zap")+(ref?" [origem: "+ref+"]":"");
       a.href="https://wa.me/"+numero+"?text="+encodeURIComponent(t);
-      if(!a.dataset.ok){a.dataset.ok=1;a.addEventListener("click",function(){try{window.fbq&&fbq("track","Contact");}catch(_){}});}
+      if(!a.dataset.ok){a.dataset.ok=1;a.addEventListener("click",function(){try{window.fbq&&fbq("track","Contact");}catch(_){}try{(window.dataLayer=window.dataLayer||[]).push({event:"whatsapp_click",origem:"pagina"});}catch(_){}});}
     });
   }
   ligarZap(ZAP);
