@@ -110,3 +110,5 @@
 .video-txt h3{font-family:Lunema,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.15;margin:8px 0 14px;color:var(--pet)}
 .video-txt p{color:var(--suave);max-width:46ch;margin:0 0 22px}
 @media(max-width:760px){.video-bloco{grid-template-columns:1fr;gap:26px}.video-quadro{max-width:330px;width:100%;margin:0 auto}.video-txt{text-align:center}.video-txt p{margin-left:auto;margin-right:auto}}
+
+.off-q{background:#fff;color:#2B4042;font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 7px;line-height:1;text-transform:uppercase}

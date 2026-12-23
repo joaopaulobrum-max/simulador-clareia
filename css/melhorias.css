@@ -1,0 +1,32 @@
+/* Maquete de melhorias (dez/26) */
+/* 1. Linhas de nível da identidade (padrão do site oficial) */
+.sec--pet::after,.sec--pet2::after,.rodape::after{content:"";position:absolute;pointer-events:none;z-index:0;background:url('../img/linhas.webp') center/contain no-repeat;opacity:.55;width:min(820px,95vw);aspect-ratio:900/985}
+#obra::after{right:-220px;bottom:-160px}
+#o-lugar::after{right:-180px;bottom:-140px}
+#quem-faz::after{left:-220px;top:-120px;transform:scaleX(-1)}
+#visita::after{right:-200px;top:-80px}
+.rodape::after{left:-160px;bottom:-200px;opacity:.4}
+.sec>.wrap,.rodape>.wrap,.rodape>*{position:relative;z-index:2}
+@media(max-width:700px){.sec--pet::after,.sec--pet2::after,.rodape::after{opacity:.4;width:130vw}}
+/* 2. Faixa da condição especial: sem laranja, com selo "até 22% off" */
+.sec .faixa-promo{background:var(--pet);color:var(--creme);padding:24px 0;border-left:4px solid var(--creme)}
+.faixa-promo .fp-tit{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font:500 clamp(18px,2.4vw,24px)/1.2 var(--f-corpo);letter-spacing:.08em;text-transform:uppercase}
+.faixa-promo .fp-off{background:#fff;color:var(--pet);font-weight:800;font-size:.62em;letter-spacing:.08em;padding:6px 10px;line-height:1}
+.faixa-promo small{color:var(--azul-claro)}
+.faixa-promo .btn{background:#fff;color:var(--pet);border-color:#fff}
+.faixa-promo .btn:hover{background:var(--creme);border-color:var(--creme)}
+/* 3. Capa: frase do idealizador */
+.cit-hero{margin:14px 0 0;font:italic 400 16px/1.45 var(--f-corpo);color:#fff;opacity:.92;max-width:34ch}
+.cit-hero span{display:block;font:500 11px/1.4 var(--f-corpo);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--azul-claro);margin-top:6px}
+/* 4. Contraste (acessibilidade) */
+.sec--creme .kicker,.sec:not(.sec--pet):not(.sec--pet2) .kicker{color:#3d6570}
+.nota{color:#4a5f62}
+/* 5. WhatsApp fixo */
+.zap-fixo{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;background:#1f8f55;color:#fff;font:600 14px/1 var(--f-corpo);letter-spacing:.06em;text-decoration:none;padding:13px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.28);transition:opacity .25s,transform .25s}
+.zap-fixo:hover{background:#187a49}
+.zap-fixo.some{opacity:0;pointer-events:none;transform:translateY(10px)}
+@media(max-width:480px){.zap-fixo span{display:none}.zap-fixo{padding:14px}}
+/* 6. Selo branco "% off" na ficha do lote (sem laranja) */
+.lt-estado.esp{background:var(--pet-3);color:#fff;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.off-q{background:#fff;color:var(--pet);font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 7px;line-height:1;text-transform:uppercase}
+.lt-valor em{background:#fff;color:var(--pet);font-weight:700}

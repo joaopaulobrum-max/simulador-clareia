@@ -38,7 +38,7 @@ POS.split(";").forEach(s=>{
   const el=document.createElement(l?"button":"span");
   el.style.left=x+"%";el.style.top=y+"%";
   if(l){el.type="button";el.className="lt-pino"+(l.promo?" promo":"");el.dataset.lote=n;el.textContent=String(n).padStart(2,"0");
-    el.setAttribute("aria-label",(EN?`Lot ${l.q}${n}, ${l.promo?"special offer":"available"}, ${m2(l.a)}${pv(l.v)}`:`Lote ${l.q}${n}, ${l.promo?"condição especial":"disponível"}, ${m2(l.a)}${pv(l.v)}`))}
+    el.setAttribute("aria-label",(EN?`${el.textContent}, lot ${l.q}${n}, ${l.promo?"special offer":"available"}, ${m2(l.a)}${pv(l.v)}`:`${el.textContent}, lote ${l.q}${n}, ${l.promo?"condição especial":"disponível"}, ${m2(l.a)}${pv(l.v)}`))}
   else{el.className="lt-vend";el.setAttribute("aria-hidden","true")}
   mapa.appendChild(el);
 });
@@ -68,7 +68,7 @@ function abrir(n,rolar){
       <figcaption>${L.pl} ${x.q}${n}, ${L.pl2} ${L.circ}</figcaption>
     </figure>
     <div class="lt-info">
-      <div class="lt-cab"><h3>${L.lot} ${x.q}${n}</h3><span class="lt-estado${x.promo?" esp":""}">${x.promo?L.esp+PROMO_ATE:L.disp}</span></div>
+      <div class="lt-cab"><h3>${L.lot} ${x.q}${n}</h3><span class="lt-estado${x.promo?" esp":""}">${x.promo?L.esp+PROMO_ATE+` <b class="off-q">${Math.round((x.de-x.v)/x.de*100)}% off</b>`:L.disp}</span></div>
       <p class="lt-sub">${L.blk} ${x.q} · ${m2(x.a)}</p>
       <dl class="lt-dados">
         <div><dt>${L.fr}</dt><dd>${med(fr)}</dd></div>
