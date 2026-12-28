@@ -334,7 +334,7 @@ footer.rodape b{color:var(--creme);user-select:all}
 
   <section class="especial" aria-labelledby="t-esp">
     <div class="cab">
-      <span class="faixa-laranja">Condição especial até 31/12</span>
+      <span class="faixa-laranja">Condição especial até 10/01</span>
       <h2 id="t-esp">Quatro lotes perto da Casa Clareia e da ilha esportiva</h2>
       <p>Valor promocional com a mesma forma de pagamento da tabela. Toque num lote para ver o fluxo completo.</p>
     </div>
@@ -371,7 +371,7 @@ footer.rodape b{color:var(--creme);user-select:all}
       <label class="toggle" for="so-livres"><input type="checkbox" id="so-livres"> Só disponíveis</label>
     </div>
     <div class="legenda">
-      <span><i class="l3"></i>Condição especial até 31/12</span>
+      <span><i class="l3"></i>Condição especial até 10/01</span>
       <span><i class="l1"></i>Disponível: toque para ver e reservar</span>
       <span><i class="l2"></i>Vendido</span>
     </div>
@@ -558,7 +558,7 @@ const DISP=[
 [63,"F",501.06,2122000,176833.33,46684,381960,148540,19734.61],
 [69,"G",578.92,2445000,203750,53790,440100,171150,22738.52],
 [70,"G",548.88,2320000,193333.33,51040,417600,162400,21576.02]];
-/* Condição especial até 31/12/2026: lote -> valor promocional (mesma estrutura de pagamento) */
+/* Condição especial até 10/01/2027: lote -> valor promocional (mesma estrutura de pagamento) */
 const PROMO={2:1430000,4:1500000,24:1490000,25:1530000};
 /* Posição de cada lote no mapa (% da largura, % da altura) */
 const POS="1:92.84,8.30;2:92.39,12.44;3:91.72,16.79;4:91.05,20.79;5:90.26,24.65;6:90.13,28.16;7:89.66,31.89;8:89.34,35.86;9:88.86,39.65;10:88.65,43.21;11:88.06,46.93;12:88.44,51.12;13:87.91,55.18;14:87.42,59.69;15:87.32,64.27;16:86.89,68.81;17:84.93,73.35;18:81.99,77.09;19:78.27,51.01;20:76.47,46.61;21:73.90,43.04;22:70.20,40.51;23:65.57,38.43;24:82.82,11.50;25:82.19,15.23;26:80.36,19.26;27:76.92,22.33;28:73.18,23.89;29:69.53,25.09;30:65.93,26.24;31:62.45,27.11;32:58.74,28.90;33:54.95,30.78;34:43.79,54.28;35:45.71,59.06;36:44.82,70.19;37:41.42,68.02;38:38.42,65.66;39:35.53,63.55;40:32.66,61.62;41:29.47,59.88;42:26.43,57.70;43:22.96,55.46;44:19.54,52.45;45:16.47,49.47;46:13.59,46.16;47:11.41,42.48;48:8.79,37.86;49:42.44,45.51;50:38.12,47.14;51:34.01,47.57;52:29.91,46.92;53:25.82,44.75;54:22.72,41.92;55:20.14,38.43;56:18.01,34.57;57:16.11,30.75;58:15.07,26.80;59:14.99,22.40;60:16.40,18.35;61:17.81,14.28;62:20.86,11.18;63:24.36,9.72;64:28.47,9.28;65:32.53,9.41;66:37.95,9.21;67:42.20,9.04;68:46.07,10.20;69:50.52,11.43;70:55.15,10.97;71:59.20,9.07;72:63.21,7.02";
@@ -661,7 +661,7 @@ function abrirFicha(n){
   }else{
     const fl=fluxo(x);
     $("f-sub").textContent="Quadra "+x.q+" · lote "+x.n;
-    est.textContent=x.promo?"Condição especial até 31/12":"Disponível";est.className="estado"+(x.promo?" promo":"");
+    est.textContent=x.promo?"Condição especial até 10/01":"Disponível";est.className="estado"+(x.promo?" promo":"");
     $("f-corpo").innerHTML=miniMapa(x.n)+`
       <div class="dados">
         <div><span>Quadra</span><b>${x.q}</b></div>
@@ -685,7 +685,7 @@ function abrirFicha(n){
           <div><span>Financiamento direto 28%, com juros</span><b>36x ${brl(fl.p36)}</b></div>
         </div>
       </div>
-      <p class="nota">Tabela de dezembro de 2026, reajustada todo mês pelo INCC. As 36 parcelas incluem juros de 1% ao mês (Tabela Price).${x.promo?" Condição especial válida até 31/12/2026.":""} A reserva é uma solicitação de prioridade, confirmada depois da análise da loteadora.</p>`;
+      <p class="nota">Tabela de dezembro de 2026, reajustada todo mês pelo INCC. As 36 parcelas incluem juros de 1% ao mês (Tabela Price).${x.promo?" Condição especial válida até 10/01/2027.":""} A reserva é uma solicitação de prioridade, confirmada depois da análise da loteadora.</p>`;
     const msg=`Olá, João! Vi a tabela do Clareia e quero reservar o lote ${nome(x)} (quadra ${x.q}, ${m2(x.a)}, ${brl0(fl.v)}${x.promo?" na condição especial":""}). Pode me ajudar?`;
     $("f-pe").innerHTML=`<a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">Quero reservar o lote ${nome(x)}</a><div class="pe-nota">Abre o WhatsApp do João Brum, gerente de vendas: <b>(51) 99816-6452</b></div>`;
   }
