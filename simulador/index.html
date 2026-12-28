@@ -159,16 +159,8 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:13px;margin-top:10px
 .escolha{padding:4px 18px 18px}.escolha label{display:block;font-weight:600;font-size:13px;color:var(--creme);margin:10px 0 6px}.escolha select{background-color:var(--creme);border-color:var(--onda)}.escolha .acoes{margin-top:12px}.escolha .b1{background:var(--laranja);color:#fff}.escolha .copiado{color:var(--creme)}.escolha textarea{background:var(--creme)}.chip2{display:inline-block;border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;background:rgba(244,238,227,.15);color:var(--creme)}
 footer{font-size:11px;color:var(--suave);padding-block:20px 34px;border-top:1px solid var(--linha)}
 
-/* quadro laranja "Efetivar simulação": menor, por cima das parcelas desfocadas, até a pessoa se cadastrar */
 .trava{margin-top:4px}
-.trava .teaser td{border-top:0}
-.trava .fundo{filter:blur(6px);opacity:.45;pointer-events:none;user-select:none;transition:filter .4s,opacity .4s}
-.trava:not(.aberta) .fundo .parcelas tr:first-child{display:none} /* a entrada já aparece em cima, nítida */
-.trava.aberta .fundo{filter:none;opacity:1;pointer-events:auto;user-select:auto}
-.trava.aberta .gate,.trava.aberta .teaser{display:none}
-.gate{width:min(100% - 36px,420px);margin:6px auto 10px;background:var(--laranja);color:#fff;border-radius:12px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
-.gate-tit{font-family:var(--f-display);font-size:24px;font-weight:600;line-height:1.05}
-.gate-sub{font-size:12.5px;margin:4px 0 0;color:#FFF3E3}
+
 .campo{margin-top:9px}
 .campo label,.campo .rot{display:block;font-weight:600;font-size:12px;margin-bottom:4px;color:#fff}
 .campo input[type=text],.campo input[type=tel]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:0;border-radius:9px;background:#fff;color:var(--tinta)}
@@ -177,10 +169,6 @@ footer{font-size:11px;color:var(--suave);padding-block:20px 34px;border-top:1px 
 .radios label{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;margin:0;cursor:pointer;color:#fff}
 .radios input{width:18px;height:18px;accent-color:var(--petroleo);margin:0}
 .erro{color:#fff;background:rgba(46,66,69,.35);border-radius:8px;padding:8px 10px;font-size:12.5px;margin:8px 0 0;font-weight:600}
-.gate .acoes{margin-top:10px}
-.gate .b1{background:var(--petroleo);color:var(--creme);width:100%;padding:12px;font-size:15px}
-.gate .b1[disabled]{opacity:.6;cursor:wait}
-.liberado{margin:0 18px 6px;padding:9px 12px;border-radius:8px;background:rgba(224,134,42,.18);color:var(--creme);font-size:13px;font-weight:600}
 .cta .b2{margin-top:12px}
 .dica{font-size:12px;color:#A9BBB9;margin:8px 0 0}
 
@@ -411,7 +399,7 @@ footer{font-size:11px;color:var(--suave);padding-block:20px 34px;border-top:1px 
     </div>
   </section>
 
-  <section style="padding-top:0"><div class="cta"><h2>Gostou de algum lote?</h2><p>O condomínio está lindo! Escolha o lote acima, preencha seu nome e WhatsApp no quadro laranja e veja as parcelas. A condição especial dos lotes A2, A4, C24 e C25 vale até 31/12/2026.</p><button class="b2" type="button" id="ir-topo">Voltar ao simulador</button></div></section>
+  <section style="padding-top:0"><div class="cta"><h2>Gostou de algum lote?</h2><p>O condomínio está lindo! Escolha o lote acima e veja as parcelas. A condição especial dos lotes A2, A4, C24 e C25 vale até 31/12/2026.</p><button class="b2" type="button" id="ir-topo">Voltar ao simulador</button></div></section>
   <footer>
     Valores da tabela de dezembro/2026. A tabela é reajustada mensalmente pelo INCC. Condição de pagamento: 25% de entrada em 3x · 22% em 10 mensais pré-chaves · 18% em 1 anual · 7% na entrega · 28% em 36x pelo financiamento direto com juros de 1% a.m. (Tabela Price). Valores das parcelas arredondados ao centavo. Reserva mediante solicitação de prioridade, sujeita à análise da loteadora. Imagens meramente ilustrativas. Projeto de arquitetura: Arte Arquitetura (CAU A11835-4). Paisagismo: Krebs+ Arquitetura Paisagística (CAU A7292-3).
   </footer>
@@ -515,26 +503,8 @@ function mostra(cod){
       <label for="lote">Escolha o lote</label>
       <select id="lote">${opcoes}</select>
     </div>
-    <div class="trava" id="trava">
-      <table class="parcelas teaser" aria-hidden="true"><tbody>
-        <tr><td>Entrada · 25%<small>${brl2(plano(v).entrada.tot)} em 3 vezes</small></td><td class="v">3x ${brl2(plano(v).entrada.parc)}</td></tr>
-      </tbody></table>
-      <div class="gate" id="gate">
-        <div class="gate-tit">Efetivar simulação do lote ${id(l)}</div>
-        <p class="gate-sub">Preencha para ver todas as parcelas e dar continuidade.</p>
-        <form id="lead" novalidate>
-          <div class="campo"><label for="f-nome">Nome completo</label><input id="f-nome" type="text" autocomplete="name" required></div>
-          <div class="campo"><label for="f-zap">WhatsApp (com DDD)</label><input id="f-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(48) 99999-9999" required></div>
-          <div class="campo"><div class="radios">
-            <label><input type="radio" name="tipo" value="Cliente"> Cliente</label>
-            <label><input type="radio" name="tipo" value="Corretor(a)"> Corretor(a)</label>
-          </div></div>
-          <p class="erro" id="f-erro" hidden></p>
-          <div class="acoes"><button class="b1" type="submit" id="f-enviar">Ver minha simulação</button></div>
-        </form>
-      </div>
+    <div class="trava">
       <div class="fundo" id="simulacao">
-        <p class="liberado" id="liberado" hidden>✅ Simulação liberada.</p>
         ${linhas(v)}
         ${promo ? `<p class="rod">Condição válida até 31/12/2026.</p>` : `<p class="rod">Valor da tabela de dezembro/2026.</p>`}
         <div class="escolha" style="padding-top:0">
@@ -555,7 +525,6 @@ function mostra(cod){
   document.getElementById("prio-btn").addEventListener("click", ()=>abreQuadro("prio"));
   document.getElementById("prop-btn").addEventListener("click", ()=>abreQuadro("prop"));
   loteAtual = cod;
-  ligaGate();
   marcaLote(cod);
   if(modoQ) atualizaQuadro();
 }
@@ -612,7 +581,6 @@ document.getElementById("mapa-zoom").addEventListener("click", ()=>{ zoomAtivo =
 window.addEventListener("resize", aplicaZoom);
 document.querySelector("#mapa-in img").addEventListener("load", aplicaZoom);
 
-// ---- formulário de contato: grava na planilha "Clareia · Acessos ao Simulador" (mesmo Google Forms de antes) ----
 // ---- contador de acessos: um "ping" invisível num Google Forms só de contagem (evento + lote); nada pessoal ----
 const PING_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf-tgRUET4vwoaaylmyX6LCZ3ajyTHoOhdr4oprSdi-77aDwg/formResponse";
 const PING = { evento:"entry.1173936412", lote:"entry.1007517406" };
@@ -624,71 +592,8 @@ function ping(evento, lote){
 }
 ping("abertura", new URLSearchParams(location.search).get("pdf") ? "pdf:"+new URLSearchParams(location.search).get("pdf") : "");
 
-const FORM_ID = "1FAIpQLSeB6niA5fKOqDaGbbUa9v4NQC7PtVSvtHITzLFwklrNj4lAXQ";
-const FORM_POST = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
-const FORM_VIEW = `https://docs.google.com/forms/d/e/${FORM_ID}/viewform`;
-const ENTRY = {
-  nome:"entry.1449095030", zap:"entry.36124874", tipo:"entry.987801348",
-  imob:"entry.701784345", corretor:"entry.323776070",
-  lote:"" // preencher com o entry.XXXX da pergunta "Lote simulado" quando ela existir no Forms
-};
-const ZAP_RE = /^(\+?55[ -]?)?\(?\d{2}\)?[ -]?9?\d{4}[ -]?\d{4}$/;
 let loteAtual = DESTAQUE;
-// o que a pessoa já digitou sobrevive à troca de lote (o cartão é redesenhado);
-// depois de cadastrar uma vez, todas as simulações ficam liberadas (lembrado neste navegador)
-const lead = { nome:"", zap:"", tipo:"", liberado:false };
-try{ lead.liberado = localStorage.getItem("clareia-sim-liberado")==="1"; }catch(e){}
-// a 1ª simulação sai sem cadastro: o lote que abre a página e o primeiro lote que a pessoa escolher;
-// o quadro "Efetivar simulação" só aparece a partir do 2º lote escolhido
-const LIVRES = new Set([DESTAQUE]);
-
 const $ = s => document.querySelector(s);
-const tipoSel = () => document.querySelector('input[name="tipo"]:checked')?.value || "";
-
-function dadosForm(){
-  const b = new URLSearchParams();
-  b.append(ENTRY.nome, lead.nome);
-  b.append(ENTRY.zap, lead.zap);
-  b.append(ENTRY.tipo, lead.tipo);
-  if(lead.tipo==="Corretor(a)"){ b.append(ENTRY.imob, ""); b.append("pageHistory","0,1"); }
-  else { b.append(ENTRY.corretor, "(não informado)"); b.append("pageHistory","0,2"); }
-  if(ENTRY.lote) b.append(ENTRY.lote, loteAtual);
-  return b;
-}
-
-function ligaGate(){
-  const trava = $("#trava"), form = $("#lead");
-  const libera = ()=>{ trava.classList.add("aberta"); $("#liberado").hidden = false; };
-  if(lead.liberado){ libera(); return; }
-  if(LIVRES.size < 2) LIVRES.add(loteAtual);
-  if(LIVRES.has(loteAtual)){ trava.classList.add("aberta"); return; }
-  $("#f-nome").value = lead.nome; $("#f-zap").value = lead.zap;
-  if(lead.tipo) document.querySelector(`input[name="tipo"][value="${lead.tipo}"]`).checked = true;
-  $("#f-nome").addEventListener("input", e=>lead.nome = e.target.value);
-  $("#f-zap").addEventListener("input", e=>lead.zap = e.target.value);
-  document.querySelectorAll('input[name="tipo"]').forEach(r=>r.addEventListener("change", ()=>lead.tipo = tipoSel()));
-
-  form.addEventListener("submit", async e=>{
-    e.preventDefault();
-    const erro = $("#f-erro"), btn = $("#f-enviar");
-    lead.nome = $("#f-nome").value.trim(); lead.zap = $("#f-zap").value.trim(); lead.tipo = tipoSel();
-    let msg = "";
-    if(!lead.nome) msg = "Digite seu nome completo.";
-    else if(!ZAP_RE.test(lead.zap)) msg = "Digite um WhatsApp válido com DDD. Ex.: (48) 99999-9999";
-    else if(!lead.tipo) msg = "Marque se você é cliente ou corretor(a).";
-    if(msg){ erro.textContent = msg; erro.hidden = false; return; }
-    erro.hidden = true; btn.disabled = true; btn.textContent = "Enviando…";
-    try{
-      // grava na planilha pelo Google Forms, sem sair da página (precisa de hospedagem que permita chamadas ao Google)
-      await fetch(FORM_POST, { method:"POST", mode:"no-cors", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body: dadosForm() });
-    }catch(err){ console.warn("cadastro não enviado:", err); }
-    lead.liberado = true;
-    try{ localStorage.setItem("clareia-sim-liberado","1"); }catch(e){}
-    ping("cadastro", loteAtual);
-    libera();
-  });
-}
-
 // ---- PDF: monta a folha de impressão e o navegador gera o PDF (Salvar como PDF) ----
 function montaPdf(l){
   const v = preco(l), p = plano(v), promo = !!l[4];
@@ -716,7 +621,7 @@ function montaPdf(l){
       ${LOTE_POS[id(l)] ? `<div class="pdf-pin" style="left:${LOTE_POS[id(l)][0]}%;top:${LOTE_POS[id(l)][1]}%">${id(l)}</div>` : ``}
       <div class="pdf-mapa-leg">Lote ${id(l)} em laranja · verde = disponível · vermelho = vendido · A Pórtico · C Casa Clareia · E Ilha Esportiva · F Passarela · H Estar sunset</div>
     </div>
-    <p class="pdf-meta">Simulação gerada em ${hoje}${lead.nome ? ` para ${lead.nome}` : ""}. Reserva mediante solicitação de prioridade, sujeita à análise da loteadora.</p>`;
+    <p class="pdf-meta">Simulação gerada em ${hoje}. Reserva mediante solicitação de prioridade, sujeita à análise da loteadora.</p>`;
 }
 const LEG_SIM = "Condição de pagamento: 25% de entrada em 3x · 22% em 10 mensais pré-chaves · 18% em 1 anual · 7% na entrega · 28% em 36x pelo financiamento direto com juros de 1% a.m. (Tabela Price). A tabela é reajustada mensalmente pelo INCC. Valores arredondados ao centavo. Imagens meramente ilustrativas. Projeto de arquitetura: Arte Arquitetura (CAU A11835-4). Paisagismo: Krebs+ Arquitetura Paisagística (CAU A7292-3).";
 const LEG_TERMO = "Documento gerado pelo simulador em clareiabarrinhasc.com.br. Pode ser assinado digitalmente pelo GOV.br (assinador.iti.br), por plataforma de assinatura eletrônica ou de próprio punho. A tabela é reajustada mensalmente pelo INCC. Imagens meramente ilustrativas. Projeto de arquitetura: Arte Arquitetura (CAU A11835-4). Paisagismo: Krebs+ Arquitetura Paisagística (CAU A7292-3).";
@@ -877,9 +782,6 @@ function abreQuadro(modo){
   renderCab();
   if(modo==="prop") renderProp();
   if(novo && !$("#c1")){
-    // aproveita o que a pessoa já digitou no cadastro da simulação
-    if(lead.tipo==="Cliente"){ prio.c[0].nome ||= lead.nome; prio.c[0].zap ||= lead.zap; }
-    if(lead.tipo==="Corretor(a)"){ prio.k.nome ||= lead.nome; prio.k.zap ||= lead.zap; }
     renderCompradores();
     $("#k-nome").value = prio.k.nome; $("#k-imob").value = prio.k.imob; $("#k-zap").value = prio.k.zap; $("#k-mail").value = prio.k.mail;
   }
