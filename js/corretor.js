@@ -100,12 +100,13 @@
   function area(d) {
     var abas = [
       { id: "materiais", nome: "Materiais", url: "/materiais/" },
-      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave },   // 1ª aba: é a que abre depois do login (corretor autônomo, Carol: sem esta aba)
+      { id: "diario", nome: "Diário", url: "/diario-corretor/?imob=" + A.chave + (A.loja ? "&loja=" + A.loja : "") },
+      { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave + (A.loja ? "&loja=" + A.loja : "") },   // 1ª aba: é a que abre depois do login (corretor autônomo, Carol: sem esta aba)
       { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave },   // o playbook é das imobiliárias
       { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
       { id: "simulador", nome: "Simulador", url: "/simulador/" },
       { id: "escala", nome: "Escala de plantão", url: d.escala }
-    ].filter(function (a) { return a.url && !(GERAL && (a.id === "links" || a.id === "playbook")); });   // acesso geral: só tabela e materiais (links com teste de valor e playbook são das imobiliárias)   // sem escala (corretor autônomo): só tabela de lotes
+    ].filter(function (a) { return a.url && !(GERAL && (a.id === "links" || a.id === "playbook" || a.id === "diario")); });   // acesso geral: só tabela e materiais (links com teste de valor e playbook são das imobiliárias)   // sem escala (corretor autônomo): só tabela de lotes
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
 

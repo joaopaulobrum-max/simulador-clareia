@@ -15,7 +15,7 @@ const CONFIG = {
    Exemplo: auxiliadora: { nome:"Auxiliadora Predial", logo:"img/parceiros/auxiliadora.png", zap:"55489..." } */
 /* Para esconder os valores dos lotes numa imobiliária: acrescentar  valores:false  na linha dela (sem a chave, mostra). */
 const PARCEIROS = {
-  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true },   // Cássio Bivanco · zap vazio = WhatsApp do João
+  auxiliadora: { nome:"Auxiliadora Predial", logo:"/img/parceiros/auxiliadora-claro.svg", zap:"5548991348765", semCaixa:true, lojas:{ grp:{ nome:"Auxiliadora Predial Garopaba", creci:"Auxiliadora Predial · Garopaba" }, pdr:{ nome:"Auxiliadora Predial Praia do Rosa", creci:"Auxiliadora Predial · Praia do Rosa" }, imb:{ nome:"Auxiliadora Predial Imbituba", creci:"Auxiliadora Predial · Imbituba" } } },   // Cássio Bivanco · zap vazio = WhatsApp do João
   villaz:      { nome:"Villaz Negócios Imobiliários", logo:"/img/parceiros/villaz-claro.png", zap:"5548992463532", semCaixa:true },   // WhatsApp (48) 99246-3532 desde 14/12 (antes: Zé Roberto Muniz, 51 99962-6234) ·   // logo do site da Villaz (426 px) em branco, sem quadrado
   costasul:    { nome:"Costa Sul Imóveis",   logo:"/img/parceiros/costasul.svg",     zap:"5548991341213", semCaixa:true },   // WhatsApp da empresa Costa Sul ·   // logo claro (branco + verde), sem quadrado
   soullar:     { nome:"Soul Lar Soluções Imobiliárias", logo:"/img/parceiros/soullar-claro.webp", zap:"5548991885758", semCaixa:true },   // WhatsApp do site deles (48) 99188-5758 · logo creme do site da Soul Lar, sem quadrado · confirmar o gerente
@@ -41,10 +41,19 @@ const parceiro = (() => {
   }catch(e){}
   return PARCEIROS[daUrl] ? { chave:daUrl, ...PARCEIROS[daUrl] } : null;
 })();
+/* LOJA da imobiliária: /auxiliadora/pdr/ (ou link com ?ref=aux-pdr-...) identifica a loja; o WhatsApp continua o do Cássio. */
+const LOJA = (()=>{
+  if(!parceiro || !parceiro.lojas) return "";
+  const u = (location.pathname.split("/").filter(Boolean)[1] || "").toLowerCase();
+  if(parceiro.lojas[u]) return u;
+  const m = /^aux-(grp|pdr|imb)(-|$)/.exec(new URLSearchParams(location.search).get("ref") || "");
+  return m ? m[1] : "";
+})();
+if(LOJA) Object.assign(parceiro, parceiro.lojas[LOJA]);
 /* VALORES DOS LOTES nesta página: cada imobiliária escolhe (PARCEIROS[chave].valores = false esconde).
    Sem a chave, mostra. Também dá para forçar num link: ?valores=0 (esconde) ou ?valores=1 (mostra); vale na visita. */
 const VALORES = (()=>{
-  if(["sv","sem-valor"].includes(location.pathname.split("/").filter(Boolean)[1])) return false;   // /<imob>/sv/ (ou /sem-valor/, antigo) = versão sem valores (teste A/B)
+  if(location.pathname.split("/").filter(Boolean).slice(1).some(x => x === "sv" || x === "sem-valor")) return false;   // /<imob>/sv/ (ou /sem-valor/, antigo) = versão sem valores (teste A/B)
   try{
     const q = new URLSearchParams(location.search).get("valores");
     if(q === "0" || q === "1") sessionStorage.setItem("clareia-valores", q);
@@ -69,8 +78,8 @@ const waLink = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
 (function(){
   try{
     const q = new URLSearchParams(location.search);
-    const r = q.get("ref") || q.get("utm_source") || (parceiro ? parceiro.chave : "");
-    if(r) sessionStorage.setItem("clareia-ref", (r + (VALORES ? "" : "-sv")).slice(0,60));   // -sv = versão sem valor (separa os resultados do teste)
+    const r = q.get("ref") || q.get("utm_source") || (parceiro ? (LOJA ? "aux-" + LOJA : parceiro.chave) : "");
+    if(r) sessionStorage.setItem("clareia-ref", (r.replace(/-sv$/,"") + (VALORES ? "" : "-sv")).slice(0,60));   // -sv = versão sem valor (separa os resultados do teste)
   }catch(e){}
 })();
 const refAtual = () => { try{ return sessionStorage.getItem("clareia-ref")||""; }catch(e){ return ""; } };
@@ -124,7 +133,7 @@ if(parceiro && parceiro.creci){
 
 /* página da imobiliária: "Área do corretor" (com senha) no menu, na gaveta e no rodapé */
 if(parceiro && !parceiro.semCorretor){
-  const url = "/" + parceiro.chave + "/corretor/";
+  const url = "/" + parceiro.chave + (LOJA ? "/" + LOJA : "") + "/corretor/";
   document.querySelectorAll("a.corretor").forEach(a => { a.href = url; a.textContent = "Área do corretor"; });
   document.querySelectorAll(".rodape nav").forEach(nav => {
     const a = document.createElement("a"); a.href = url; a.textContent = "Área do corretor";
@@ -134,7 +143,7 @@ if(parceiro && !parceiro.semCorretor){
 
 /* "Login" no topo (todas as páginas): na página da imobiliária leva à área dela; na principal, à tela de senha */
 (function(){
-  const dest = (parceiro && !parceiro.semCorretor) ? "/" + parceiro.chave + "/corretor/" : "/login/";
+  const dest = (parceiro && !parceiro.semCorretor) ? "/" + parceiro.chave + (LOJA ? "/" + LOJA : "") + "/corretor/" : "/login/";
   const st = document.createElement("style");
   st.textContent = ".topo .menu a.login{border:1px solid currentColor;padding:7px 14px;border-radius:2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}"
     + ".gaveta a.login{color:var(--laranja)}"
@@ -152,8 +161,8 @@ if(parceiro && !parceiro.semCorretor){
       const sv = !VALORES;
       const b = document.createElement("div"); b.className = "barra-corretor";
       b.innerHTML = "<span>Você está logado como corretor. Esta é a versão <b>" + (sv ? "sem valor" : "com valor") + "</b>.</span>"
-        + '<a href="/' + parceiro.chave + (sv ? "/" : "/sv/") + '">Ver ' + (sv ? "com valor" : "sem valor") + '</a>'
-        + '<a href="/' + parceiro.chave + '/corretor/#links">Links e escolha de valores</a>';
+        + '<a href="/' + parceiro.chave + (LOJA ? "/" + LOJA : "") + (sv ? "/" : "/sv/") + '">Ver ' + (sv ? "com valor" : "sem valor") + '</a>'
+        + '<a href="/' + parceiro.chave + (LOJA ? "/" + LOJA : "") + '/corretor/#links">Links e escolha de valores</a>';
       document.body.appendChild(b);
     }
   }

@@ -21,22 +21,30 @@
      link com ?ref=<chave> (ou ?imob=<chave>), ou cliente que veio da página da imobiliária nos últimos 30 dias.
      Mostra o logo dela e manda o WhatsApp para ela. A lista de imobiliárias é a mesma da home:
      PARCEIROS em js/home.js (lida daqui, para não manter duas listas). */
-  var chave="";
+  var chave="",loja="",sem=false;
   try{
     var qq=new URLSearchParams(location.search);
-    chave=(qq.get("imob")||qq.get("ref")||"").toLowerCase().replace(/-sv$/,"");
-    if(!chave){var s=JSON.parse(localStorage.getItem("clareia-parceiro")||"null");if(s&&Date.now()-s.t<30*864e5)chave=s.c;}
+    chave=(qq.get("imob")||ref||"").toLowerCase();
+    var ml=/^aux-(grp|pdr|imb)(-|$)/.exec(chave);
+    if(ml){loja=ml[1];chave="auxiliadora";}else chave=chave.split("-")[0];
+    sem=/-sv$/.test(ref)||qq.get("valores")==="0";
+    if(!chave){var s=JSON.parse(localStorage.getItem("clareia-parceiro")||"null");if(s&&Date.now()-s.t<30*864e5){chave=s.c;loja=s.l||"";}}
   }catch(e){}
   if(!chave||chave==="clareia")return;
   fetch("/js/home.js",{cache:"no-cache"}).then(function(r){return r.text();}).then(function(js){
     var i=js.indexOf("const PARCEIROS = {"); if(i<0)return;
     var j=js.indexOf("\n};",i); if(j<0)return;
     var lista=new Function("return "+js.slice(i+"const PARCEIROS = ".length,j+2))();
+    if(!lista[chave]&&!(qq.get("imob")||qq.get("ref"))){
+      try{var s2=JSON.parse(localStorage.getItem("clareia-parceiro")||"null");if(s2&&Date.now()-s2.t<30*864e5){chave=s2.c;loja=s2.l||"";}}catch(e){}
+    }
     var p=lista[chave]; if(!p)return;
-    try{localStorage.setItem("clareia-parceiro",JSON.stringify({c:chave,t:Date.now()}));if(!ref){ref=chave;sessionStorage.setItem("clareia-ref",chave);}}catch(e){}
+    var temLoja=!!(loja&&p.lojas&&p.lojas[loja]);
+    var base="/"+chave+(temLoja?"/"+loja:"")+(sem?"/sv":"");
+    try{localStorage.setItem("clareia-parceiro",JSON.stringify({c:chave,l:loja,t:Date.now()}));if(!ref){ref=loja?"aux-"+loja:chave;sessionStorage.setItem("clareia-ref",ref);}}catch(e){}
     ligarZap(p.zap||ZAP);
     /* links para a home levam à página da imobiliária (a home limpa esquece o parceiro) */
-    document.querySelectorAll('a[href^="/#"],a[href="/"]').forEach(function(a){a.setAttribute("href","/"+chave+a.getAttribute("href"));});
+    document.querySelectorAll('a[href^="/#"],a[href="/"]').forEach(function(a){a.setAttribute("href",base+a.getAttribute("href"));});
     /* topo: logo da imobiliária no lugar do Clareia, como na página dela */
     var tl=document.querySelector(".topo .logo");
     if(tl){tl.src=p.logo;tl.alt=p.nome;tl.removeAttribute("width");tl.removeAttribute("height");

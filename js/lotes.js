@@ -31,7 +31,16 @@ const TR=[["26,13 m de vegetação preservada","26.13 m of preserved vegetation"
 const tr=t=>{if(!EN)return t;TR.forEach(([a,b])=>{t=t.split(a).join(b)});return t.replace(/(\d+),(\d\d) m/g,"$1.$2 m")};
 const med=s=>{const [a,b]=s.split("|");return tr(a)+(b?`<small>${tr(b)}</small>`:"")};
 const pv=v=>VAL?", "+brl0(v):"";
-const zapLink=txt=>(typeof waLink==="function")?waLink(txt):"https://wa.me/5551998166452?text="+encodeURIComponent(txt);
+/* a mensagem do lote leva o nome da imobiliária/loja e a origem, como os outros botões */
+const marcar=txt=>{
+  try{
+    if(typeof parceiro!=="undefined" && parceiro) txt=txt.replace("Vi o site do Clareia","Vim pela página do Clareia Barrinha ("+parceiro.nome+")");
+    const ref=(typeof refAtual==="function")?refAtual():"";
+    if(ref) txt+=" [origem: "+ref+"]";
+  }catch(e){}
+  return txt;
+};
+const zapLink=txt=>(typeof waLink==="function")?waLink(marcar(txt)):"https://wa.me/5551998166452?text="+encodeURIComponent(txt);
 
 POS.split(";").forEach(s=>{
   const [n,xy]=s.split(":");const [x,y]=xy.split(",");const l=LOTE[+n];

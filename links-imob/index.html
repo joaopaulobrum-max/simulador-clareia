@@ -42,6 +42,12 @@ a{color:var(--laranja)}
   </div>
   <div class="dica" id="dica"></div>
 
+  <div id="lojas-box" hidden><div class="rot">Qual loja</div><div class="modos" id="lojas">
+    <button data-l="grp">GRP<small>Garopaba</small></button>
+    <button data-l="pdr">PDR<small>Praia do Rosa</small></button>
+    <button data-l="imb">IMB<small>Imbituba</small></button>
+  </div></div>
+
   <div id="listas"></div>
 
   <div class="rot">Como o teste é medido</div>
@@ -56,6 +62,9 @@ a{color:var(--laranja)}
   var BASE="https://clareiabarrinhasc.com.br/"+chave+"/";
   var ORIG=[["whats","Lista de transmissão e status do WhatsApp"],["crm","Campanha ativa na base do CRM"],["insta","Anúncio no Instagram / Facebook"],["google","Anúncio no Google"],["site","Banner no site da imobiliária"],["qr","QR code (cavalete, plaquinha, material impresso)"]];
   var KEY="clareia-modo-valor-"+chave, modo="com";
+  var temLojas=chave==="auxiliadora", loja="";
+  if(temLojas){loja=(q.get("loja")||"").toLowerCase();try{loja=loja||localStorage.getItem("clareia-loja")||""}catch(e){}
+    if(["grp","pdr","imb"].indexOf(loja)<0)loja="grp";document.getElementById("lojas-box").hidden=!!q.get("loja");}
   try{modo=localStorage.getItem(KEY)||"com"}catch(e){}
   document.getElementById("nome").textContent=NOMES[chave];
   document.getElementById("intro").textContent="Escolha se a página da "+NOMES[chave]+" mostra ou não os valores dos lotes, ou teste as duas versões para ver qual traz mais contatos.";
@@ -64,11 +73,15 @@ a{color:var(--laranja)}
              teste:"Use a versão A (com valor) e a B (sem valor) nos mesmos tipos de canal e compare os resultados."};
   function lista(titulo,pref,suf){
     var h='<div class="rot">'+titulo+'</div>';
-    ORIG.forEach(function(o){var u=BASE+pref+"?ref="+chave+"-"+o[0];
-      h+='<div class="lk"><b>'+o[1]+'</b><code>'+u+'</code><button data-u="'+u+'">Copiar</button></div>';});
+    var quem=loja?"aux-"+loja:chave;
+    function linha(rot,u){h+='<div class="lk"><b>'+rot+'</b><code>'+u+'</code><button data-u="'+u+'">Copiar</button></div>';}
+    ORIG.forEach(function(o){linha(o[1],BASE+(loja?loja+"/":"")+pref+"?ref="+quem+"-"+o[0]);});
+    linha("Diário da Barrinha · WhatsApp","https://clareiabarrinhasc.com.br/blog/?ref="+quem+"-whats"+suf);
+    linha("Diário da Barrinha · CRM","https://clareiabarrinhasc.com.br/blog/?ref="+quem+"-crm"+suf);
     return h;
   }
   function pinta(){
+    document.querySelectorAll("#lojas button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===loja)});
     document.querySelectorAll("#modos button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.m===modo)});
     document.getElementById("dica").textContent=DICAS[modo];
     var h="";
@@ -82,6 +95,7 @@ a{color:var(--laranja)}
     }});
   }
   document.querySelectorAll("#modos button").forEach(function(b){b.onclick=function(){modo=b.dataset.m;try{localStorage.setItem(KEY,modo)}catch(e){}pinta()}});
+  document.querySelectorAll("#lojas button").forEach(function(b){b.onclick=function(){loja=b.dataset.l;try{localStorage.setItem("clareia-loja",loja)}catch(e){}pinta()}});
   pinta();
 })();
 </script>
