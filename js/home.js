@@ -156,7 +156,7 @@ if(parceiro && !parceiro.semCorretor){
   });
   /* corretor já logado nesta imobiliária: faixa mostrando a versão que está vendo e atalho para trocar */
   if(parceiro && !parceiro.semCorretor){
-    let logado = false; try{ logado = !!localStorage.getItem("clareia-corretor-" + parceiro.chave); }catch(e){}
+    let logado = false; try{ logado = !!localStorage.getItem("clareia-corretor-" + parceiro.chave + (LOJA ? "-" + LOJA : "")); }catch(e){}
     if(logado){
       const sv = !VALORES;
       const b = document.createElement("div"); b.className = "barra-corretor";

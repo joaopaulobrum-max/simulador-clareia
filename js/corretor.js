@@ -6,8 +6,8 @@
   "use strict";
   var A = window.AREA || {};
   var GERAL = A.chave === "corretores";                       // acesso geral: sem imobiliária (página /corretor/)
-  var HOME = GERAL ? "/" : "/" + A.chave + "/";
-  var GUARDA = "clareia-corretor-" + A.chave;
+  var HOME = GERAL ? "/" : "/" + A.chave + (A.loja ? "/" + A.loja : "") + "/";
+  var GUARDA = "clareia-corretor-" + A.chave + (A.loja ? "-" + A.loja : "");   // cada loja tem a sua senha
   // formulário da solicitação de prioridade (reserva), igual ao da tabela; efetivação sujeita à análise da Barraleve
   var FORM_PRIORIDADE = "https://forms.gle/ReutmvcE3A3dWbh27";
 
@@ -146,7 +146,7 @@
 
   (async function () {
     var est = await window.SENHAS.estado();                       // senha já trocada? usa o cofre novo
-    if (est && est[A.chave] && est[A.chave].cofre) COFRE = est[A.chave].cofre;
+    if (!A.loja && est && est[A.chave] && est[A.chave].cofre) COFRE = est[A.chave].cofre;
     var salva = lida();
     if (salva) abre(salva).then(area, function () { guarda(""); porta(); });
     else porta();

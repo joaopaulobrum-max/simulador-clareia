@@ -62,7 +62,7 @@ a{color:inherit;opacity:.75;font-size:14px}
 <script src="/js/senhas.js?v=5"></script>
 <script>
 (function(){
-  var CHAVES=["auxiliadora","villaz","costasul","soullar","azenha","ygara","one","corretores"];   // Carol entra pelo link próprio (/carol/corretor/)
+  var CHAVES=["auxiliadora","auxiliadora/grp","auxiliadora/pdr","auxiliadora/imb","villaz","costasul","soullar","azenha","ygara","one","corretores"];   // Carol entra pelo link próprio (/carol/corretor/)
   var EST=null;
   function cam(ch){return ch==="corretores"?"/corretor/":"/"+ch+"/corretor/";}
   async function vigente(chave){
@@ -78,8 +78,8 @@ a{color:inherit;opacity:.75;font-size:14px}
     for(var i=0;i<CHAVES.length;i++){
       try{
         var v=await vigente(CHAVES[i]); if(!v) continue;
-        await SENHAS.abre(v.cofre,SENHAS.limpa(v.chave,s.value));
-        try{localStorage.setItem("clareia-corretor-"+v.chave,SENHAS.limpa(v.chave,s.value));}catch(e){}
+        await SENHAS.abre(v.cofre,SENHAS.limpa(v.chave.split("/")[0],s.value));
+        try{localStorage.setItem("clareia-corretor-"+v.chave.replace("/","-"),SENHAS.limpa(v.chave.split("/")[0],s.value));}catch(e){}
         location.href=cam(v.chave)+"#materiais"; return;
       }catch(e){}
     }
