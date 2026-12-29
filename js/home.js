@@ -66,7 +66,7 @@ if(!VALORES){
   document.addEventListener("DOMContentLoaded", () => {
     const quem = parceiro ? parceiro.nome : "o Clareia";
     const lead = document.querySelector("#lotes .lead");
-    if(lead) lead.textContent = "Restam 18. Toque em um dos lotes destacados no mapa: a planta e as medidas aparecem logo abaixo. A condição de pagamento está logo abaixo; o valor de cada lote, você combina com " + quem + " pelo WhatsApp.";
+    if(lead) lead.textContent = "Restam 16. Toque em um dos lotes destacados no mapa: a planta e as medidas aparecem logo abaixo. A condição de pagamento está logo abaixo; o valor de cada lote, você combina com " + quem + " pelo WhatsApp.";
     /* a condição de pagamento (percentuais) fica à mostra; só o valor dos lotes some */
     const fp = document.getElementById("faixa-promo"); if(fp) fp.style.display = "none";
   });

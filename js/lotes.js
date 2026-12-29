@@ -7,9 +7,11 @@ const MES = EN?"December 2026":"dezembro de 2026";
 const MENSAIS = 10;
 const PROMO_ATE = EN?"January 10":"10/01";
 /* tabela dez/2026: lote,quadra,área,valor,entrada3x,mensal,anual,entrega,parcela36x */
-const DISP=[[2,"A",450.77,1809000,150750,39798,325620,126630,16823.71],[4,"A",454.96,1820000,151666.67,40040,327600,127400,16926.01],[10,"A",469.30,1874000,156166.67,41228,337320,131180,17428.21],[12,"A",456.66,1936000,161333.33,42592,348480,135520,18004.81],[16,"A",528.28,2239000,186583.33,49258,403020,156730,20822.72],[24,"C",450.38,1916000,159666.67,42152,344880,134120,17818.81],[25,"C",455.34,1926000,160500,42372,346680,134820,17911.81],[26,"C",540.00,2601000,216750,57222,468180,182070,24189.32],[27,"C",526.45,2529000,210750,55638,455220,177030,23519.72],[35,"D",566.49,2851000,237583.33,62722,513180,199570,26514.32],[48,"E",642.54,2205000,183750,48510,396900,154350,20506.51],[49,"E",508.37,2445000,203750,53790,440100,171150,22738.52],[51,"F",454.55,1926000,160500,42372,346680,134820,17911.81],[60,"F",482.40,2039000,169916.67,44858,367020,142730,18962.71],[61,"F",538.50,2280000,190000,50160,410400,159600,21204.02],[63,"F",501.06,2122000,176833.33,46684,381960,148540,19734.61],[69,"G",578.92,2445000,203750,53790,440100,171150,22738.52],[70,"G",548.88,2320000,193333.33,51040,417600,162400,21576.02]];
+const DISP=[[2,"A",450.77,1809000,150750,39798,325620,126630,16823.71],[4,"A",454.96,1820000,151666.67,40040,327600,127400,16926.01],[10,"A",469.30,1874000,156166.67,41228,337320,131180,17428.21],[12,"A",456.66,1936000,161333.33,42592,348480,135520,18004.81],[16,"A",528.28,2239000,186583.33,49258,403020,156730,20822.72],[25,"C",455.34,1926000,160500,42372,346680,134820,17911.81],[26,"C",540.00,2601000,216750,57222,468180,182070,24189.32],[27,"C",526.45,2529000,210750,55638,455220,177030,23519.72],[48,"E",642.54,2205000,183750,48510,396900,154350,20506.51],[49,"E",508.37,2445000,203750,53790,440100,171150,22738.52],[51,"F",454.55,1926000,160500,42372,346680,134820,17911.81],[60,"F",482.40,2039000,169916.67,44858,367020,142730,18962.71],[61,"F",538.50,2280000,190000,50160,410400,159600,21204.02],[63,"F",501.06,2122000,176833.33,46684,381960,148540,19734.61],[69,"G",578.92,2445000,203750,53790,440100,171150,22738.52],[70,"G",548.88,2320000,193333.33,51040,417600,162400,21576.02]];
 /* condição especial: lote -> valor (mesma estrutura de pagamento da tabela) */
-const PROMO={2:1430000,4:1500000,24:1490000,25:1530000};
+const PROMO={2:1430000,4:1500000,25:1530000};
+/* reservados: aparecem em amarelo no mapa, sem ficha */
+const RESERVADOS=[24];
 /* medidas da planta de implantação: frente, fundos, lateral, lateral */
 const MED={2:["16,20 m","17,65 m|divisa do condomínio","26,12 m|lote 1","27,33 m|lote 3"],4:["15,02 m","15,05 m|divisa do condomínio","29,24 m|lote 3","31,58 m|lote 5"],10:["15,03 m","13,63 m|divisa do condomínio","33,44 m|lote 9","32,13 m|lote 11"],12:["15,03 m","16,48 m|divisa do condomínio","30,18 m|lote 11","28,12 m|lote 13"],16:["15,02 m","23,06 m|divisa do condomínio","26,32 m|lote 15","30,00 m|lote 17"],24:["18,02 m","12,01 m|vegetação preservada","30,00 m|esquina com área verde","30,00 m|lote 25"],25:["18,35 m","12,00 m|vegetação preservada","30,00 m|lote 24","30,00 m|lote 26"],26:["24,00 m","12,00 m|vegetação preservada","30,00 m|lote 25","30,00 m|lote 27"],27:["23,09 m","12,00 m|vegetação preservada","30,00 m|lote 26","30,00 m|lote 28"],35:["30,17 m","formato irregular|fim de rua","27,67 m|lote 34","26,13 m de vegetação preservada|mais 13,54 m de área verde"],48:["41,18 m","50,49 m|divisa do condomínio","25,06 m|lote 47","formato em cunha|sem segundo vizinho"],49:["25,51 m","12,13 m|vegetação preservada","27,00 m|lote 50","27,50 m|área verde"],51:["20,53 m","13,14 m|vegetação preservada","27,00 m|lote 50","27,00 m|lote 52"],60:["19,90 m","12,12 m|vegetação preservada","28,43 m|lote 59","32,30 m|lote 61"],61:["20,28 m","12,12 m|vegetação preservada","32,30 m|lote 60","33,92 m|lote 62"],63:["20,05 m","12,12 m|vegetação preservada","32,96 m|lote 62","29,53 m|lote 64"],69:["15,00 m","24,68 m|vegetação preservada","29,01 m|lote 68","29,12 m|lote 70"],70:["15,00 m","23,40 m|vegetação preservada","29,12 m|lote 69","27,89 m|lote 71"]};
 /* posição de cada lote no mapa do book (% da largura, % da altura) */
@@ -48,6 +50,7 @@ POS.split(";").forEach(s=>{
   el.style.left=x+"%";el.style.top=y+"%";
   if(l){el.type="button";el.className="lt-pino"+(l.promo?" promo":"");el.dataset.lote=n;el.textContent=String(n).padStart(2,"0");
     el.setAttribute("aria-label",(EN?`${el.textContent}, lot ${l.q}${n}, ${l.promo?"special offer":"available"}, ${m2(l.a)}${pv(l.v)}`:`${el.textContent}, lote ${l.q}${n}, ${l.promo?"condição especial":"disponível"}, ${m2(l.a)}${pv(l.v)}`))}
+  else if(RESERVADOS.includes(+n)){el.className="lt-res";el.textContent=n;el.title=EN?"Reserved":"Reservado";el.setAttribute("role","img");el.setAttribute("aria-label",(EN?"Lot "+n+", reserved":"Lote "+n+", reservado"))}
   else{el.className="lt-vend";el.setAttribute("aria-hidden","true")}
   mapa.appendChild(el);
 });
@@ -108,5 +111,5 @@ function abrir(n,rolar){
   if(rolar) ficha.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
 }
 mapa.addEventListener("click",e=>{const b=e.target.closest("[data-lote]");if(b)abrir(+b.dataset.lote,true)});
-abrir(24,false);
+abrir(2,false);
 })();

@@ -43,6 +43,7 @@
 .lt-rolo{overflow-x:auto;background:var(--pet-2);margin-top:30px}
 .lt-mapa{position:relative;min-width:900px}
 .lt-mapa img{display:block;width:100%;height:auto}
+.lt-res{position:absolute;width:2.7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#f7d154;color:#1E2B2C;display:grid;place-items:center;font-size:11px;font-weight:700}
 .lt-vend{position:absolute;width:2.7%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:rgba(39,59,61,.6)}
 .lt-pino{position:absolute;width:3%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:var(--creme);box-shadow:0 0 0 3px rgba(244,238,227,.35);color:var(--pet-2);font:600 clamp(10px,1.1vw,14px)/1 var(--f-corpo);cursor:pointer;padding:0;display:grid;place-items:center;transition:background .15s,transform .15s,box-shadow .15s}
 .lt-pino:hover{box-shadow:0 0 0 5px rgba(244,238,227,.5)}

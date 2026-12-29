@@ -147,6 +147,9 @@ header.topo img{height:58px;width:auto;display:block}
 .mapa img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pino{position:absolute;width:3.3%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;padding:0;cursor:pointer;display:grid;place-items:center;font-family:var(--sans);font-weight:700;font-size:clamp(6px,1.35vw,13px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
 .pino.ven{background:#d32f2f}
+.pino.res{background:#f7d154;color:#1E2B2C}
+.lote.ven.res,.estado.ven.res{background:#f7d154;border-color:#d9b23a;color:#1E2B2C}
+.quatro button:last-child:nth-child(odd){grid-column:1/-1}
 .pino.liv{background:#21a35a}
 .pino.promo{box-shadow:0 0 0 3px #ffd400,0 0 0 5px rgba(0,0,0,.25)}
 .pino:hover,.pino:focus-visible{transform:translate(-50%,-50%) scale(1.25);z-index:2}
@@ -300,7 +303,7 @@ footer.rodape b{color:var(--creme);user-select:all}
   <section class="hero" aria-labelledby="titulo">
     <div class="rotulo">Barrinha · Garopaba/SC</div>
     <h1 id="titulo">Escolha o seu lote no Clareia</h1>
-    <p>Restam 18 lotes num condomínio a 280 metros do mar. Conheça o lugar no folder, depois toque em qualquer lote para ver o valor, a área e o fluxo de pagamento e pedir a sua reserva pelo WhatsApp.</p>
+    <p>Restam 16 lotes num condomínio a 280 metros do mar. Conheça o lugar no folder, depois toque em qualquer lote para ver o valor, a área e o fluxo de pagamento e pedir a sua reserva pelo WhatsApp.</p>
   </section>
 
   <button class="capa" type="button" id="abrir-folder" aria-label="Abrir o folder do Clareia com fotos, lazer e implantação">
@@ -320,11 +323,11 @@ footer.rodape b{color:var(--creme);user-select:all}
       <div class="rotulo">O condomínio hoje</div>
       <div class="placar">
         <div><strong id="n-total">72</strong><span>lotes no total</span></div>
-        <div><strong id="n-ven">54</strong><span>já vendidos</span></div>
-        <div class="livres"><strong id="n-liv">18</strong><span>disponíveis</span></div>
+        <div><strong id="n-ven">55</strong><span>já vendidos</span></div>
+        <div class="livres"><strong id="n-liv">16</strong><span>disponíveis</span></div>
       </div>
       <div class="barra" aria-hidden="true"><i class="b-ven" id="b-ven"></i><i class="b-liv" id="b-liv"></i></div>
-      <div class="barra-leg"><span id="pct-ven">75% vendido</span><span id="pct-liv">25% disponível</span></div>
+      <div class="barra-leg"><span id="pct-ven">76% vendido</span><span id="pct-liv">22% disponível</span></div>
     </div>
     <div class="painel">
       <div class="rotulo">Disponíveis por tamanho</div>
@@ -335,7 +338,7 @@ footer.rodape b{color:var(--creme);user-select:all}
   <section class="especial" aria-labelledby="t-esp">
     <div class="cab">
       <span class="faixa-laranja">Condição especial até 10/01</span>
-      <h2 id="t-esp">Quatro lotes perto da Casa Clareia e da ilha esportiva</h2>
+      <h2 id="t-esp">Três lotes perto da Casa Clareia e da ilha esportiva</h2>
       <p>Valor promocional com a mesma forma de pagamento da tabela. Toque num lote para ver o fluxo completo.</p>
     </div>
     <div class="quatro" id="quatro"></div>
@@ -374,9 +377,10 @@ footer.rodape b{color:var(--creme);user-select:all}
       <span><i class="l3"></i>Condição especial até 10/01</span>
       <span><i class="l1"></i>Disponível: toque para ver e reservar</span>
       <span><i class="l2"></i>Vendido</span>
+      <span><i style="background:#f7d154"></i>Reservado</span>
     </div>
     <div class="mapa-box">
-      <div class="mapa" id="mapa"><img src="mapa-lotes.jpg" alt="Mapa de implantação do Clareia com os 72 lotes: verdes disponíveis, vermelhos vendidos"></div>
+      <div class="mapa" id="mapa"><img src="mapa-lotes.jpg?v=2" alt="Mapa de implantação do Clareia com os 72 lotes: verdes disponíveis, vermelhos vendidos"></div>
     </div>
     <p class="mapa-dica">No mapa, verde está à venda e vermelho já foi vendido. O anel amarelo marca os lotes da condição especial. Toque num círculo para abrir o lote.</p>
     <div class="grade" id="grade"></div>
@@ -392,7 +396,7 @@ footer.rodape b{color:var(--creme);user-select:all}
 </footer>
 
 <div class="reserva-fixa" role="region" aria-label="Fazer reserva">
-  <div class="info"><b id="rf-livres">18 lotes disponíveis</b>Peça a reserva do seu pelo WhatsApp</div>
+  <div class="info"><b id="rf-livres">16 lotes disponíveis</b>Peça a reserva do seu pelo WhatsApp</div>
   <button class="btn claro" type="button" id="rf-ver">Ver lotes</button>
   <a class="btn" id="rf-reservar" href="#" target="_blank" rel="noopener">Quero reservar</a>
 </div>
@@ -433,7 +437,7 @@ footer.rodape b{color:var(--creme);user-select:all}
       <div class="numeros">
         <div><strong>72</strong><span>lotes, de 450 a 643 m²</span></div>
         <div><strong>280 m</strong><span>do mar</span></div>
-        <div><strong>75%</strong><span>já vendido: 54 de 72</span></div>
+        <div><strong>76%</strong><span>já vendido: 55 de 72</span></div>
         <div><strong>nov/2027</strong><span>entrega prevista</span></div>
       </div>
       <p class="txt">O paisagismo natural dá o tom: áreas verdes no centro, cortadas por passarela e ponte, e a Casa Clareia como ponto de encontro dos moradores.</p>
@@ -513,7 +517,7 @@ footer.rodape b{color:var(--creme);user-select:all}
       <div class="rotulo">Implantação</div>
       <h2 id="t-impl">Onde fica cada lote</h2>
       <p class="txt">Toque no mapa para ampliar. As letras marcam as áreas comuns.</p>
-      <button class="g-item g-panorama" type="button" data-zoom="mapa-lotes.jpg" data-leg="Mapa de implantação, tabela de dezembro de 2026" style="aspect-ratio:1882/1860"><img src="mapa-lotes.jpg" alt="Mapa de implantação com os lotes e as áreas comuns" loading="lazy" style="object-fit:contain"></button>
+      <button class="g-item g-panorama" type="button" data-zoom="mapa-lotes.jpg?v=2" data-leg="Mapa de implantação, tabela de dezembro de 2026" style="aspect-ratio:1882/1860"><img src="mapa-lotes.jpg?v=2" alt="Mapa de implantação com os lotes e as áreas comuns" loading="lazy" style="object-fit:contain"></button>
       <ul class="legenda-mapa">
         <li><b>A</b>Pórtico</li><li><b>B</b>Estar pórtico</li><li><b>C</b>Casa Clareia</li><li><b>D</b>Acesso secundário</li>
         <li><b>E</b>Ilha esportiva</li><li><b>F</b>Passarela</li><li><b>G</b>Ponte</li><li><b>H</b>Estar sunset</li>
@@ -527,7 +531,7 @@ footer.rodape b{color:var(--creme);user-select:all}
       <div class="folder-cta">
         <div class="rotulo">Próximo passo</div>
         <h2>Gostou do lugar? Escolha o seu lote</h2>
-        <p>Restam <span id="cta-livres">18</span> lotes. Veja o valor e a condição de cada um e peça a sua reserva pelo WhatsApp.</p>
+        <p>Restam <span id="cta-livres">16</span> lotes. Veja o valor e a condição de cada um e peça a sua reserva pelo WhatsApp.</p>
         <button class="btn" type="button" id="ir-lotes">Ver os lotes disponíveis</button>
       </div>
     </section>
@@ -545,11 +549,9 @@ const DISP=[
 [10,"A",469.30,1874000,156166.67,41228,337320,131180,17428.21],
 [12,"A",456.66,1936000,161333.33,42592,348480,135520,18004.81],
 [16,"A",528.28,2239000,186583.33,49258,403020,156730,20822.72],
-[24,"C",450.38,1916000,159666.67,42152,344880,134120,17818.81],
 [25,"C",455.34,1926000,160500,42372,346680,134820,17911.81],
 [26,"C",540.00,2601000,216750,57222,468180,182070,24189.32],
 [27,"C",526.45,2529000,210750,55638,455220,177030,23519.72],
-[35,"D",566.49,2851000,237583.33,62722,513180,199570,26514.32],
 [48,"E",642.54,2205000,183750,48510,396900,154350,20506.51],
 [49,"E",508.37,2445000,203750,53790,440100,171150,22738.52],
 [51,"F",454.55,1926000,160500,42372,346680,134820,17911.81],
@@ -559,7 +561,9 @@ const DISP=[
 [69,"G",578.92,2445000,203750,53790,440100,171150,22738.52],
 [70,"G",548.88,2320000,193333.33,51040,417600,162400,21576.02]];
 /* Condição especial até 10/01/2027: lote -> valor promocional (mesma estrutura de pagamento) */
-const PROMO={2:1430000,4:1500000,24:1490000,25:1530000};
+const PROMO={2:1430000,4:1500000,25:1530000};
+/* reservados: nem à venda nem vendidos */
+const RESERVADOS=[24];
 /* Posição de cada lote no mapa (% da largura, % da altura) */
 const POS="1:92.84,8.30;2:92.39,12.44;3:91.72,16.79;4:91.05,20.79;5:90.26,24.65;6:90.13,28.16;7:89.66,31.89;8:89.34,35.86;9:88.86,39.65;10:88.65,43.21;11:88.06,46.93;12:88.44,51.12;13:87.91,55.18;14:87.42,59.69;15:87.32,64.27;16:86.89,68.81;17:84.93,73.35;18:81.99,77.09;19:78.27,51.01;20:76.47,46.61;21:73.90,43.04;22:70.20,40.51;23:65.57,38.43;24:82.82,11.50;25:82.19,15.23;26:80.36,19.26;27:76.92,22.33;28:73.18,23.89;29:69.53,25.09;30:65.93,26.24;31:62.45,27.11;32:58.74,28.90;33:54.95,30.78;34:43.79,54.28;35:45.71,59.06;36:44.82,70.19;37:41.42,68.02;38:38.42,65.66;39:35.53,63.55;40:32.66,61.62;41:29.47,59.88;42:26.43,57.70;43:22.96,55.46;44:19.54,52.45;45:16.47,49.47;46:13.59,46.16;47:11.41,42.48;48:8.79,37.86;49:42.44,45.51;50:38.12,47.14;51:34.01,47.57;52:29.91,46.92;53:25.82,44.75;54:22.72,41.92;55:20.14,38.43;56:18.01,34.57;57:16.11,30.75;58:15.07,26.80;59:14.99,22.40;60:16.40,18.35;61:17.81,14.28;62:20.86,11.18;63:24.36,9.72;64:28.47,9.28;65:32.53,9.41;66:37.95,9.21;67:42.20,9.04;68:46.07,10.20;69:50.52,11.43;70:55.15,10.97;71:59.20,9.07;72:63.21,7.02";
 
@@ -573,7 +577,7 @@ const faixaDe=a=>a<475?"p":a<=530?"m":"g";
 const NOME_FAIXA={p:"450 a 470 m²",m:"480 a 530 m²",g:"Acima de 530 m²"};
 
 const POSM={};POS.split(";").forEach(s=>{const [n,xy]=s.split(":");const [x,y]=xy.split(",");POSM[+n]={x:+x,y:+y}});
-const L=[];for(let n=1;n<=72;n++)L.push({n,livre:false});
+const L=[];for(let n=1;n<=72;n++)L.push({n,livre:false,res:RESERVADOS.includes(n)});
 DISP.forEach(([n,q,a,v,e3,m11,an,en,p36])=>{Object.assign(L[n-1],{livre:true,q,a,v,e3,m11,an,en,p36,f:faixaDe(a),promo:PROMO[n]||0})});
 const nome=x=>x.livre?x.q+x.n:"Lote "+String(x.n).padStart(2,"0");
 const livres=()=>L.filter(x=>x.livre);
@@ -587,7 +591,7 @@ function wa(msg){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg)}
 
 /* Resumo */
 (function(){
-  const t=L.length,lv=livres().length,ve=t-lv;
+  const t=L.length,lv=livres().length,ve=t-lv-RESERVADOS.length;
   $("n-total").textContent=t;$("n-ven").textContent=ve;$("n-liv").textContent=lv;$("cta-livres").textContent=lv;
   $("rf-livres").textContent=lv+" lotes disponíveis";
   $("b-ven").style.width=(ve/t*100)+"%";$("b-liv").style.width=(lv/t*100)+"%";
@@ -620,9 +624,9 @@ function pinos(mapa,sel,filtrar){
   mapa.querySelectorAll(".pino").forEach(p=>p.remove());
   L.forEach(x=>{
     const p=POSM[x.n];const b=document.createElement("button");
-    b.type="button";b.className="pino "+(x.livre?"liv":"ven")+(x.promo?" promo":"")+(filtrar&&!passa(x)?" apagado":"")+(x.n===sel?" sel":"");
+    b.type="button";b.className="pino "+(x.livre?"liv":x.res?"res":"ven")+(x.promo?" promo":"")+(filtrar&&!passa(x)?" apagado":"")+(x.n===sel?" sel":"");
     b.style.left=p.x+"%";b.style.top=p.y+"%";b.dataset.lote=x.n;b.textContent=String(x.n).padStart(2,"0");
-    b.setAttribute("aria-label",x.livre?`Lote ${nome(x)}, disponível, ${brl0(x.promo||x.v)}`:`${nome(x)}, vendido`);
+    b.setAttribute("aria-label",x.livre?`Lote ${nome(x)}, disponível, ${brl0(x.promo||x.v)}`:`${nome(x)}, ${x.res?"reservado":"vendido"}`);
     mapa.appendChild(b);
   });
 }
@@ -630,13 +634,13 @@ function miniMapa(n){
   const p=POSM[n],k=2.6;
   const left=Math.min(0,Math.max(-(k-1)*100,50-p.x*k));
   const topPct=Math.min(0,Math.max(-((k*1860/1882)*(4/3)-1)*100,50-p.y*k*(1860/1882)*(4/3)));
-  return `<div><div class="rotulo" style="margin-bottom:8px">Onde fica</div><div class="mini" id="mini"><div class="mapa" style="left:${left}%;top:${topPct}%"><img src="mapa-lotes.jpg" alt="Localização do lote no mapa do condomínio"></div></div><div class="mini-leg"><span><i style="background:#21a35a"></i>À venda</span><span><i style="background:#d32f2f"></i>Vendido</span><span><i style="background:#fff;box-shadow:0 0 0 3px #ffd400"></i>Condição especial</span><span><i style="background:var(--laranja)"></i>Este lote</span></div></div>`;
+  return `<div><div class="rotulo" style="margin-bottom:8px">Onde fica</div><div class="mini" id="mini"><div class="mapa" style="left:${left}%;top:${topPct}%"><img src="mapa-lotes.jpg?v=2" alt="Localização do lote no mapa do condomínio"></div></div><div class="mini-leg"><span><i style="background:#21a35a"></i>À venda</span><span><i style="background:#d32f2f"></i>Vendido</span><span><i style="background:#f7d154"></i>Reservado</span><span><i style="background:#fff;box-shadow:0 0 0 3px #ffd400"></i>Condição especial</span><span><i style="background:var(--laranja)"></i>Este lote</span></div></div>`;
 }
 function render(){
   pinos($("mapa"),0,true);
   const vis=L.filter(passa);
   $("grade").innerHTML=vis.length?vis.map(x=>{
-    if(!x.livre)return `<button type="button" class="lote ven" data-lote="${x.n}" aria-label="${nome(x)}, vendido"><b>${String(x.n).padStart(2,"0")}</b><small>Vendido</small></button>`;
+    if(!x.livre)return `<button type="button" class="lote ven${x.res?" res":""}" data-lote="${x.n}" aria-label="${nome(x)}, ${x.res?"reservado":"vendido"}"><b>${String(x.n).padStart(2,"0")}</b><small>${x.res?"Reservado":"Vendido"}</small></button>`;
     return `<button type="button" class="lote liv${x.promo?" promo":""}" data-lote="${x.n}" aria-label="Lote ${nome(x)}, ${m2(x.a)}, ${brl0(x.promo||x.v)}"><b>${nome(x)}</b><small>${m2(x.a)}</small><small>${x.promo?"por ":""}${brl0(x.promo||x.v)}</small></button>`;
   }).join(""):`<div class="vazio">Nenhum lote com esse filtro.</div>`;
 }
@@ -654,8 +658,8 @@ function abrirFicha(n){
   const est=$("f-estado");
   if(!x.livre){
     $("f-sub").textContent="Clareia · Barrinha";
-    est.textContent="Vendido";est.className="estado ven";
-    $("f-corpo").innerHTML=`<div class="aviso"><b>Este lote já foi vendido</b><p>Ainda restam ${livres().length} lotes disponíveis. Os verdes no mapa estão à venda: toque num deles.</p></div>`+miniMapa(x.n);
+    est.textContent=x.res?"Reservado":"Vendido";est.className="estado ven"+(x.res?" res":"");
+    $("f-corpo").innerHTML=`<div class="aviso"><b>${x.res?"Este lote está reservado":"Este lote já foi vendido"}</b><p>Ainda restam ${livres().length} lotes disponíveis. Os verdes no mapa estão à venda: toque num deles.</p></div>`+miniMapa(x.n);
     $("f-pe").innerHTML=`<button class="btn" type="button" id="f-ver-livres">Ver os lotes disponíveis</button>`;
     $("f-ver-livres").onclick=()=>{fecharFicha();$("so-livres").checked=true;render();$("espelho").scrollIntoView({behavior:"smooth"})};
   }else{
