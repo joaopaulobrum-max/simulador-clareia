@@ -19,14 +19,24 @@ button,.ver{font:inherit;cursor:pointer;border-radius:2px;padding:11px 10px;bord
 .m b{display:block;font-weight:500;font-size:16px}
 .ac{grid-column:1/3;display:grid;grid-template-columns:1fr auto;gap:8px}
 .msg{grid-column:1/3;margin:0;background:rgba(0,0,0,.2);border-radius:2px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px}
-.ac .msgb{grid-column:1/3}
+.ac .msgb,.ac .zap{grid-column:1/3}
+.ac .zap{background:#25D366;border-color:#25D366;color:#0B2E17;font-weight:600}
+textarea.msg{width:100%;min-height:150px;resize:vertical;color:#F4EEE3;border:1px dashed rgba(244,238,227,.4);font-size:16px;line-height:1.4}
+textarea.msg:focus{outline:2px solid #FAA61A;border-color:transparent}
+.edit{grid-column:1/3;display:flex;justify-content:space-between;gap:8px;font-size:13px;opacity:.75}
+.edit button{border:0;padding:0;text-decoration:underline;font-size:13px}
+.edit button[hidden]{display:none}
+.modos.canal{margin-bottom:8px}
+body[data-canal=crm] .zap{display:none}
+body[data-canal=wpp] .ac .msgb{background:transparent;border-color:rgba(244,238,227,.35);color:#F4EEE3;font-weight:400}
 .ac .msgb,.ac .copiar:only-of-type{background:#FAA61A;border-color:#FAA61A;color:#1E2B2C;font-weight:600}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Diário da Barrinha</h1>
-  <p>Copie uma mensagem pronta, ou só o link de uma matéria, e cole no WhatsApp ou no CRM.</p>
+  <p>Escolha por onde vai mandar e se o cliente vê o valor. A mensagem e o link já saem prontos.</p>
+  <div class="modos canal"><button data-k="wpp">WhatsApp</button><button data-k="crm">CRM</button></div>
   <div class="modos"><button data-v="0">Com valor</button><button data-v="1">Sem valor</button></div>
   <div id="lista">Carregando as matérias…</div>
 </div>
@@ -37,6 +47,7 @@ button,.ver{font:inherit;cursor:pointer;border-radius:2px;padding:11px 10px;bord
   if(!/^[a-z]+$/.test(chave)) return;
   var quem=chave==="auxiliadora"&&/^(grp|pdr|imb)$/.test(loja)?"aux-"+loja:chave;
   var sv=false; try{sv=localStorage.getItem("clareia-diario-sv")==="1"}catch(e){}
+  var canal="wpp"; try{if(localStorage.getItem("clareia-diario-canal")==="crm")canal="crm"}catch(e){}
   var lista=document.getElementById("lista");
   /* mensagens prontas: o link entra sozinho, com a loja e com ou sem valor */
   var MSGS=[
@@ -44,18 +55,27 @@ button,.ver{font:inherit;cursor:pointer;border-radius:2px;padding:11px 10px;bord
     ["Alugar ou comprar","/blog/casa-de-praia-alugar-ou-comprar/","Oi! Tudo bem?\n\nVocê costuma alugar casa no verão? Essa matéria compara quanto custa alugar todo ano com o que muda quando a casa é sua:","Se fizer sentido, te mostro os terrenos do Clareia, na Barrinha."],
     ["Morar em Garopaba","/blog/morar-em-garopaba/","Oi! Tudo bem?\n\nMuita gente que veio passar o verão em Garopaba está ficando de vez. Olha por quê:","Se quiser saber dos terrenos do Clareia, em condomínio na Barrinha, me chama."]
   ];
-  function texto(m){return m[2]+"\n\n"+link(m[1])+"\n\n"+m[3];}
+  function texto(m){return m[2]+"\n\n"+link(m[1])+"\n\n"+m[3]+(canal==="crm"?"\n\nSe preferir não receber, é só responder SAIR.":"");}
   function copia(btn,t,volta){
     function ok(){btn.textContent="Copiado ✓ agora é só colar";setTimeout(function(){btn.textContent=volta},2500)}
     function manual(){window.prompt("Copie:",t)}
     navigator.clipboard?navigator.clipboard.writeText(t).then(ok,manual):manual();
   }
-  function pinta(){atualiza();document.querySelectorAll("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.v==="1")===sv)});}
+  function pinta(){document.body.dataset.canal=canal;atualiza();document.querySelectorAll(".msgb").forEach(function(b){b.textContent=rotulo()});document.querySelectorAll("[data-k]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.k===canal)});document.querySelectorAll("[data-v]").forEach(function(b){b.setAttribute("aria-pressed",(b.dataset.v==="1")===sv)});}
   document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){sv=b.dataset.v==="1";try{localStorage.setItem("clareia-diario-sv",sv?"1":"0")}catch(e){}pinta()}});
+  function rotulo(){return canal==="crm"?"Copiar mensagem para o CRM":"Copiar mensagem";}
+  document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){canal=b.dataset.k;try{localStorage.setItem("clareia-diario-canal",canal)}catch(e){}pinta()}});
   pinta();
-  function atualiza(){document.querySelectorAll(".msg").forEach(function(e){e.textContent=texto(acha(e.dataset.c))});}
+  var SAIR="\n\nSe preferir não receber, é só responder SAIR.";
+  /* texto personalizado pelo corretor é mantido: ao trocar os botões só mudam o link e a frase do SAIR */
+  function atualiza(){document.querySelectorAll(".msg").forEach(function(e){
+    if(!e.dataset.editado){e.value=texto(acha(e.dataset.c));ajusta(e);return;}
+    var v=e.value.split(SAIR).join("").replace(/https:\/\/clareiabarrinhasc\.com\.br\/blog\/[a-z0-9-]+\/\?ref=[a-z-]+/g,function(u){return link(new URL(u).pathname)});
+    e.value=v+(canal==="crm"?SAIR:"");ajusta(e);
+  });}
+  function ajusta(e){e.style.height="auto";if(e.scrollHeight)e.style.height=(e.scrollHeight+4)+"px";}
   function acha(c){return MSGS.filter(function(m){return m[1]===c})[0];}
-  function link(caminho){return "https://clareiabarrinhasc.com.br"+caminho+"?ref="+quem+(sv?"-sv":"");}
+  function link(caminho){return "https://clareiabarrinhasc.com.br"+caminho+"?ref="+quem+"-"+canal+(sv?"-sv":"");}
   /* as matérias vêm do próprio índice do blog: publicou lá, aparece aqui */
   fetch("/blog/",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(h){
     var d=new DOMParser().parseFromString(h,"text/html");
@@ -66,14 +86,19 @@ button,.ver{font:inherit;cursor:pointer;border-radius:2px;padding:11px 10px;bord
     todas.forEach(function(a){
       var caminho=a.getAttribute("href"), titulo=a.querySelector("h2,h3").textContent, img=a.querySelector("img").getAttribute("src");
       var m=document.createElement("div"); m.className="m";
-      m.innerHTML='<img alt="" loading="lazy"><div><b></b></div>'+(acha(caminho)?'<pre class="msg"></pre>':'')+'<div class="ac">'+(acha(caminho)?'<button class="msgb">Copiar mensagem</button>':'')+'<button class="copiar">Copiar só o link</button><a class="ver" target="_blank" rel="noopener">Ver</a></div>';
+      m.innerHTML='<img alt="" loading="lazy"><div><b></b></div>'+(acha(caminho)?'<textarea class="msg" aria-label="Mensagem para o cliente"></textarea><div class="edit"><span>Sugestão: toque no texto para personalizar.</span><button class="volta" hidden>Voltar à sugestão</button></div>':'')+'<div class="ac">'+(acha(caminho)?'<button class="zap">Enviar no WhatsApp</button><button class="msgb"></button>':'')+'<button class="copiar">Copiar só o link</button><a class="ver" target="_blank" rel="noopener">Ver</a></div>';
       m.querySelector("img").src=img; m.querySelector("b").textContent=titulo; m.querySelector(".ver").href=caminho;
       var msg=m.querySelector(".msg");
-      if(msg){msg.dataset.c=caminho;msg.textContent=texto(acha(caminho));
-        var mb=m.querySelector(".msgb");mb.onclick=function(){copia(mb,texto(acha(caminho)),"Copiar mensagem")};}
+      if(msg){msg.dataset.c=caminho;msg.value=texto(acha(caminho));
+        var volta=m.querySelector(".volta");
+        msg.oninput=function(){msg.dataset.editado="1";volta.hidden=false;ajusta(msg)};
+        volta.onclick=function(){delete msg.dataset.editado;volta.hidden=true;msg.value=texto(acha(caminho));ajusta(msg)};
+        var mb=m.querySelector(".msgb");mb.textContent=rotulo();mb.onclick=function(){copia(mb,msg.value,rotulo())};
+        m.querySelector(".zap").onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(msg.value),"_blank","noopener")};}
       var c=m.querySelector(".copiar");
       c.onclick=function(){copia(c,link(caminho),"Copiar só o link")};
       lista.appendChild(m);
+      if(msg) ajusta(msg);
     });
   }).catch(function(){lista.textContent="Não consegui carregar as matérias. Tente de novo."});
 })();
