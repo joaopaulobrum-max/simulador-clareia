@@ -6,7 +6,7 @@
   "use strict";
   var URL_SCRIPT = "https://script.google.com/macros/s/AKfycbw7S9vuHRB1MIfOa2VUwcVzJVQO96pU3WCrc9GzlCsPXAEYaocXaUio3b6Xgzqufjxiww/exec";
   /* senha fixa: vale sempre a padrão da página (nome em minúsculo), ninguém troca, e maiúscula digitada é aceita */
-  var FIXAS = ["auxiliadora"];
+  var FIXAS = ["auxiliadora", "villaz", "costasul", "soullar", "azenha", "ygara", "one", "corretores"];
   function fixa(chave) { return FIXAS.indexOf(chave) >= 0; }
   function limpa(chave, s) { s = norm(s); return fixa(chave) ? s.toLowerCase() : s; }
   function norm(s) { return String(s || "").trim(); }
@@ -35,6 +35,7 @@
   /* senhas já trocadas: { chave: {cofre} }. null = script indisponível (vale a senha padrão da página) */
   async function estado() {
     if (!URL_SCRIPT || URL_SCRIPT.indexOf("__") === 0) return null;
+    if (Object.keys(NOMES).every(fixa)) return null;       // todas fixas: não há troca para consultar
     try {
       var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 5000);
       var r = await fetch(URL_SCRIPT + "?acao=estado&t=" + Date.now(), { cache: "no-store", signal: ctl.signal });
