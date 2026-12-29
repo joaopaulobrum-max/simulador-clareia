@@ -5,6 +5,10 @@
 (function () {
   "use strict";
   var URL_SCRIPT = "https://script.google.com/macros/s/AKfycbw7S9vuHRB1MIfOa2VUwcVzJVQO96pU3WCrc9GzlCsPXAEYaocXaUio3b6Xgzqufjxiww/exec";
+  /* senha fixa: vale sempre a padrão da página (nome em minúsculo), ninguém troca, e maiúscula digitada é aceita */
+  var FIXAS = ["auxiliadora"];
+  function fixa(chave) { return FIXAS.indexOf(chave) >= 0; }
+  function limpa(chave, s) { s = norm(s); return fixa(chave) ? s.toLowerCase() : s; }
   function norm(s) { return String(s || "").trim(); }
   function b64d(s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); }
   function b64e(u) { var t = ""; for (var i = 0; i < u.length; i++) t += String.fromCharCode(u[i]); return btoa(t); }
@@ -34,11 +38,14 @@
     try {
       var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 5000);
       var r = await fetch(URL_SCRIPT + "?acao=estado&t=" + Date.now(), { cache: "no-store", signal: ctl.signal });
-      clearTimeout(t); var j = await r.json(); return j && j.estado ? j.estado : {};
+      clearTimeout(t); var j = await r.json(); var est = j && j.estado ? j.estado : {};
+      FIXAS.forEach(function (c) { delete est[c]; });   // ignora trocas antigas de quem tem senha fixa
+      return est;
     } catch (e) { return null; }
   }
   /* troca: confere a senha atual abrindo o cofre vigente, regrava o conteúdo com a senha nova e manda ao script */
   async function trocar(chave, cofreVigente, atual, nova) {
+    if (fixa(chave)) throw new Error("fixa");
     if (!URL_SCRIPT || URL_SCRIPT.indexOf("__") === 0) throw new Error("indisponivel");
     var conteudo = await abre(cofreVigente, atual);          // erro aqui = senha atual errada
     var novo = await cifra(nova, conteudo);
@@ -53,6 +60,7 @@
   var NOMES = { auxiliadora: "Auxiliadora Predial", villaz: "Villaz", costasul: "Costa Sul", soullar: "Soul Lar", azenha: "Azenha Imóveis", ygara: "Ygara Imóveis", one: "ONE Imóveis de Luxo", corretores: "Acesso geral dos corretores" };
   /* esqueci: gera uma senha nova, grava no script e devolve o link do WhatsApp da imobiliária com a senha */
   async function redefinir(chave, cofrePadrao) {
+    if (fixa(chave)) throw new Error("fixa");
     if (!URL_SCRIPT || URL_SCRIPT.indexOf("__") === 0) throw new Error("indisponivel");
     var conteudo = await abre(cofrePadrao, SENHA_PADRAO[chave] || chave);           // o cofre que vem na página abre com a senha padrão (nome em minúsculo)
     var alf = "abcdefghjkmnpqrstuvwxyz23456789", r = crypto.getRandomValues(new Uint8Array(8)), nova = "";
@@ -64,5 +72,5 @@
     var msg = "Olá! Esta é a senha nova da área do corretor da " + NOMES[chave] + " (clareiabarrinhasc.com.br): " + nova + "\nDepois de entrar, você pode trocá-la em “Alterar senha”.";
     return "https://wa.me/" + ZAPS[chave] + "?text=" + encodeURIComponent(msg);
   }
-  window.SENHAS = { norm: norm, abre: abre, estado: estado, trocar: trocar, redefinir: redefinir };
+  window.SENHAS = { norm: norm, fixa: fixa, limpa: limpa, abre: abre, estado: estado, trocar: trocar, redefinir: redefinir };
 })();

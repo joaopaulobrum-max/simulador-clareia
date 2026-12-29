@@ -56,9 +56,10 @@
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var normaliza = window.SENHAS.norm;   // a senha distingue maiúscula de minúscula
+  var normaliza = function (s) { return window.SENHAS.limpa(A.chave, s); };   // distingue maiúscula de minúscula, menos nas senhas fixas
+  var FIXA = window.SENHAS.fixa(A.chave);   // senha fixa: sem "Esqueci" nem "Alterar"
   var COFRE = A.cofre;                  // cofre vigente: o da página, ou o da senha trocada (vem do script do Google)
-  async function abre(senha) { return window.SENHAS.abre(COFRE, senha); }
+  async function abre(senha) { return window.SENHAS.abre(COFRE, normaliza(senha)); }
 
   function guarda(v) { try { v ? localStorage.setItem(GUARDA, v) : localStorage.removeItem(GUARDA); } catch (e) {} }
   function lida() { try { return localStorage.getItem(GUARDA) || ""; } catch (e) { return ""; } }
@@ -74,7 +75,7 @@
       '<form id="f" autocomplete="off"><label for="s">Senha</label>' +
       '<input id="s" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<button class="entrar" type="submit">Entrar</button><div class="erro" id="erro">' + (msg || "") + '</div></form>' +
-      '<div class="links-senha"><a href="#" id="esq-senha">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>' +
+      (FIXA ? '' : '<div class="links-senha"><a href="#" id="esq-senha">Esqueci minha senha</a><span>·</span><a href="#" id="alt-senha">Alterar senha</a></div>') +
       '<form id="fa" class="alt" hidden autocomplete="off"><label for="sa">Senha atual</label><input id="sa" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
       '<label for="sn">Senha nova (mínimo 6 caracteres)</label><input id="sn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="6">' +
       '<label for="sn2">Repita a senha nova</label><input id="sn2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>' +
@@ -82,7 +83,7 @@
       '<div class="erro" id="erro3" style="margin-top:10px"></div><a class="voltar" href="' + HOME + '">← Voltar ao site</a></div></main>';
     var f = document.getElementById("f"), s = document.getElementById("s"), erro = document.getElementById("erro");
     s.focus();
-    document.getElementById("esq-senha").addEventListener("click", async function (ev) {
+    if (!FIXA) document.getElementById("esq-senha").addEventListener("click", async function (ev) {
       ev.preventDefault(); var e3 = document.getElementById("erro3"); e3.style.color = ""; e3.textContent = "Gerando a senha nova…";
       try {
         var url = await window.SENHAS.redefinir(A.chave, A.cofre);
