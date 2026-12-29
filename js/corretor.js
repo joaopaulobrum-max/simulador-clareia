@@ -8,8 +8,6 @@
   var GERAL = A.chave === "corretores";                       // acesso geral: sem imobiliária (página /corretor/)
   var HOME = GERAL ? "/" : "/" + A.chave + (A.loja ? "/" + A.loja : "") + "/";
   var GUARDA = "clareia-corretor-" + A.chave + (A.loja ? "-" + A.loja : "");   // cada loja tem a sua senha
-  // formulário da solicitação de prioridade (reserva), igual ao da tabela; efetivação sujeita à análise da Barraleve
-  var FORM_PRIORIDADE = "https://forms.gle/ReutmvcE3A3dWbh27";
 
   var css = `
   :root{--fundo:#2B4042;--barra:#273B3D;--laranja:#FAA61A;--creme:#F4EEE3;--texto:#F4EEE3}
@@ -52,6 +50,7 @@
   .rodape .bt{padding:8px 13px;border:1px solid var(--laranja);background:transparent;color:var(--laranja);border-radius:2px;font-size:13px;text-decoration:none;white-space:nowrap}
   .rodape .bt.cheio{background:var(--laranja);color:#1E2B2C;font-weight:600}
   .quadro iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .rodape[hidden]{display:none}
   @media (max-width:520px){.topo .tit{display:none}.abas{padding:0 4px}.abas button{font-size:14px;padding:12px 8px}}
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -103,10 +102,9 @@
       { id: "diario", nome: "Diário", url: "/diario-corretor/?imob=" + A.chave + (A.loja ? "&loja=" + A.loja : "") },
       { id: "links", nome: "Links e valores", url: A.chave === "carol" ? "" : "/links-imob/?imob=" + A.chave + (A.loja ? "&loja=" + A.loja : "") },   // 1ª aba: é a que abre depois do login (corretor autônomo, Carol: sem esta aba)
       { id: "playbook", nome: "Playbook", url: A.chave === "carol" ? "" : "/playbook/?imob=" + A.chave },   // o playbook é das imobiliárias
-      { id: "lotes", nome: "Tabela de lotes", url: "/lotes/" },
       { id: "simulador", nome: "Simulador", url: "/simulador/" },
       { id: "escala", nome: "Escala de plantão", url: d.escala }
-    ].filter(function (a) { return a.url && !(GERAL && (a.id === "links" || a.id === "playbook" || a.id === "diario")); });   // acesso geral: só tabela e materiais (links com teste de valor e playbook são das imobiliárias)   // sem escala (corretor autônomo): só tabela de lotes
+    ].filter(function (a) { return a.url && !(GERAL && (a.id === "links" || a.id === "playbook" || a.id === "diario")); });   // acesso geral: só materiais e simulador (links com teste de valor e playbook são das imobiliárias)   // sem escala (corretor autônomo): só tabela de lotes
     var atual = (location.hash || "").slice(1);
     if (!abas.some(function (a) { return a.id === atual; })) atual = abas[0].id;
 
@@ -117,14 +115,14 @@
       }).join("") + '<button class="sair" id="sair" title="Sair desta área neste aparelho">Sair</button></nav>' +
       '<div class="barra2"><a id="cheia" target="_blank" rel="noopener">Abrir em tela cheia ↗</a></div>' +
       '<div class="quadro"><iframe id="q" title="Conteúdo"></iframe></div>' +
-      '<footer class="rodape"><div class="txt"><b>Solicitação de prioridade</b>Depois de definir o lote, mande este link para o cliente preencher. A reserva é analisada pela Barraleve.</div>' +
-      '<button class="bt" id="copia-prio">Copiar link</button>' +
-      '<a class="bt cheio" id="zap-prio" target="_blank" rel="noopener">Enviar por WhatsApp</a></footer></div>';
+      '<footer class="rodape"><div class="txt"><b>Solicitação de prioridade</b>É feita pelo Simulador: escolha o lote e toque em “Solicitar prioridade”.</div>' +
+      '<button class="bt cheio" id="vai-sim" type="button">Abrir o Simulador</button></footer></div>';
 
     var q = document.getElementById("q"), cheia = document.getElementById("cheia");
     function mostra(id) {
       var a = abas.filter(function (x) { return x.id === id; })[0];
       document.querySelectorAll(".abas [data-id]").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.id === id); });
+      document.querySelector(".rodape").hidden = id === "simulador";   // no simulador a prioridade já está na tela
       if (q.dataset.id !== id) { q.src = a.url; q.dataset.id = id; }
       cheia.href = a.url;
       history.replaceState(null, "", "#" + id);
@@ -132,14 +130,7 @@
     document.querySelectorAll(".abas [data-id]").forEach(function (b) {
       b.addEventListener("click", function () { mostra(b.dataset.id); });
     });
-    var msg = "Olá! Para solicitar a prioridade do lote que escolhemos no Clareia Barrinha, é só preencher este formulário: " + FORM_PRIORIDADE + " (a solicitação é analisada pela Barraleve, loteadora).";
-    document.getElementById("zap-prio").href = "https://wa.me/?text=" + encodeURIComponent(msg);
-    var cp = document.getElementById("copia-prio");
-    cp.addEventListener("click", function () {
-      function ok() { cp.textContent = "Copiado"; setTimeout(function () { cp.textContent = "Copiar link"; }, 1500); }
-      function velho() { var t = document.createElement("textarea"); t.value = FORM_PRIORIDADE; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch (e) {} t.remove(); ok(); }
-      if (navigator.clipboard) navigator.clipboard.writeText(FORM_PRIORIDADE).then(ok, velho); else velho();
-    });
+    document.getElementById("vai-sim").addEventListener("click", function () { mostra("simulador"); });
     document.getElementById("sair").addEventListener("click", function () { guarda(""); history.replaceState(null, "", location.pathname); porta(); });
     mostra(atual);
   }
