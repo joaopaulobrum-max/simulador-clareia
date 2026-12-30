@@ -26,6 +26,8 @@
 .zap-fixo:hover{background:#187a49}
 .zap-fixo.some{opacity:0;pointer-events:none;transform:translateY(10px)}
 @media(max-width:480px){.zap-fixo span{display:none}.zap-fixo{padding:14px}}
+/* no celular a barra de baixo já tem o botão WhatsApp: a bolinha só tapava ele */
+@media(max-width:979px){body:has(.barra) .zap-fixo{display:none}}
 /* 6. Selo branco "% off" na ficha do lote (sem laranja) */
 .lt-estado.esp{background:var(--pet-3);color:#fff;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .off-q{background:#fff;color:var(--pet);font-weight:800;font-size:11px;letter-spacing:.08em;padding:4px 7px;line-height:1;text-transform:uppercase}

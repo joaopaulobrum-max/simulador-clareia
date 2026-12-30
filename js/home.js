@@ -151,7 +151,9 @@ if(parceiro && !parceiro.semCorretor){
   st.textContent = ".topo .menu a.login{border:1px solid currentColor;padding:7px 14px;border-radius:2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}"
     + ".gaveta a.login{color:var(--laranja)}"
     + ".barra-corretor{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#273B3D;color:#F4EEE3;font:14px/1.3 Nexa,Jost,system-ui,sans-serif;padding:9px 14px;display:flex;gap:10px 14px;align-items:center;justify-content:center;flex-wrap:wrap}"
-    + ".barra-corretor a{color:#FAA61A}";
+    + ".barra-corretor a{color:#FAA61A}"
+    /* a faixa não pode cobrir o botão do WhatsApp nem a barra de botões: tudo sobe a altura dela */
+    + ".tem-barra-corretor .barra,.tem-barra-corretor .zap-fixo{margin-bottom:var(--bc,0px)}.tem-barra-corretor body{margin-bottom:var(--bc,0px)}";
   document.head.appendChild(st);
   document.querySelectorAll(".topo .menu, .gaveta").forEach(nav => {
     const a = document.createElement("a"); a.className = "login"; a.href = dest; a.textContent = "Login";
@@ -167,6 +169,9 @@ if(parceiro && !parceiro.semCorretor){
         + '<a href="/' + parceiro.chave + (LOJA ? "/" + LOJA : "") + (sv ? "/" : "/sv/") + '">Ver ' + (sv ? "com valor" : "sem valor") + '</a>'
         + '<a href="/' + parceiro.chave + (LOJA ? "/" + LOJA : "") + '/corretor/#links">Links e escolha de valores</a>';
       document.body.appendChild(b);
+      const raiz = document.documentElement, sobe = () => raiz.style.setProperty("--bc", b.offsetHeight + "px");
+      raiz.classList.add("tem-barra-corretor"); sobe(); addEventListener("resize", sobe);
+      if(document.fonts) document.fonts.ready.then(sobe);
     }
   }
 })();
