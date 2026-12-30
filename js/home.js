@@ -72,7 +72,10 @@ if(!VALORES){
   });
 }
 const ZAP = parceiro?.zap || CONFIG.zap;
-const waLink = txt => `https://wa.me/${ZAP}?text=${encodeURIComponent(txt)}`;
+/* flyer exposto em cada estabelecimento: o QR (?ref=) escolhe o WhatsApp que atende (sem entrada = o da imobiliária) */
+const ZAP_PONTO = { "villaz-zangabai":"5548991598998" };
+const zapDaVisita = () => ZAP_PONTO[refAtual().replace(/-sv$/,"")] || ZAP;
+const waLink = txt => `https://wa.me/${zapDaVisita()}?text=${encodeURIComponent(txt)}`;
 
 /* de onde veio (anúncio, corretor): ?ref= / ?utm_source= ficam guardados nesta visita */
 (function(){
