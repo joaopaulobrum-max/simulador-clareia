@@ -50,12 +50,18 @@ body[data-canal=wpp] .ac .msgb{background:transparent;border-color:rgba(244,238,
   var canal="wpp"; try{if(localStorage.getItem("clareia-diario-canal")==="crm")canal="crm"}catch(e){}
   var lista=document.getElementById("lista");
   /* mensagens prontas: o link entra sozinho, com a loja e com ou sem valor */
+  var FIM="Conheça também o Clareia: condomínio fechado a 280 metros do mar, na Barrinha.";
   var MSGS=[
-    ["Escolher o terreno","/blog/casa-de-praia-garopaba/","Oi! Tudo bem?\n\nPensando em ter casa de praia em Garopaba? Separei uma leitura rápida com cinco dicas para escolher o terreno, da caminhada até o mar aos papéis:","Se quiser conhecer os terrenos do Clareia, a 280 metros do mar, é só me chamar."],
-    ["Alugar ou comprar","/blog/casa-de-praia-alugar-ou-comprar/","Oi! Tudo bem?\n\nVocê costuma alugar casa no verão? Essa matéria compara quanto custa alugar todo ano com o que muda quando a casa é sua:","Se fizer sentido, te mostro os terrenos do Clareia, na Barrinha."],
-    ["Morar em Garopaba","/blog/morar-em-garopaba/","Oi! Tudo bem?\n\nMuita gente que veio passar o verão em Garopaba está ficando de vez. Olha por quê:","Se quiser saber dos terrenos do Clareia, em condomínio na Barrinha, me chama."]
+    ["Escolher o terreno","/blog/casa-de-praia-garopaba/","Oi! Tudo bem?\n\nPensando em ter casa de praia em Garopaba? Separei uma leitura rápida com cinco dicas para escolher o terreno, da caminhada até o mar aos papéis:",FIM],
+    ["Alugar ou comprar","/blog/casa-de-praia-alugar-ou-comprar/","Oi! Tudo bem?\n\nVocê costuma alugar casa no verão? Essa matéria compara quanto custa alugar todo ano com o que muda quando a casa é sua:",FIM],
+    ["Morar em Garopaba","/blog/morar-em-garopaba/","Oi! Tudo bem?\n\nMuita gente que veio passar o verão em Garopaba está ficando de vez. Olha por quê:",FIM],
+    ["Baleias","/blog/baleias-francas-garopaba/","Oi! Tudo bem?\n\nSabia que dá para ver baleia da areia em Garopaba? De julho a novembro elas vêm ter os filhotes aqui. Olha que bonito:",FIM],
+    ["Praia do Rosa","/blog/praia-do-rosa-garopaba-ou-imbituba/","Oi! Tudo bem?\n\nPergunta rápida: a Praia do Rosa é de Garopaba? Quase todo mundo diz que sim. Olha a resposta:",FIM],
+    ["Surfland","/blog/surfland-garopaba/","Oi! Tudo bem?\n\nEm Garopaba tem onda até quando o mar está liso. Já conhece a Surfland?",FIM]
   ];
-  function texto(m){return m[2]+"\n\n"+link(m[1])+"\n\n"+m[3]+(canal==="crm"?"\n\nSe preferir não receber, é só responder SAIR.":"");}
+  /* matéria nova sem texto próprio usa esta reserva */
+  var RESERVA=["","","Oi! Tudo bem?\n\nSeparei essa leitura sobre Garopaba para você:",FIM];
+  function texto(m){return m[2]+"\n\n"+link(m[1])+"\n\n"+m[3];}
   function copia(btn,t,volta){
     function ok(){btn.textContent="Copiado ✓ agora é só colar";setTimeout(function(){btn.textContent=volta},2500)}
     function manual(){window.prompt("Copie:",t)}
@@ -66,15 +72,13 @@ body[data-canal=wpp] .ac .msgb{background:transparent;border-color:rgba(244,238,
   function rotulo(){return canal==="crm"?"Copiar mensagem para o CRM":"Copiar mensagem";}
   document.querySelectorAll("[data-k]").forEach(function(b){b.onclick=function(){canal=b.dataset.k;try{localStorage.setItem("clareia-diario-canal",canal)}catch(e){}pinta()}});
   pinta();
-  var SAIR="\n\nSe preferir não receber, é só responder SAIR.";
-  /* texto personalizado pelo corretor é mantido: ao trocar os botões só mudam o link e a frase do SAIR */
+  /* texto personalizado pelo corretor é mantido: ao trocar os botões só muda o link */
   function atualiza(){document.querySelectorAll(".msg").forEach(function(e){
     if(!e.dataset.editado){e.value=texto(acha(e.dataset.c));ajusta(e);return;}
-    var v=e.value.split(SAIR).join("").replace(/https:\/\/clareiabarrinhasc\.com\.br\/blog\/[a-z0-9-]+\/\?ref=[a-z-]+/g,function(u){return link(new URL(u).pathname)});
-    e.value=v+(canal==="crm"?SAIR:"");ajusta(e);
+    e.value=e.value.replace(/https:\/\/clareiabarrinhasc\.com\.br\/blog\/[a-z0-9-]+\/\?ref=[a-z-]+/g,function(u){return link(new URL(u).pathname)});ajusta(e);
   });}
   function ajusta(e){e.style.height="auto";if(e.scrollHeight)e.style.height=(e.scrollHeight+4)+"px";}
-  function acha(c){return MSGS.filter(function(m){return m[1]===c})[0];}
+  function acha(c){return MSGS.filter(function(m){return m[1]===c})[0]||RESERVA;}
   function link(caminho){return "https://clareiabarrinhasc.com.br"+caminho+"?ref="+quem+"-"+canal+(sv?"-sv":"");}
   /* as matérias vêm do próprio índice do blog: publicou lá, aparece aqui */
   fetch("/blog/",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(h){
@@ -86,7 +90,7 @@ body[data-canal=wpp] .ac .msgb{background:transparent;border-color:rgba(244,238,
     todas.forEach(function(a){
       var caminho=a.getAttribute("href"), titulo=a.querySelector("h2,h3").textContent, img=a.querySelector("img").getAttribute("src");
       var m=document.createElement("div"); m.className="m";
-      m.innerHTML='<img alt="" loading="lazy"><div><b></b></div>'+(acha(caminho)?'<textarea class="msg" aria-label="Mensagem para o cliente"></textarea><div class="edit"><span>Sugestão: toque no texto para personalizar.</span><button class="volta" hidden>Voltar à sugestão</button></div>':'')+'<div class="ac">'+(acha(caminho)?'<button class="zap">Enviar no WhatsApp</button><button class="msgb"></button>':'')+'<button class="copiar">Copiar só o link</button><a class="ver" target="_blank" rel="noopener">Ver</a></div>';
+      m.innerHTML='<img alt="" loading="lazy"><div><b></b></div>'+'<textarea class="msg" aria-label="Mensagem para o cliente"></textarea><div class="edit"><span>Sugestão: toque no texto para personalizar.</span><button class="volta" hidden>Voltar à sugestão</button></div>'+'<div class="ac">'+'<button class="zap">Enviar no WhatsApp</button><button class="msgb"></button>'+'<button class="copiar">Copiar só o link</button><a class="ver" target="_blank" rel="noopener">Ver</a></div>';
       m.querySelector("img").src=img; m.querySelector("b").textContent=titulo; m.querySelector(".ver").href=caminho;
       var msg=m.querySelector(".msg");
       if(msg){msg.dataset.c=caminho;msg.value=texto(acha(caminho));
